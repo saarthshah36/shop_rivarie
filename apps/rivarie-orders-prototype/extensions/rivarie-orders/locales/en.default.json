@@ -1,0 +1,18 @@
+{
+  "pageTitle": "Orders",
+  "pageSubtitle": "Your Rivarie order history",
+  "nativeOrders": "Shopify order history",
+  "track": "Track",
+  "orderDetails": "Order details",
+  "loadMore": "Load more orders",
+  "loadingMore": "Loading orders",
+  "errorHeading": "We couldn't load your orders",
+  "errorMessage": "Please try again. Your native Shopify order history is still available.",
+  "retry": "Try again",
+  "emptyHeading": "No orders yet",
+  "emptyMessage": "Your Rivarie orders will appear here after you place one.",
+  "paginationErrorHeading": "We couldn't load more orders",
+  "paginationErrorMessage": "Your existing orders are still available above.",
+  "imageUnavailable": "Image unavailable",
+  "seeAllItems": "See all items"
+}
