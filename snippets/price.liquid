@@ -1,0 +1,10 @@
+{% liquid
+  assign price_product = product | default: card_product
+  assign price_variant = price_product.selected_or_first_available_variant
+%}
+{% if price_product != blank %}
+  <div class="price">
+    {% if price_variant.compare_at_price > price_variant.price %}<s>{{ price_variant.compare_at_price | money }}</s>{% endif %}
+    <span>{{ price_variant.price | money }}</span>
+  </div>
+{% endif %}

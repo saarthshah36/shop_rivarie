@@ -1,0 +1,2665 @@
+{% liquid
+  assign shop_all = section.settings.shop_all_link
+  assign rv_shop_collection = collections['shop']
+
+  if shop_all == blank
+    if rv_shop_collection != blank
+      assign shop_all = rv_shop_collection.url
+    else
+      assign shop_all = routes.all_products_collection_url
+    endif
+  endif
+
+  assign first_collection_index = 0
+
+  if section.settings.collection_1 != blank or rv_shop_collection != blank
+    assign first_collection_index = 1
+  elsif section.settings.collection_2 != blank
+    assign first_collection_index = 2
+  elsif section.settings.collection_3 != blank
+    assign first_collection_index = 3
+  elsif section.settings.collection_4 != blank
+    assign first_collection_index = 4
+  elsif section.settings.collection_5 != blank
+    assign first_collection_index = 5
+  endif
+%}
+
+
+<section
+  class="prm-launch"
+  id="{{ section.settings.anchor_id | default: 'new' }}"
+  style="
+    padding-top:{{ section.settings.padding_top }}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+  "
+>
+
+  <div class="prm-shell">
+
+    <!-- ================================
+         SECTION HEADER
+         ================================ -->
+
+    <div class="prm-launch-top">
+
+      <div>
+
+        {% if section.settings.kicker != blank %}
+          <div class="prm-kicker prm-kicker-dark">
+            {{ section.settings.kicker | escape }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2>
+            {{ section.settings.heading | escape }}
+          </h2>
+        {% endif %}
+
+      </div>
+
+
+      <div class="prm-launch-side">
+
+        {% if section.settings.intro != blank %}
+          <p>
+            {{ section.settings.intro | escape }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.shop_all_label != blank %}
+          <a href="{{ shop_all }}">
+            {{ section.settings.shop_all_label | escape }}
+            <span>↗</span>
+          </a>
+        {% endif %}
+
+        <div class="prm-launch-arrows" aria-label="Product carousel controls">
+          <button type="button" data-prm-products-prev aria-label="Previous products">←</button>
+          <button type="button" data-prm-products-next aria-label="Next products">→</button>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================================
+         COLLECTION FILTERS
+         ================================ -->
+
+    {% if section.settings.show_filters and first_collection_index > 0 %}
+
+      <nav
+        aria-label="Collection filters"
+        class="prm-filter"
+        role="tablist"
+      >
+
+        {% for i in (1..5) %}
+
+          {% liquid
+            assign collection_setting = 'collection_' | append: i
+            assign label_setting = 'filter_' | append: i | append: '_label'
+
+            assign filter_collection = section.settings[collection_setting]
+            assign filter_label = section.settings[label_setting]
+
+            if i == 1 and filter_collection == blank
+              assign filter_collection = rv_shop_collection
+            endif
+
+            if filter_label == blank and filter_collection != blank
+              assign filter_label = filter_collection.title
+            endif
+          %}
+
+          {% if filter_collection != blank %}
+
+            <button
+              class="{% if i == first_collection_index %}is-active{% endif %}"
+              type="button"
+              role="tab"
+              aria-selected="{% if i == first_collection_index %}true{% else %}false{% endif %}"
+              aria-controls="prm-panel-{{ section.id }}-{{ i }}"
+              data-prm-filter="{{ i }}"
+              {% unless i == first_collection_index %}
+                tabindex="-1"
+              {% endunless %}
+            >
+              {{ filter_label | escape }}
+            </button>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </nav>
+
+    {% endif %}
+
+
+    <!-- ================================
+         COLLECTION PRODUCT PANELS
+         ================================ -->
+
+    {% if first_collection_index > 0 %}
+
+      <div
+        class="prm-collection-panels"
+        data-prm-collection-panels
+      >
+
+        {% for i in (1..5) %}
+
+          {% liquid
+            assign collection_setting = 'collection_' | append: i
+            assign filter_collection = section.settings[collection_setting]
+
+            if i == 1 and filter_collection == blank
+              assign filter_collection = rv_shop_collection
+            endif
+          %}
+
+          {% if filter_collection != blank %}
+
+            <div
+              id="prm-panel-{{ section.id }}-{{ i }}"
+              class="prm-collection-panel{% if i == first_collection_index %} is-active{% endif %}"
+              data-prm-panel="{{ i }}"
+              role="tabpanel"
+              {% unless i == first_collection_index %}
+                hidden
+              {% endunless %}
+            >
+
+              <div
+                class="prm-product-grid"
+                data-rv-random-product-grid
+                data-rv-visible-products="{{ section.settings.products_to_show }}"
+                style="--rv-product-columns:{{ section.settings.columns }};"
+              >
+
+                {% for card_product in filter_collection.products limit: 50 %}
+
+                  {% liquid
+                    assign card_title = card_product.title
+                    assign card_url = card_product.url
+
+                    assign size_values = blank
+                    assign size_option_index = blank
+                    assign colour_option = blank
+
+                    for option in card_product.options_with_values
+
+                      assign option_name_down = option.name | downcase
+
+                      if option_name_down contains 'size'
+                        assign size_values = option.values
+                        assign size_option_index = option.position | minus: 1
+                      endif
+
+                      if option_name_down contains 'color' or option_name_down contains 'colour'
+                        assign colour_option = option
+                      endif
+
+                    endfor
+                    assign colour_option_index = blank
+                    if colour_option != blank
+                      assign colour_option_index = colour_option.position | minus: 1
+                    endif
+                  %}
+
+
+                  <article
+                    class="prm-product"
+                    data-product-id="{{ card_product.id }}"
+                    data-rv-random-product
+                    data-rv-quick-product
+                    data-rv-size-index="{{ size_option_index }}"
+                    data-rv-color-index="{{ colour_option_index }}"
+                  >
+                    <script type="application/json" data-rv-card-variants>
+                      {{ card_product.variants | json }}
+                    </script>
+
+                    <!-- ================================
+                         PRODUCT MEDIA
+                         ================================ -->
+
+                    <a
+                      class="prm-product-media"
+                      href="{{ card_url }}"
+                    >
+
+                      {% if card_product.images.size > 0 %}
+
+                        {{
+                          card_product.images[0]
+                          | image_url: width: 1400
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '360,540,720,900,1100,1400',
+                            sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                            class: 'prm-product-primary',
+                            alt: card_title
+                        }}
+
+                      {% else %}
+
+                        {{
+                          'product-1'
+                          | placeholder_svg_tag:
+                            'prm-product-primary placeholder-svg'
+                        }}
+
+                      {% endif %}
+
+
+                      {% if card_product.images.size > 1 %}
+
+                        {{
+                          card_product.images[1]
+                          | image_url: width: 1400
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '360,540,720,900,1100,1400',
+                            sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                            class: 'prm-product-secondary',
+                            alt: card_title
+                        }}
+
+                      {% endif %}
+
+
+                      {% unless card_product.available %}
+
+                        <span class="prm-product-tag">
+                          {{ section.settings.sold_out_label | escape }}
+                        </span>
+
+                      {% endunless %}
+
+
+                      <!-- ================================
+                           SIZE HOVER TRAY
+                           DESKTOP ONLY VIA MOBILE CSS
+                           ================================ -->
+
+                      {% if section.settings.show_size_tray and size_values != blank %}
+
+                        <div
+                          class="prm-size-tray"
+                          aria-hidden="true"
+                        >
+
+                          <div class="prm-size-head">
+
+                            <span>
+                              {{ section.settings.available_sizes_label | escape }}
+                            </span>
+
+                            <span class="prm-size-quick">
+                              {{ section.settings.quick_add_label | escape }}
+                            </span>
+
+                          </div>
+
+
+                          <div class="prm-size-row">
+                            {% for size in size_values limit: 6 %}
+
+                              <span
+                                class="prm-size"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Add {{ card_title | escape }} — size {{ size | escape }} to bag"
+                                data-rv-card-quick-add
+                                data-rv-quick-size="{{ size | escape }}"
+                                data-product-url="{{ card_url }}"
+                              >
+                                {{ size | escape }}
+                              </span>
+
+                            {% endfor %}
+
+                          </div>
+
+                        </div>
+
+                      {% endif %}
+
+                    </a>
+
+
+                    <!-- ================================
+                         PRODUCT INFO
+                         ================================ -->
+
+                    <div class="prm-product-info">
+
+                      <div>
+
+                        <h3>
+                          <a href="{{ card_url }}">
+                            {{ card_title | escape }}
+                          </a>
+                        </h3>
+
+                        {% if section.settings.show_product_type and card_product.type != blank %}
+
+                          <p>
+                            {{ card_product.type | escape }}
+                          </p>
+
+                        {% endif %}
+
+                      </div>
+
+
+                      <span class="prm-product-price">
+
+                        {% if card_product.price_varies %}
+
+                          <small>
+                            {{ section.settings.from_label | escape }}
+                          </small>
+
+                        {% endif %}
+
+                        {{ card_product.price | money }}
+
+                      </span>
+
+                    </div>
+
+
+                    <!-- ================================
+                         PRODUCT COLOUR SWATCHES
+                         ================================ -->
+
+                    {% if section.settings.show_collection_swatches and colour_option != blank %}
+
+                      <div
+                        aria-label="Available colours"
+                        class="prm-swatches"
+                      >
+
+                        {% assign rv_first_visible_swatch = true %}
+                        {% for value in colour_option.values limit: 6 %}
+
+                          {% assign value_label = value %}
+                          {% if value.name != blank %}{% assign value_label = value.name %}{% endif %}
+                          {% assign colour_handle = value_label | handleize %}
+                          {% assign rv_hide_launch_color = false %}
+                          {% if card_product.title contains 'Glide Contour Legging' and colour_handle == 'twilight-fig' %}{% assign rv_hide_launch_color = true %}{% endif %}
+                          {% unless rv_hide_launch_color %}
+                          {% liquid
+                            assign swatch_variant = blank
+                            assign swatch_image = blank
+
+                            if colour_option_index != blank
+                              for rv_variant in card_product.variants
+                                assign rv_variant_colour_handle = rv_variant.options[colour_option_index] | handleize
+
+                                if rv_variant_colour_handle == colour_handle
+                                  if swatch_variant == blank
+                                    assign swatch_variant = rv_variant
+                                  endif
+
+                                  if rv_variant.featured_media != blank
+                                    assign swatch_variant = rv_variant
+                                    assign swatch_image = rv_variant.featured_media.preview_image
+                                    break
+                                  elsif rv_variant.featured_image != blank
+                                    assign swatch_variant = rv_variant
+                                    assign swatch_image = rv_variant.featured_image
+                                    break
+                                  endif
+                                endif
+                              endfor
+                            endif
+
+                            if swatch_image == blank and swatch_variant != blank
+                              if swatch_variant.featured_media != blank
+                                assign swatch_image = swatch_variant.featured_media.preview_image
+                              elsif swatch_variant.featured_image != blank
+                                assign swatch_image = swatch_variant.featured_image
+                              endif
+                            endif
+
+                            assign fallback_swatch = '#D8D8D8'
+                            assign force_swatch = blank
+
+                            case colour_handle
+
+                              when 'carbon'
+                                assign fallback_swatch = '#171717'
+
+                              when 'midnight-tide'
+                                assign fallback_swatch = '#1B2A4A'
+
+                              when 'magnolia'
+                                assign fallback_swatch = '#F3EFE8'
+
+                              when 'driftwood'
+                                assign fallback_swatch = '#4A3B40'
+
+                              when 'river-stone'
+                                assign fallback_swatch = '#8C8A86'
+
+                              when 'coastal-fog'
+                                assign fallback_swatch = '#8CA0B3'
+
+                              when 'sand-dune'
+                                assign fallback_swatch = '#C5AA8D'
+
+                              when 'blush-clay'
+                                assign fallback_swatch = '#D19B98'
+
+                              when 'wild-elderberry'
+                                assign fallback_swatch = '#604457'
+
+                              when 'sage-meadow'
+                                assign fallback_swatch = '#839077'
+
+                              when 'twilight-fig'
+                                assign fallback_swatch = '#4C374A'
+
+                              when 'cedar-bark'
+                                assign fallback_swatch = '#655044'
+
+                              when 'wild-indigo'
+                                assign fallback_swatch = '#3E465F'
+
+                              when 'alpine-lake'
+                                assign fallback_swatch = '#4F5B6B'
+
+                              when 'alpine-mist'
+                                assign fallback_swatch = '#BAC9CC'
+
+                              when 'desert-bloom'
+                                assign fallback_swatch = '#C68F83'
+
+                              when 'sandstone'
+                                assign fallback_swatch = '#BDA58C'
+
+                              when 'evening-mist'
+                                assign fallback_swatch = '#57585B'
+
+                              when 'burgundy'
+                                assign fallback_swatch = '#6B1F33'
+
+                              when 'navy'
+                                assign fallback_swatch = '#33415E'
+
+                              when 'navy-blue'
+                                assign fallback_swatch = '#33415E'
+
+                              when 'black'
+                                assign fallback_swatch = '#111111'
+
+                              when 'white'
+                                assign fallback_swatch = '#FFFFFF'
+
+                              when 'ivory'
+                                assign fallback_swatch = '#F4F0E6'
+
+                              when 'brown'
+                                assign fallback_swatch = '#72594A'
+
+                              when 'beige'
+                                assign fallback_swatch = '#D2C4B1'
+
+                              when 'grey'
+                                assign fallback_swatch = '#969696'
+
+                              when 'gray'
+                                assign fallback_swatch = '#969696'
+
+                            endcase
+
+                            # Client-approved RIVARIE swatch colors.
+                            # Values below come directly from the Website Feedback file.
+                            # Product-specific rules intentionally override generic colors.
+
+                            # Shared named colors from feedback.
+                            if colour_handle == 'driftwood'
+                              assign force_swatch = '#4A3B40'
+                            endif
+
+                            if colour_handle == 'midnight-tide'
+                              assign force_swatch = '#1B2A4A'
+                            endif
+
+                            if colour_handle == 'coastal-fog'
+                              assign force_swatch = '#8CA0B3'
+                            endif
+
+                            # Glide Crossover Flare Pant — Brown.
+                            if card_product.title contains 'Glide Crossover Flare'
+                              if colour_handle == 'brown'
+                                assign force_swatch = '#654A42'
+                              endif
+                            endif
+
+                            # Halo Plunge Halter Bra — Brown.
+                            # Do NOT apply this value to Cedar/Cedar Bark.
+                            if card_product.title contains 'Halo Plunge Halter Bra'
+                              if colour_handle == 'brown'
+                                assign force_swatch = '#654A42'
+                              endif
+                            endif
+
+                            # Eclipse Wrap Top — Pink.
+                            # Supports both the customer-facing "Pink" name and
+                            # the older "Blush Clay" backend name.
+                            if card_product.title contains 'Eclipse Wrap Top'
+                              if colour_handle == 'pink' or colour_handle == 'blush-clay'
+                                assign force_swatch = '#F0C9CE'
+                              endif
+                            endif
+
+                            # Glide Zipper Jumpsuit.
+                            # Supports both brand names and literal color names.
+                            if card_product.title contains 'Glide Zipper Jumpsuit'
+                              if colour_handle == 'evening-mist' or colour_handle == 'gray' or colour_handle == 'grey'
+                                assign force_swatch = '#57585B'
+                              endif
+
+                              if colour_handle == 'alpine-lake' or colour_handle == 'slate-blue'
+                                assign force_swatch = '#4F5B6B'
+                              endif
+                            endif
+
+                            # Halo Halter Tank — Burgundy / Navy Blue.
+                            if card_product.title contains 'Halo Halter Tank'
+                              if colour_handle == 'burgundy' or colour_handle == 'wild-elderberry'
+                                assign force_swatch = '#6B1F33'
+                              endif
+
+                              if colour_handle == 'navy' or colour_handle == 'navy-blue' or colour_handle == 'midnight-tide'
+                                assign force_swatch = '#33415E'
+                              endif
+                            endif
+
+                            # Sol Wide-Leg Pant — Burgundy / Navy Blue.
+                            if card_product.title contains 'Sol Wide-Leg Pant'
+                              if colour_handle == 'burgundy' or colour_handle == 'wild-elderberry'
+                                assign force_swatch = '#6B1F33'
+                              endif
+
+                              if colour_handle == 'navy' or colour_handle == 'navy-blue' or colour_handle == 'midnight-tide'
+                                assign force_swatch = '#33415E'
+                              endif
+                            endif
+                          %}
+                          <button
+                            type="button"
+                            class="prm-swatch{% if rv_first_visible_swatch %} is-active{% endif %}"
+                            aria-label="{{ value_label | escape }}"
+                            title="{{ value_label | escape }}"
+                            data-rv-color-swatch
+                            data-color-name="{{ value_label | escape }}"
+                            aria-pressed="{% if rv_first_visible_swatch %}true{% else %}false{% endif %}"
+                            {% if swatch_variant != blank %}data-variant-id="{{ swatch_variant.id }}" data-variant-url="{{ card_product.url }}?variant={{ swatch_variant.id }}"{% endif %}
+                            {% if swatch_image != blank %}data-image-src="{{ swatch_image | image_url: width: 1400 }}" data-image-src-small="{{ swatch_image | image_url: width: 720 }}"{% endif %}
+
+                            {% if force_swatch != blank %}
+
+                              style="
+                                --swatch:{{ force_swatch }};
+                                --swatch-image:none;
+                              "
+
+                            {% elsif value.swatch.image != blank %}
+
+                              style="
+                                --swatch-image:url('{{ value.swatch.image | image_url: width: 100 }}');
+                                --swatch:{{ fallback_swatch }};
+                              "
+
+                            {% elsif value.swatch.color != blank %}
+
+                              style="
+                                --swatch:{{ value.swatch.color }};
+                              "
+
+                            {% else %}
+
+                              style="
+                                --swatch:{{ fallback_swatch }};
+                              "
+
+                            {% endif %}
+                          ></button>
+                          {% assign rv_first_visible_swatch = false %}
+                          {% endunless %}
+
+                        {% endfor %}
+
+
+                        {% if colour_option.values.size > 6 %}
+
+                          <span class="prm-swatch-more">
+                            +{{ colour_option.values.size | minus: 6 }}
+                          </span>
+
+                        {% endif %}
+
+                      </div>
+
+                    {% endif %}
+
+                  </article>
+
+                {% else %}
+
+                  <div class="prm-empty-collection">
+
+                    <p>
+                      {{ section.settings.empty_collection_text | escape }}
+                    </p>
+
+                  </div>
+
+                {% endfor %}
+
+              </div>
+
+
+              {% if section.settings.show_collection_link %}
+
+                <div class="prm-collection-view-all">
+
+                  <a href="{{ filter_collection.url }}">
+
+                    {{ section.settings.collection_link_label | escape }}
+
+                    <span>↗</span>
+
+                  </a>
+
+                </div>
+
+              {% endif %}
+
+            </div>
+
+          {% endif %}
+
+        {% endfor %}
+
+      </div>
+
+
+    {% else %}
+
+
+      <!-- ================================
+           MANUAL FALLBACK PRODUCTS
+           ================================ -->
+
+      <div
+        class="prm-product-grid"
+        style="--rv-product-columns:{{ section.settings.columns }};"
+      >
+
+        {% for block in section.blocks %}
+
+          {% liquid
+            assign card_product = block.settings.product
+
+            assign card_title = block.settings.title_override
+
+            if card_title == blank and card_product != blank
+              assign card_title = card_product.title
+            endif
+
+            if card_title == blank
+              assign card_title = 'RIVARIE piece'
+            endif
+
+
+            assign card_url = block.settings.link
+
+            if card_product != blank
+              assign card_url = card_product.url
+            endif
+
+            if card_url == blank
+              assign card_url = routes.all_products_collection_url
+            endif
+
+
+            assign fallback_primary = 'rivarie-product-' | append: forloop.index | append: '-primary.webp'
+
+            assign fallback_secondary = 'rivarie-product-' | append: forloop.index | append: '-secondary.webp'
+
+
+            assign size_values = blank
+            assign size_option_index = blank
+            assign colour_option = blank
+            assign colour_option_index = blank
+
+            if card_product != blank
+
+              for option in card_product.options_with_values
+
+                assign option_name_down = option.name | downcase
+
+                if option_name_down contains 'size'
+                  assign size_values = option.values
+                  assign size_option_index = option.position | minus: 1
+                endif
+
+                if option_name_down contains 'color' or option_name_down contains 'colour'
+                  assign colour_option = option
+                endif
+
+              endfor
+
+              if colour_option != blank
+                assign colour_option_index = colour_option.position | minus: 1
+              endif
+
+            endif
+
+
+            if size_values == blank
+              assign size_values = block.settings.sizes | split: ','
+            endif
+          %}
+
+
+          <article
+            class="prm-product"
+            {% if card_product != blank %}
+              data-product-id="{{ card_product.id }}"
+              data-rv-quick-product
+              data-rv-size-index="{{ size_option_index }}"
+              data-rv-color-index="{{ colour_option_index }}"
+            {% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {% if card_product != blank %}
+              <script type="application/json" data-rv-card-variants>
+                {{ card_product.variants | json }}
+              </script>
+            {% endif %}
+
+            <a
+              class="prm-product-media"
+              href="{{ card_url }}"
+            >
+
+              {% if card_product != blank and card_product.images.size > 0 %}
+
+                {{
+                  card_product.images[0]
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360,540,720,900,1100,1400',
+                    sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                    class: 'prm-product-primary',
+                    alt: card_title
+                }}
+
+              {% elsif block.settings.image_primary != blank %}
+
+                {{
+                  block.settings.image_primary
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360,540,720,900,1100,1400',
+                    sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                    class: 'prm-product-primary',
+                    alt: card_title
+                }}
+
+              {% elsif forloop.index <= 4 %}
+
+                <img
+                  class="prm-product-primary"
+                  src="{{ fallback_primary | asset_url }}"
+                  alt="{{ card_title | escape }}"
+                  loading="lazy"
+                >
+
+              {% else %}
+
+                {{
+                  'product-1'
+                  | placeholder_svg_tag:
+                    'prm-product-primary placeholder-svg'
+                }}
+
+              {% endif %}
+
+
+              {% if card_product != blank and card_product.images.size > 1 %}
+
+                {{
+                  card_product.images[1]
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360,540,720,900,1100,1400',
+                    sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                    class: 'prm-product-secondary',
+                    alt: card_title
+                }}
+
+              {% elsif block.settings.image_secondary != blank %}
+
+                {{
+                  block.settings.image_secondary
+                  | image_url: width: 1400
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '360,540,720,900,1100,1400',
+                    sizes: '(max-width: 640px) 50vw, (max-width: 980px) 45vw, 25vw',
+                    class: 'prm-product-secondary',
+                    alt: card_title
+                }}
+
+              {% elsif forloop.index <= 4 %}
+
+                <img
+                  class="prm-product-secondary"
+                  src="{{ fallback_secondary | asset_url }}"
+                  alt="{{ card_title | escape }} alternate view"
+                  loading="lazy"
+                >
+
+              {% endif %}
+
+
+              {% if block.settings.badge != blank %}
+
+                <span class="prm-product-tag">
+                  {{ block.settings.badge | escape }}
+                </span>
+
+              {% endif %}
+
+
+              {% if block.settings.show_size_tray %}
+
+                <div
+                  class="prm-size-tray"
+                  aria-hidden="true"
+                >
+
+                  <div class="prm-size-head">
+
+                    <span>
+                      {{ section.settings.available_sizes_label | escape }}
+                    </span>
+
+                    <span class="prm-size-quick">
+                      {{ section.settings.quick_add_label | escape }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="prm-size-row">
+
+                    {% for size in size_values limit: 6 %}
+
+                    <span
+                      class="prm-size"
+                      role="button"
+                      tabindex="0"
+                      aria-label="Add {{ card_title | escape }} — size {{ size | strip | escape }} to bag"
+                      {% if card_product != blank %}
+                        data-rv-card-quick-add
+                        data-rv-quick-size="{{ size | strip | escape }}"
+                        data-product-url="{{ card_url }}"
+                      {% endif %}
+                    >
+                      {{ size | strip | escape }}
+                    </span>
+
+                  {% endfor %}
+
+                  </div>
+
+                </div>
+
+              {% endif %}
+
+            </a>
+
+
+            <div class="prm-product-info">
+
+              <div>
+
+                <h3>
+
+                  <a href="{{ card_url }}">
+                    {{ card_title | escape }}
+                  </a>
+
+                </h3>
+
+                {% if block.settings.subtitle != blank %}
+
+                  <p>
+                    {{ block.settings.subtitle | escape }}
+                  </p>
+
+                {% endif %}
+
+              </div>
+
+
+              <span>
+
+                {% if card_product != blank %}
+
+                  {{ card_product.price | money }}
+
+                {% else %}
+
+                  {{ block.settings.price_text | escape }}
+
+                {% endif %}
+
+              </span>
+
+            </div>
+
+
+            {% if block.settings.show_swatches %}
+
+              <div
+                aria-label="Available colours"
+                class="prm-swatches"
+              >
+
+                {% for swatch_number in (1..6) %}
+                  {% liquid
+                    assign swatch_name_key = 'swatch_' | append: swatch_number | append: '_name'
+                    assign swatch_color_key = 'swatch_' | append: swatch_number
+                    assign manual_swatch_name = block.settings[swatch_name_key]
+                    assign manual_swatch_color = block.settings[swatch_color_key]
+                    assign manual_swatch_variant = blank
+                    assign manual_swatch_image = blank
+                    assign corrected_manual_swatch_color = manual_swatch_color
+
+                    if card_product != blank and manual_swatch_name != blank
+                      assign manual_swatch_handle = manual_swatch_name | handleize
+
+                      if manual_swatch_handle == 'driftwood'
+                        assign corrected_manual_swatch_color = '#4A3B40'
+                      endif
+
+                      if manual_swatch_handle == 'midnight-tide'
+                        assign corrected_manual_swatch_color = '#1B2A4A'
+                      endif
+
+                      if manual_swatch_handle == 'coastal-fog'
+                        assign corrected_manual_swatch_color = '#8CA0B3'
+                      endif
+
+                      if card_product.title contains 'Glide Crossover Flare' and manual_swatch_handle == 'brown'
+                        assign corrected_manual_swatch_color = '#654A42'
+                      endif
+
+                      if card_product.title contains 'Halo Plunge Halter Bra' and manual_swatch_handle == 'brown'
+                        assign corrected_manual_swatch_color = '#654A42'
+                      endif
+
+                      if card_product.title contains 'Eclipse Wrap Top'
+                        if manual_swatch_handle == 'pink' or manual_swatch_handle == 'blush-clay'
+                          assign corrected_manual_swatch_color = '#F0C9CE'
+                        endif
+                      endif
+
+                      if card_product.title contains 'Glide Zipper Jumpsuit'
+                        if manual_swatch_handle == 'evening-mist' or manual_swatch_handle == 'gray' or manual_swatch_handle == 'grey'
+                          assign corrected_manual_swatch_color = '#57585B'
+                        endif
+
+                        if manual_swatch_handle == 'alpine-lake' or manual_swatch_handle == 'slate-blue'
+                          assign corrected_manual_swatch_color = '#4F5B6B'
+                        endif
+                      endif
+
+                      if card_product.title contains 'Halo Halter Tank'
+                        if manual_swatch_handle == 'burgundy' or manual_swatch_handle == 'wild-elderberry'
+                          assign corrected_manual_swatch_color = '#6B1F33'
+                        endif
+                        if manual_swatch_handle == 'navy' or manual_swatch_handle == 'navy-blue' or manual_swatch_handle == 'midnight-tide'
+                          assign corrected_manual_swatch_color = '#33415E'
+                        endif
+                      endif
+
+                      if card_product.title contains 'Sol Wide-Leg Pant'
+                        if manual_swatch_handle == 'burgundy' or manual_swatch_handle == 'wild-elderberry'
+                          assign corrected_manual_swatch_color = '#6B1F33'
+                        endif
+                        if manual_swatch_handle == 'navy' or manual_swatch_handle == 'navy-blue' or manual_swatch_handle == 'midnight-tide'
+                          assign corrected_manual_swatch_color = '#33415E'
+                        endif
+                      endif
+                    endif
+
+                    if card_product != blank and colour_option_index != blank and manual_swatch_name != blank
+                      assign manual_swatch_handle = manual_swatch_name | handleize
+                      for rv_variant in card_product.variants
+                        assign rv_variant_color_handle = rv_variant.options[colour_option_index] | handleize
+
+                        if rv_variant_color_handle == manual_swatch_handle
+                          if manual_swatch_variant == blank
+                            assign manual_swatch_variant = rv_variant
+                          endif
+
+                          if rv_variant.featured_media != blank
+                            assign manual_swatch_variant = rv_variant
+                            assign manual_swatch_image = rv_variant.featured_media.preview_image
+                            break
+                          elsif rv_variant.featured_image != blank
+                            assign manual_swatch_variant = rv_variant
+                            assign manual_swatch_image = rv_variant.featured_image
+                            break
+                          endif
+                        endif
+                      endfor
+                    endif
+
+                    if manual_swatch_image == blank and manual_swatch_variant != blank
+                      if manual_swatch_variant.featured_media != blank
+                        assign manual_swatch_image = manual_swatch_variant.featured_media.preview_image
+                      elsif manual_swatch_variant.featured_image != blank
+                        assign manual_swatch_image = manual_swatch_variant.featured_image
+                      endif
+                    endif
+                  %}
+
+                  {% if manual_swatch_name != blank %}
+                    <button
+                      type="button"
+                      aria-label="{{ manual_swatch_name | escape }}"
+                      class="prm-swatch{% if swatch_number == 1 %} is-active{% endif %}"
+                      style="--swatch:{{ corrected_manual_swatch_color }}"
+                      title="{{ manual_swatch_name | escape }}"
+                      data-rv-color-swatch
+                      data-color-name="{{ manual_swatch_name | escape }}"
+                      {% if manual_swatch_variant != blank %}
+                        data-variant-id="{{ manual_swatch_variant.id }}"
+                        data-variant-url="{{ card_product.url }}?variant={{ manual_swatch_variant.id }}"
+                      {% endif %}
+                      {% if manual_swatch_image != blank %}
+                        data-image-src="{{ manual_swatch_image | image_url: width: 1400 }}"
+                        data-image-src-small="{{ manual_swatch_image | image_url: width: 720 }}"
+                      {% endif %}
+                    ></button>
+                  {% endif %}
+                {% endfor %}
+
+              </div>
+
+            {% endif %}
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* ================================
+     PRODUCT GRID
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-product-grid {
+    grid-template-columns:
+      repeat(
+        {{ section.settings.columns }},
+        minmax(0, 1fr)
+      );
+  }
+
+
+  /* ================================
+     COLLECTION PANELS
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-collection-panel[hidden] {
+    display: none !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-collection-panel.is-active {
+    display: block;
+    animation: prmCollectionFade{{ section.id | replace: '-', '' }} .32s ease;
+  }
+
+
+  @keyframes prmCollectionFade{{ section.id | replace: '-', '' }} {
+
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  }
+
+
+  /* ================================
+     FILTER BUTTONS
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-filter button {
+    cursor: pointer;
+  }
+
+
+  /* ================================
+     SWATCHES
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-swatch {
+    appearance:none;
+    -webkit-appearance:none;
+    border:1px solid rgba(20,20,20,.16);
+    padding:0;
+    cursor:pointer;
+    display: inline-block;
+    flex: 0 0 auto;
+
+    background-color: var(--swatch, #d8d8d8);
+    background-image: var(--swatch-image, none);
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+
+  /* Swatch click: reveal selected backend variant image immediately.
+     Normal backend image #2 hover returns after the pointer leaves the card. */
+  #shopify-section-{{ section.id }} .prm-product.is-swatch-preview .prm-product-primary{
+    opacity:1 !important;
+  }
+
+  #shopify-section-{{ section.id }} .prm-product.is-swatch-preview .prm-product-secondary{
+    opacity:0 !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-size[data-rv-card-quick-add]{
+    cursor:pointer;
+  }
+
+  #shopify-section-{{ section.id }} .prm-size[data-rv-card-quick-add].is-unavailable{
+    opacity:.36;
+    cursor:not-allowed;
+    pointer-events:none;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-swatch-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 22px;
+
+    font-size: 11px;
+    line-height: 1;
+    opacity: .65;
+  }
+
+
+
+  /* ================================
+     VIEW COLLECTION
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-collection-view-all {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 38px;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-collection-view-all a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: inherit;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-collection-view-all a span {
+    transition: transform .2s ease;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-collection-view-all a:hover span {
+    transform: translate(2px, -2px);
+  }
+
+
+  /* ================================
+     EMPTY COLLECTION
+     ================================ */
+
+  #shopify-section-{{ section.id }} .prm-empty-collection {
+    grid-column: 1 / -1;
+
+    padding: 70px 20px;
+
+    text-align: center;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-empty-collection p {
+    margin: 0;
+    opacity: .65;
+  }
+
+
+  /* ================================
+     TABLET
+     ================================ */
+
+  @media (max-width: 980px) {
+
+    #shopify-section-{{ section.id }} .prm-product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+  }
+
+
+  /* ================================
+     MOBILE
+     ================================ */
+
+  @media (max-width: 640px) {
+
+    #shopify-section-{{ section.id }} .prm-launch {
+      padding-top:
+        {{ section.settings.padding_top_mobile }}px !important;
+
+      padding-bottom:
+        {{ section.settings.padding_bottom_mobile }}px !important;
+    }
+
+
+    /* COLLECTION FILTERS */
+
+    #shopify-section-{{ section.id }} .prm-filter {
+      display: flex;
+
+      width: 100%;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      white-space: nowrap;
+
+      scrollbar-width: none;
+
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-filter::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-filter button {
+      flex: 0 0 auto;
+    }
+
+
+    /* =====================================
+       2 PRODUCTS VISIBLE
+       HORIZONTAL SWIPE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-product-grid {
+      display: flex !important;
+
+      grid-template-columns: none !important;
+
+      width: 100% !important;
+
+      gap: 10px !important;
+
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+
+      padding-top: 2px !important;
+      padding-bottom: 8px !important;
+
+      scroll-snap-type: x mandatory;
+
+      scrollbar-width: none;
+
+      -webkit-overflow-scrolling: touch;
+
+      overscroll-behavior-x: contain;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-product-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-product-grid > .prm-product {
+      flex: 0 0 calc((100% - 10px) / 2) !important;
+
+      width: calc((100% - 10px) / 2) !important;
+      min-width: calc((100% - 10px) / 2) !important;
+      max-width: calc((100% - 10px) / 2) !important;
+
+      overflow: visible !important;
+
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+    }
+
+
+    /* =====================================
+       REMOVE SIZE TRAY ON MOBILE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-size-tray {
+      display: none !important;
+    }
+
+
+    /* =====================================
+       PRODUCT IMAGE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-product-media {
+      width: 100% !important;
+
+      overflow: hidden !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-product-media img,
+    #shopify-section-{{ section.id }} .prm-product-media svg {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+
+    /* =====================================
+       PRODUCT INFO
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-product-info {
+      width: 100% !important;
+      min-width: 0 !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-product-info > div {
+      min-width: 0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-product-info h3,
+    #shopify-section-{{ section.id }} .prm-product-info h3 a {
+      min-width: 0 !important;
+    }
+
+
+    /* =====================================
+       COLOR SWATCHES
+       DO NOT CROP ACTIVE OUTLINE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-swatches {
+      display: flex !important;
+
+      align-items: center !important;
+      justify-content: flex-start !important;
+
+      flex-wrap: wrap !important;
+
+      width: 100% !important;
+      max-width: 100% !important;
+
+      min-width: 0 !important;
+
+      gap: 8px !important;
+
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+
+      padding:
+        4px
+        4px
+        4px
+        4px !important;
+
+      box-sizing: border-box !important;
+
+      overflow: visible !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-swatch {
+      flex-shrink: 0 !important;
+
+      margin: 0 !important;
+
+      box-sizing: border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-swatch.is-active {
+      flex-shrink: 0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-swatch-more {
+      flex: 0 0 auto !important;
+    }
+
+
+    /* =====================================
+       VIEW COLLECTION
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .prm-collection-view-all {
+      margin-top: 28px;
+    }
+
+  }
+
+
+  /* V1 feedback — visible product carousel controls */
+  #shopify-section-{{ section.id }} .prm-launch-side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  #shopify-section-{{ section.id }} .prm-launch-arrows{display:flex;gap:7px;margin-left:auto}
+  #shopify-section-{{ section.id }} .prm-launch-arrows button{width:42px;height:42px;border:1px solid rgba(20,20,20,.16);border-radius:50%;background:#fff;color:#141414;cursor:pointer;transition:background .25s ease,color .25s ease,transform .25s ease}
+  #shopify-section-{{ section.id }} .prm-launch-arrows button:hover{background:#141414;color:#fff;transform:translateY(-2px)}
+  @media(min-width:981px){
+    #shopify-section-{{ section.id }} .prm-product-grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 54px)/4)!important;gap:18px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;padding-bottom:6px!important}
+    #shopify-section-{{ section.id }} .prm-product-grid::-webkit-scrollbar{display:none!important}
+    #shopify-section-{{ section.id }} .prm-product{scroll-snap-align:start!important}
+  }
+  @media(max-width:980px){#shopify-section-{{ section.id }} .prm-launch-side{align-items:flex-start}#shopify-section-{{ section.id }} .prm-launch-arrows{margin-left:0}}
+</style>
+
+
+<script>
+
+  (function () {
+
+    function initRivarieCollectionFilter(root) {
+
+      if (!root) return;
+
+      if (root.dataset.rivarieCollectionFilterReady === 'true') {
+        return;
+      }
+
+      root.dataset.rivarieCollectionFilterReady = 'true';
+
+
+      const buttons = Array.from(
+        root.querySelectorAll('[data-prm-filter]')
+      );
+
+      const panels = Array.from(
+        root.querySelectorAll('[data-prm-panel]')
+      );
+
+
+      if (!buttons.length || !panels.length) {
+        return;
+      }
+
+
+      function activateCollection(target) {
+
+        buttons.forEach(function (button) {
+
+          const isActive =
+            button.dataset.prmFilter === target;
+
+          button.classList.toggle(
+            'is-active',
+            isActive
+          );
+
+          button.setAttribute(
+            'aria-selected',
+            isActive ? 'true' : 'false'
+          );
+
+          button.tabIndex =
+            isActive ? 0 : -1;
+
+        });
+
+
+        panels.forEach(function (panel) {
+
+          const isActive =
+            panel.dataset.prmPanel === target;
+
+          panel.hidden = !isActive;
+
+          panel.classList.toggle(
+            'is-active',
+            isActive
+          );
+
+          if (
+            isActive &&
+            window.matchMedia('(max-width: 640px)').matches
+          ) {
+
+            const productRail =
+              panel.querySelector('.prm-product-grid');
+
+            if (productRail) {
+              productRail.scrollLeft = 0;
+            }
+
+          }
+
+        });
+
+
+        const activeButton =
+          root.querySelector(
+            '[data-prm-filter="' + target + '"]'
+          );
+
+
+        if (activeButton) {
+
+          activeButton.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            inline: 'center'
+          });
+
+        }
+
+      }
+
+
+      buttons.forEach(function (button) {
+
+        button.addEventListener(
+          'click',
+          function () {
+
+            activateCollection(
+              button.dataset.prmFilter
+            );
+
+          }
+        );
+
+
+        button.addEventListener(
+          'keydown',
+          function (event) {
+
+            const currentIndex =
+              buttons.indexOf(button);
+
+            let nextIndex = currentIndex;
+
+
+            if (
+              event.key === 'ArrowRight' ||
+              event.key === 'ArrowDown'
+            ) {
+
+              nextIndex =
+                (currentIndex + 1) %
+                buttons.length;
+
+            }
+
+
+            if (
+              event.key === 'ArrowLeft' ||
+              event.key === 'ArrowUp'
+            ) {
+
+              nextIndex =
+                (
+                  currentIndex -
+                  1 +
+                  buttons.length
+                ) %
+                buttons.length;
+
+            }
+
+
+            if (
+              nextIndex !== currentIndex
+            ) {
+
+              event.preventDefault();
+
+              const nextButton =
+                buttons[nextIndex];
+
+              nextButton.focus();
+
+              activateCollection(
+                nextButton.dataset.prmFilter
+              );
+
+            }
+
+          }
+        );
+
+      });
+
+    }
+
+
+    function initRivarieRandomProducts(root) {
+      if (!root || root.dataset.rivarieRandomProductsReady === 'true') return;
+      root.dataset.rivarieRandomProductsReady = 'true';
+
+      const grids = Array.from(
+        root.querySelectorAll('[data-rv-random-product-grid]')
+      );
+
+      grids.forEach(function(grid){
+        const cards = Array.from(
+          grid.querySelectorAll('[data-rv-random-product]')
+        );
+
+        const visibleCount = Math.max(
+          1,
+          parseInt(grid.dataset.rvVisibleProducts || '4', 10)
+        );
+
+        if (!cards.length) {
+          grid.classList.add('is-randomized');
+          return;
+        }
+
+        const storageKey =
+          'rivarieLaunchSelection:' +
+          '{{ section.id }}:' +
+          (grid.closest('[data-prm-panel]')?.dataset.prmPanel || '1');
+
+        let previousSelection = '';
+
+        try {
+          previousSelection =
+            window.sessionStorage.getItem(storageKey) || '';
+        } catch(error) {}
+
+
+        function shuffledCards(){
+          const shuffled = cards.slice();
+
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = shuffled[i];
+            shuffled[i] = shuffled[j];
+            shuffled[j] = temp;
+          }
+
+          return shuffled;
+        }
+
+
+        let shuffled = shuffledCards();
+        let selectedIds = shuffled
+          .slice(0, Math.min(visibleCount, shuffled.length))
+          .map(function(card){
+            return card.dataset.productId || '';
+          })
+          .join(',');
+
+
+        /* Avoid showing the exact same launch selection after refresh
+           whenever the collection contains enough products. */
+        if (
+          cards.length > visibleCount &&
+          previousSelection &&
+          selectedIds === previousSelection
+        ) {
+          for (let attempt = 0; attempt < 12; attempt++) {
+            shuffled = shuffledCards();
+
+            selectedIds = shuffled
+              .slice(0, Math.min(visibleCount, shuffled.length))
+              .map(function(card){
+                return card.dataset.productId || '';
+              })
+              .join(',');
+
+            if (selectedIds !== previousSelection) break;
+          }
+        }
+
+
+        shuffled.forEach(function(card, index){
+          grid.appendChild(card);
+
+          if (index < visibleCount) {
+            card.hidden = false;
+            card.removeAttribute('aria-hidden');
+          } else {
+            card.hidden = true;
+            card.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+
+        try {
+          window.sessionStorage.setItem(
+            storageKey,
+            selectedIds
+          );
+        } catch(error) {}
+
+
+        grid.classList.add('is-randomized');
+        grid.scrollLeft = 0;
+      });
+    }
+
+
+    function initRivarieProductArrows(root) {
+      if (!root || root.dataset.rivarieProductArrowsReady === 'true') return;
+      root.dataset.rivarieProductArrowsReady = 'true';
+      const prev = root.querySelector('[data-prm-products-prev]');
+      const next = root.querySelector('[data-prm-products-next]');
+      if (!prev || !next) return;
+      const getRail = () => root.querySelector('.prm-collection-panel.is-active .prm-product-grid') || root.querySelector('.prm-product-grid');
+      const move = direction => {
+        const rail = getRail();
+        if (!rail) return;
+        const card = rail.querySelector('.prm-product');
+        const distance = card ? card.getBoundingClientRect().width + 18 : rail.clientWidth * .8;
+        rail.scrollBy({ left: direction * distance, behavior: 'smooth' });
+      };
+      prev.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+    }
+
+
+    function syncRivarieQuickAddVariants(product, selectedColorName) {
+      if (!product) return;
+
+      const jsonNode = product.querySelector('[data-rv-card-variants]');
+      const sizeControls = Array.from(
+        product.querySelectorAll('[data-rv-card-quick-add][data-rv-quick-size]')
+      );
+
+      if (!jsonNode || !sizeControls.length) return;
+
+      let variants = product._rvQuickVariants;
+
+      if (!variants) {
+        try {
+          variants = JSON.parse(jsonNode.textContent || '[]');
+          product._rvQuickVariants = variants;
+        } catch (error) {
+          variants = [];
+        }
+      }
+
+      const sizeIndex = parseInt(product.dataset.rvSizeIndex || '', 10);
+      const colorIndex = parseInt(product.dataset.rvColorIndex || '', 10);
+
+      const activeSwatch =
+        product.querySelector('[data-rv-color-swatch].is-active') ||
+        product.querySelector('[data-rv-color-swatch][aria-pressed="true"]');
+
+      const colorName =
+        selectedColorName ||
+        (activeSwatch ? activeSwatch.dataset.colorName : '') ||
+        '';
+
+      const normalize = function(value) {
+        return String(value == null ? '' : value).trim().toLowerCase();
+      };
+
+      sizeControls.forEach(function(control) {
+        const wantedSize = normalize(control.dataset.rvQuickSize);
+
+        const variant = variants.find(function(item) {
+          if (!item || !Array.isArray(item.options)) return false;
+
+          const sizeMatches =
+            Number.isNaN(sizeIndex) ||
+            normalize(item.options[sizeIndex]) === wantedSize;
+
+          const colorMatches =
+            Number.isNaN(colorIndex) ||
+            !colorName ||
+            normalize(item.options[colorIndex]) === normalize(colorName);
+
+          return sizeMatches && colorMatches;
+        });
+
+        if (variant && variant.id && variant.available !== false) {
+          control.dataset.variantId = String(variant.id);
+          control.setAttribute('aria-disabled', 'false');
+          control.classList.remove('is-unavailable');
+        } else {
+          control.dataset.variantId = '';
+          control.setAttribute('aria-disabled', 'true');
+          control.classList.add('is-unavailable');
+        }
+      });
+    }
+
+
+    function initRivarieQuickAddSizes(root) {
+      if (!root) return;
+
+      root.querySelectorAll('[data-rv-quick-product]').forEach(function(product) {
+        syncRivarieQuickAddVariants(product);
+      });
+
+      if (root.dataset.rivarieQuickSizeKeysReady === 'true') return;
+      root.dataset.rivarieQuickSizeKeysReady = 'true';
+
+      root.addEventListener('keydown', function(event) {
+        const control = event.target.closest(
+          '[data-rv-card-quick-add][data-rv-quick-size]'
+        );
+
+        if (!control || !root.contains(control)) return;
+
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          control.click();
+        }
+      });
+    }
+
+
+    function initRivarieVariantSwatches(root) {
+      if (!root || root.dataset.rivarieVariantSwatchesReady === 'true') return;
+      root.dataset.rivarieVariantSwatchesReady = 'true';
+
+      const preloadedImages = new Set();
+
+      function preloadImage(src) {
+        if (!src || preloadedImages.has(src)) return;
+
+        preloadedImages.add(src);
+
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = src;
+      }
+
+      /* Preload the 720px variant images for the product cards that are
+         actually visible. This keeps the swatch click instant without
+         downloading every 1400px variant image in the collection. */
+      root.querySelectorAll(
+        '.prm-product:not([hidden]) [data-rv-color-swatch][data-image-src-small]'
+      ).forEach(function(swatch){
+        preloadImage(swatch.dataset.imageSrcSmall);
+      });
+
+      function applySwatch(swatch, updateActiveState) {
+        if (!swatch) return;
+
+        const product = swatch.closest('.prm-product');
+        if (!product) return;
+
+        const group = swatch.closest('.prm-swatches');
+        if (updateActiveState && group) {
+          group.querySelectorAll('[data-rv-color-swatch]').forEach(function(item){
+            item.classList.toggle('is-active', item === swatch);
+            item.setAttribute('aria-pressed', item === swatch ? 'true' : 'false');
+          });
+        }
+
+        syncRivarieQuickAddVariants(
+          product,
+          swatch.dataset.colorName || ''
+        );
+
+        const primary = product.querySelector('.prm-product-primary');
+        const src = swatch.dataset.imageSrc;
+        const srcSmall = swatch.dataset.imageSrcSmall;
+
+        /* The product card never needs the 1400px file to render sharply.
+           Use the preloaded 720px Shopify variant image immediately.
+           This removes the several-second network wait on swatch click. */
+        const instantSrc = srcSmall || src;
+
+        if (primary && instantSrc) {
+          primary.src = instantSrc;
+          primary.removeAttribute('srcset');
+          primary.removeAttribute('sizes');
+
+          if (srcSmall) {
+            primary.setAttribute('data-rv-mobile-src', srcSmall);
+          }
+
+          primary.alt =
+            (swatch.dataset.colorName || '') +
+            (swatch.dataset.colorName ? ' - ' : '') +
+            (primary.alt || '');
+
+          product.classList.add('is-swatch-preview');
+        }
+
+        const variantUrl = swatch.dataset.variantUrl;
+        if (variantUrl) {
+          product.querySelectorAll('a[href]').forEach(function(link){
+            if (link.classList.contains('prm-product-media') || link.closest('.prm-product-info')) {
+              link.href = variantUrl;
+            }
+          });
+        }
+
+        if (!product.dataset.rvSwatchLeaveBound) {
+          product.dataset.rvSwatchLeaveBound = 'true';
+
+          product.addEventListener('mouseleave', function(){
+            product.classList.remove('is-swatch-preview');
+          });
+        }
+      }
+
+      /* If the customer moves toward a swatch before clicking, make sure
+         its small variant image is already in browser cache. */
+      root.addEventListener('pointerover', function(event){
+        const swatch = event.target.closest('[data-rv-color-swatch]');
+        if (!swatch || !root.contains(swatch)) return;
+
+        preloadImage(
+          swatch.dataset.imageSrcSmall ||
+          swatch.dataset.imageSrc
+        );
+      });
+
+      root.addEventListener('focusin', function(event){
+        const swatch = event.target.closest('[data-rv-color-swatch]');
+        if (!swatch || !root.contains(swatch)) return;
+
+        preloadImage(
+          swatch.dataset.imageSrcSmall ||
+          swatch.dataset.imageSrc
+        );
+      });
+
+      root.addEventListener('click', function(event){
+        const swatch = event.target.closest('[data-rv-color-swatch]');
+        if (!swatch || !root.contains(swatch)) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        applySwatch(swatch, true);
+      });
+
+      /* Keep Shopify backend image #1 untouched on initial load.
+         The swatch changes the image only after the customer clicks it. */
+      root.querySelectorAll('.prm-product .prm-swatch.is-active[data-rv-color-swatch]').forEach(function(swatch){
+        swatch.setAttribute('aria-pressed', 'true');
+      });
+    }
+
+
+    const sectionRoot =
+      document.getElementById(
+        'shopify-section-{{ section.id }}'
+      );
+
+
+    initRivarieCollectionFilter(
+      sectionRoot
+    );
+    initRivarieRandomProducts(sectionRoot);
+    initRivarieProductArrows(sectionRoot);
+    initRivarieQuickAddSizes(sectionRoot);
+    initRivarieVariantSwatches(sectionRoot);
+
+
+    document.addEventListener(
+      'shopify:section:load',
+      function (event) {
+
+        if (
+          event.detail &&
+          event.detail.sectionId ===
+          '{{ section.id }}'
+        ) {
+
+          initRivarieCollectionFilter(
+            event.target
+          );
+          initRivarieRandomProducts(event.target);
+          initRivarieProductArrows(event.target);
+          initRivarieQuickAddSizes(event.target);
+          initRivarieVariantSwatches(event.target);
+
+        }
+
+      }
+    );
+
+  })();
+
+</script>
+
+
+
+<style id="rv-featured-swatch-no-crop">
+  /* The visual dot stays 14px, but the control owns a full 22px box.
+     Nothing extends beyond the control, so the first swatch cannot clip. */
+  #shopify-section-{{ section.id }} .prm-swatches{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+
+    gap:7px !important;
+
+    padding:3px 0 !important;
+    margin:0 !important;
+
+    overflow:visible !important;
+  }
+
+  #shopify-section-{{ section.id }} .prm-swatch{
+    position:relative !important;
+
+    display:inline-block !important;
+    flex:0 0 22px !important;
+
+    width:22px !important;
+    height:22px !important;
+    min-width:22px !important;
+    min-height:22px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-radius:50% !important;
+
+    background:none !important;
+
+    overflow:hidden !important;
+
+    box-sizing:border-box !important;
+  }
+
+  /* Inner 14px color dot. */
+  #shopify-section-{{ section.id }} .prm-swatch::before{
+    content:"" !important;
+
+    position:absolute !important;
+    inset:4px !important;
+
+    border-radius:50% !important;
+
+    background-color:var(--swatch,#d8d8d8) !important;
+    background-image:var(--swatch-image,none) !important;
+    background-repeat:no-repeat !important;
+    background-position:center !important;
+    background-size:cover !important;
+
+    border:1px solid rgba(20,20,20,.18) !important;
+
+    box-sizing:border-box !important;
+  }
+
+  /* Selection ring remains inside the reserved 22px control box. */
+  #shopify-section-{{ section.id }} .prm-swatch::after{
+    content:"" !important;
+
+    position:absolute !important;
+    inset:0 !important;
+
+    display:block !important;
+
+    border:1px solid transparent !important;
+    border-radius:50% !important;
+
+    box-sizing:border-box !important;
+
+    pointer-events:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .prm-swatch.is-active::after{
+    border-color:#141414 !important;
+  }
+
+
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .prm-swatches{
+      flex-wrap:nowrap !important;
+    }
+  }
+</style>
+
+
+
+<style id="rv-launch-title-size-refine">
+  #shopify-section-{{ section.id }} .prm-launch h2,
+  #shopify-section-{{ section.id }} .prm-launch-top h2{
+    font-size:clamp(31px,3.2vw,50px) !important;
+    line-height:1.04 !important;
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .prm-launch h2,
+    #shopify-section-{{ section.id }} .prm-launch-top h2{
+      font-size:31px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE launch edit",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor",
+      "default": "new"
+    },
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "New / SS26"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The launch edit."
+    },
+
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Core silhouettes built around softness, support and clean studio-to-street function."
+    },
+
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "Shop all label",
+      "default": "Shop all"
+    },
+
+    {
+      "type": "url",
+      "id": "shop_all_link",
+      "label": "Shop all link"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Collection filters"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show collection filters",
+      "default": true
+    },
+
+
+    {
+      "type": "text",
+      "id": "filter_1_label",
+      "label": "Filter 1 label",
+      "default": "New arrivals"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Filter 1 collection"
+    },
+
+
+    {
+      "type": "text",
+      "id": "filter_2_label",
+      "label": "Filter 2 label",
+      "default": "Leggings"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Filter 2 collection"
+    },
+
+
+    {
+      "type": "text",
+      "id": "filter_3_label",
+      "label": "Filter 3 label",
+      "default": "Sports bras"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Filter 3 collection"
+    },
+
+
+    {
+      "type": "text",
+      "id": "filter_4_label",
+      "label": "Filter 4 label",
+      "default": "Sets"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection_4",
+      "label": "Filter 4 collection"
+    },
+
+
+    {
+      "type": "text",
+      "id": "filter_5_label",
+      "label": "Filter 5 label",
+      "default": "Tops"
+    },
+
+    {
+      "type": "collection",
+      "id": "collection_5",
+      "label": "Filter 5 collection"
+    },
+
+
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "label": "Products per collection",
+      "default": 8
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_collection_link",
+      "label": "Show view collection link",
+      "default": true
+    },
+
+    {
+      "type": "text",
+      "id": "collection_link_label",
+      "label": "View collection label",
+      "default": "View full collection"
+    },
+
+    {
+      "type": "text",
+      "id": "empty_collection_text",
+      "label": "Empty collection text",
+      "default": "No products available in this collection yet."
+    },
+
+
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+
+    {
+      "type": "text",
+      "id": "available_sizes_label",
+      "label": "Sizes tray label",
+      "default": "Available sizes"
+    },
+
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "Tray action label",
+      "default": "Quick add"
+    },
+
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+
+    {
+      "type": "text",
+      "id": "from_label",
+      "label": "Variable price prefix",
+      "default": "From"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_size_tray",
+      "label": "Show size hover tray",
+      "default": true
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_collection_swatches",
+      "label": "Show colour swatches",
+      "default": true
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_product_type",
+      "label": "Show product type",
+      "default": false
+    },
+
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Desktop columns",
+      "default": 4
+    },
+
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop top",
+      "default": 74
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop bottom",
+      "default": 82
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile top",
+      "default": 52
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile bottom",
+      "default": 58
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "product",
+      "name": "Fallback product",
+
+      "settings": [
+
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify product"
+        },
+
+        {
+          "type": "image_picker",
+          "id": "image_primary",
+          "label": "Primary image override"
+        },
+
+        {
+          "type": "image_picker",
+          "id": "image_secondary",
+          "label": "Hover image override"
+        },
+
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title override"
+        },
+
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Fallback link"
+        },
+
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Fallback price",
+          "default": "$—"
+        },
+
+        {
+          "type": "checkbox",
+          "id": "show_size_tray",
+          "label": "Show hover size tray",
+          "default": true
+        },
+
+        {
+          "type": "text",
+          "id": "sizes",
+          "label": "Fallback sizes, comma-separated",
+          "default": "XS,S,M,L,XL"
+        },
+
+        {
+          "type": "checkbox",
+          "id": "show_swatches",
+          "label": "Show colour swatches",
+          "default": true
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_1",
+          "label": "Swatch 1",
+          "default": "#DDD2C1"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_1_name",
+          "label": "Swatch 1 name",
+          "default": "Oatmeal"
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_2",
+          "label": "Swatch 2",
+          "default": "#9AA38F"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_2_name",
+          "label": "Swatch 2 name",
+          "default": "Sage"
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_3",
+          "label": "Swatch 3",
+          "default": "#171717"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_3_name",
+          "label": "Swatch 3 name",
+          "default": "Black"
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_4",
+          "label": "Swatch 4",
+          "default": "#141414"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_4_name",
+          "label": "Swatch 4 name"
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_5",
+          "label": "Swatch 5",
+          "default": "#D8D8D8"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_5_name",
+          "label": "Swatch 5 name"
+        },
+
+        {
+          "type": "color",
+          "id": "swatch_6",
+          "label": "Swatch 6",
+          "default": "#D8D8D8"
+        },
+
+        {
+          "type": "text",
+          "id": "swatch_6_name",
+          "label": "Swatch 6 name"
+        }
+
+      ]
+    }
+
+  ],
+
+  "max_blocks": 8,
+
+  "presets": [
+    {
+      "name": "RIVARIE launch edit",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

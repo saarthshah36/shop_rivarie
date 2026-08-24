@@ -1,0 +1,25 @@
+<section class="rv-account-page">
+  <div class="rv-account-page__shell">
+    <header class="rv-account-page__head">
+      <div><span class="rv-editorial-kicker">RIVARIE / ACCOUNT</span><h1>Welcome back{% if customer.first_name != blank %}, {{ customer.first_name | escape }}{% endif %}.</h1></div>
+      <a href="{{ routes.account_logout_url }}">Log out</a>
+    </header>
+
+    <div class="rv-account-page__grid">
+      <aside class="rv-account-page__profile">
+        <span>PROFILE</span>
+        <dl><div><dt>Name</dt><dd>{{ customer.name | escape }}</dd></div><div><dt>Email</dt><dd>{{ customer.email | escape }}</dd></div>{% if customer.default_address.phone != blank %}<div><dt>Phone</dt><dd>{{ customer.default_address.phone | escape }}</dd></div>{% endif %}{% if customer.metafields.custom.birthdate != blank %}<div><dt>Birthdate</dt><dd>{{ customer.metafields.custom.birthdate | metafield_text }}</dd></div>{% endif %}{% if customer.metafields.custom.rewards_points != blank %}<div><dt>RIVARIE Rewards Points</dt><dd>{{ customer.metafields.custom.rewards_points | metafield_text }}</dd></div>{% endif %}</dl>
+        <a class="rv-account-page__textlink" href="{{ routes.account_addresses_url }}">Manage addresses <span>↗</span></a>
+        <a class="rv-account-page__textlink" href="/pages/rewards">RIVARIE Rewards <span>↗</span></a>
+      </aside>
+
+      <main class="rv-account-page__orders">
+        <div class="rv-account-page__orders-head"><div><span>ORDERS</span><h2>Your order history.</h2></div><a href="{{ routes.all_products_collection_url }}">Shop now <span>↗</span></a></div>
+        {% render 'customer-orders' %}
+      </main>
+    </div>
+  </div>
+</section>
+<style>
+.rv-account-page{background:#fff;color:#141414;padding:44px 0 90px}.rv-account-page__shell{width:min(1380px,calc(100% - 48px));margin:0 auto}.rv-account-page__head{display:flex;align-items:end;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(20,20,20,.12)}.rv-account-page__head h1{font-size:clamp(38px,4vw,60px);font-weight:400;line-height:1;letter-spacing:-.045em;margin:9px 0 0}.rv-account-page__head>a{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #141414;padding-bottom:4px}.rv-account-page__grid{display:grid;grid-template-columns:320px 1fr;gap:64px;padding-top:36px}.rv-account-page__profile{background:#F2F1EC;border-radius:20px;padding:24px;height:max-content}.rv-account-page__profile>span,.rv-account-page__orders-head span{font-size:8px;letter-spacing:.13em;color:#75736d}.rv-account-page__profile dl{margin:22px 0}.rv-account-page__profile dl>div{padding:13px 0;border-top:1px solid rgba(20,20,20,.12)}.rv-account-page__profile dt{font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:#79766f}.rv-account-page__profile dd{font-size:12px;margin:5px 0 0}.rv-account-page__textlink{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(20,20,20,.12);font-size:11px}.rv-account-page__orders-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}.rv-account-page__orders-head h2{font-size:28px;font-weight:400;letter-spacing:-.035em;margin:7px 0 0}.rv-account-page__orders-head>a{font-size:10px;text-transform:uppercase;letter-spacing:.07em}.rv-account-page .responsive-table{font-size:11px}.rv-account-page .sf__btn{background:#141414;color:#fff;border-color:#141414;border-radius:999px}.rv-account-page .notification{background:#F2F1EC;border:0;border-radius:16px;padding:22px}.rv-account-page .notification a{color:#141414!important}@media(max-width:850px){.rv-account-page__grid{grid-template-columns:1fr;gap:30px}.rv-account-page__profile{order:2}}@media(max-width:640px){.rv-account-page__shell{width:calc(100% - 36px)}.rv-account-page__head{align-items:flex-start;flex-direction:column}.rv-account-page__orders-head{align-items:flex-start;flex-direction:column}}
+</style>

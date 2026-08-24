@@ -1,0 +1,437 @@
+{% liquid
+  assign cta_link = section.settings.cta_link
+
+  if cta_link == blank
+    assign cta_link = '#new'
+  endif
+%}
+
+<section
+  class="rv-motion"
+  id="{{ section.settings.anchor_id | default: 'move' }}"
+  style="
+    height:{{ section.settings.section_height }}vh;
+    background:{{ section.settings.background }};
+  "
+>
+
+  <div class="rv-motion-sticky">
+
+    <div class="rv-motion-index">
+      {{ section.settings.index_text | escape }}
+    </div>
+
+
+    <div class="rv-motion-ghost rv-motion-ghost-a">
+      {{ section.settings.ghost_1 | escape }}
+    </div>
+
+    <div class="rv-motion-ghost rv-motion-ghost-b">
+      {{ section.settings.ghost_2 | escape }}
+    </div>
+
+
+    <div
+      class="rv-motion-media"
+      id="rvMotionMedia"
+    >
+
+      {% if section.settings.media_type == 'image' %}
+
+        {% if section.settings.image != blank %}
+
+          <picture class="rv-motion-picture">
+
+            {% if section.settings.image_mobile != blank %}
+
+              <source
+                media="(max-width: 640px)"
+                srcset="
+                  {{ section.settings.image_mobile | image_url: width: 480 }} 480w,
+                  {{ section.settings.image_mobile | image_url: width: 640 }} 640w,
+                  {{ section.settings.image_mobile | image_url: width: 750 }} 750w,
+                  {{ section.settings.image_mobile | image_url: width: 900 }} 900w,
+                  {{ section.settings.image_mobile | image_url: width: 1080 }} 1080w,
+                  {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w
+                "
+                sizes="100vw"
+              >
+
+            {% endif %}
+
+
+            <img
+              class="rv-motion-image"
+              src="{{ section.settings.image | image_url: width: 1800 }}"
+              srcset="
+                {{ section.settings.image | image_url: width: 750 }} 750w,
+                {{ section.settings.image | image_url: width: 1100 }} 1100w,
+                {{ section.settings.image | image_url: width: 1400 }} 1400w,
+                {{ section.settings.image | image_url: width: 1800 }} 1800w,
+                {{ section.settings.image | image_url: width: 2200 }} 2200w,
+                {{ section.settings.image | image_url: width: 2600 }} 2600w,
+                {{ section.settings.image | image_url: width: 3000 }} 3000w
+              "
+              sizes="100vw"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+              alt="{% if section.settings.image_alt != blank %}{{ section.settings.image_alt | escape }}{% else %}{{ section.settings.image.alt | default: shop.name | escape }}{% endif %}"
+              loading="lazy"
+              decoding="async"
+            >
+
+          </picture>
+
+
+        {% else %}
+
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg rv-motion-image-placeholder' }}
+
+        {% endif %}
+
+
+      {% else %}
+
+
+        {% if section.settings.video != blank %}
+
+          {{
+            section.settings.video
+            | video_tag:
+              autoplay: false,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              preload: 'none',
+              class: 'rv-lazy-video'
+          }}
+
+        {% else %}
+
+          <video
+            class="rv-lazy-video"
+            loop
+            muted
+            playsinline
+            preload="none"
+            src="{{ 'rivarie-motion.mp4' | asset_url }}"
+          ></video>
+
+        {% endif %}
+
+      {% endif %}
+
+
+      <div class="rv-motion-rule"></div>
+
+
+      <div class="rv-motion-caption">
+
+        <span>
+          {{ section.settings.caption_label | escape }}
+        </span>
+
+        <p>
+          {{ section.settings.caption | escape }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="rv-motion-built">
+
+      <span>
+        {{ section.settings.built_1 | escape }}
+      </span>
+
+      <span>
+        {{ section.settings.built_2 | escape }}
+      </span>
+
+
+      {% if section.settings.cta_label != blank %}
+
+        <a
+          class="rv-motion-cta"
+          href="{{ cta_link }}"
+        >
+          {{ section.settings.cta_label | escape }}
+          <i>↗</i>
+        </a>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* ==========================================
+     PHOTO SUPPORT
+     Keeps existing motion media effect intact
+     ========================================== */
+
+  #shopify-section-{{ section.id }} .rv-motion-picture{
+    position:absolute;
+
+    inset:0;
+
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+    padding:0;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-motion-image{
+    position:absolute;
+
+    inset:0;
+
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+    padding:0;
+
+    object-fit:cover;
+
+    object-position:
+      center
+      {{ section.settings.image_position }}%;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-motion-image-placeholder{
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+  }
+
+
+
+  /* ==========================================
+     MOBILE
+     ========================================== */
+
+  @media(max-width:640px){
+
+    #shopify-section-{{ section.id }} .rv-motion{
+      height:
+        {{ section.settings.section_height_mobile }}vh !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-motion-image{
+      object-position:
+        center
+        {{ section.settings.image_position_mobile }}% !important;
+    }
+
+  }
+
+</style>
+
+
+{% schema %}
+{
+  "name": "RIVARIE motion",
+
+  "settings": [
+
+    {
+      "type":"text",
+      "id":"anchor_id",
+      "label":"Section anchor",
+      "default":"move"
+    },
+
+    {
+      "type":"text",
+      "id":"index_text",
+      "label":"Index",
+      "default":"02 / MOTION LANGUAGE"
+    },
+
+    {
+      "type":"text",
+      "id":"ghost_1",
+      "label":"Background line 1",
+      "default":"ROOTED IN"
+    },
+
+    {
+      "type":"text",
+      "id":"ghost_2",
+      "label":"Background line 2",
+      "default":"INTENTION."
+    },
+
+
+    {
+      "type":"header",
+      "content":"Media"
+    },
+
+    {
+      "type":"select",
+      "id":"media_type",
+      "label":"Media type",
+      "default":"video",
+      "options":[
+        {
+          "value":"video",
+          "label":"Video"
+        },
+        {
+          "value":"image",
+          "label":"Photo"
+        }
+      ]
+    },
+
+    {
+      "type":"video",
+      "id":"video",
+      "label":"Motion video",
+      "info":"Used when Media type is Video. Leave blank to use the preview video."
+    },
+
+    {
+      "type":"image_picker",
+      "id":"image",
+      "label":"Desktop photo",
+      "info":"Upload the original high-resolution campaign photo for the best quality."
+    },
+
+    {
+      "type":"image_picker",
+      "id":"image_mobile",
+      "label":"Mobile photo",
+      "info":"Optional. Upload a vertical/mobile crop. If blank, the desktop photo will be used."
+    },
+
+    {
+      "type":"text",
+      "id":"image_alt",
+      "label":"Photo alt text",
+      "default":"RIVARIE movement campaign"
+    },
+
+    {
+      "type":"range",
+      "id":"image_position",
+      "min":0,
+      "max":100,
+      "step":1,
+      "unit":"%",
+      "label":"Desktop photo vertical position",
+      "default":50
+    },
+
+    {
+      "type":"range",
+      "id":"image_position_mobile",
+      "min":0,
+      "max":100,
+      "step":1,
+      "unit":"%",
+      "label":"Mobile photo vertical position",
+      "default":50
+    },
+
+
+    {
+      "type":"text",
+      "id":"caption_label",
+      "label":"Caption label",
+      "default":"NATURE / MOVEMENT"
+    },
+
+    {
+      "type":"textarea",
+      "id":"caption",
+      "label":"Caption",
+      "default":"Soft light. Open space. Movement without noise."
+    },
+
+    {
+      "type":"text",
+      "id":"built_1",
+      "label":"Closing line 1",
+      "default":"BUILT"
+    },
+
+    {
+      "type":"text",
+      "id":"built_2",
+      "label":"Closing line 2",
+      "default":"TO MOVE."
+    },
+
+    {
+      "type":"text",
+      "id":"cta_label",
+      "label":"CTA label",
+      "default":"Explore the collection"
+    },
+
+    {
+      "type":"url",
+      "id":"cta_link",
+      "label":"CTA link"
+    },
+
+    {
+      "type":"color",
+      "id":"background",
+      "label":"Background",
+      "default":"#F5F4F1"
+    },
+
+    {
+      "type":"range",
+      "id":"section_height",
+      "min":115,
+      "max":190,
+      "step":1,
+      "unit":"vh",
+      "label":"Desktop scroll length",
+      "default":155
+    },
+
+    {
+      "type":"range",
+      "id":"section_height_mobile",
+      "min":110,
+      "max":170,
+      "step":1,
+      "unit":"vh",
+      "label":"Mobile scroll length",
+      "default":135
+    }
+
+  ],
+
+  "presets":[
+    {
+      "name":"RIVARIE motion"
+    }
+  ]
+}
+{% endschema %}

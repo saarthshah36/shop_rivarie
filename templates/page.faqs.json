@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-faq",
+      "blocks": {
+        "size": {
+          "type": "faq",
+          "settings": {
+            "question": "How should I choose my size?",
+            "answer": "<p>Rivarie is available in S, M, L and XL. Use the Size Guide and the garment-specific fit information on each product page to choose your size.</p>",
+            "open": true
+          }
+        },
+        "care": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I care for RIVARIE pieces?",
+            "answer": "<p>Follow the care instructions shown for the specific product and on the garment care label to preserve the fabric and finish.</p>",
+            "open": false
+          }
+        },
+        "delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I find delivery information?",
+            "answer": "<p>Free US <a href=\"/policies/shipping-policy\" title=\"Shipping Policy\">shipping</a> is available on orders over $99. Regional shipping rates are calculated at checkout for other orders and destinations.</p>",
+            "open": false
+          }
+        },
+        "returns": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your returns policy?",
+            "answer": "<p><a href=\"/policies/refund-policy\" title=\"Refund Policy\">Returns</a> are accepted within 30 days for unused, tag-intact items. Return shipping is free for damages or fulfilment errors; standard returns are customer-paid.</p>",
+            "open": false
+          }
+        },
+        "contact": {
+          "type": "faq",
+          "settings": {
+            "question": "How can I contact RIVARIE?",
+            "answer": "<p>Use the <a href=\"/pages/contact\" title=\"Contact\">Contact</a> page to send a message directly through the store.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "size",
+        "care",
+        "delivery",
+        "returns",
+        "contact"
+      ],
+      "settings": {
+        "kicker": "RIVARIE / HELP",
+        "heading": "Questions, answered.",
+        "intro": "Sizing, care, delivery and the details that make choosing your RIVARIE pieces easier.",
+        "aside_text": "Still need a hand? Send us a note and we’ll help you find the right answer.",
+        "contact_link": "shopify://pages/contact",
+        "contact_label": "Contact us",
+        "section_width": 1440,
+        "hero_copy_width": 720,
+        "column_gap": 90,
+        "padding_top": 110,
+        "padding_bottom": 120,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 70,
+        "background": "#f7f7f4",
+        "text_color": "#141414",
+        "muted_text_color": "#676b74",
+        "line_color": "#d8d8d2"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

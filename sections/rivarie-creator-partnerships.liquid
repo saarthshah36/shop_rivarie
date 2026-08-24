@@ -1,0 +1,323 @@
+<section class="rv-partners" id="RivariePartners-{{ section.id }}">
+  <div class="rv-partners__shell">
+
+    <div class="rv-partners__intro">
+      <span class="rv-editorial-kicker">RIVARIE / CREATOR PARTNERSHIPS</span>
+      <h1>Move with us.</h1>
+      <p>Interested in creating with RIVARIE? Tell us about your work, your community and the way movement fits into your world.</p>
+    </div>
+
+    {% form 'contact', class:'rv-partners__form' %}
+      {% if form.posted_successfully? %}
+        <p class="rv-form-success">Thank you — your application has been received.</p>
+      {% endif %}
+
+      {% if form.errors %}
+        <div class="rv-form-error">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <div class="rv-partners__grid">
+        <label>
+          <span>Name *</span>
+          <input type="text" name="contact[name]" required>
+        </label>
+
+        <label>
+          <span>Email *</span>
+          <input type="email" name="contact[email]" required>
+        </label>
+
+        <label>
+          <span>Location *</span>
+          <input type="text" name="contact[Location]" required>
+        </label>
+
+        <label>
+          <span>Primary platform *</span>
+          <select name="contact[Primary platform]" required>
+            <option value="">Select</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>YouTube</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Instagram handle</span>
+          <input type="text" name="contact[Instagram]">
+        </label>
+
+        <label>
+          <span>TikTok handle</span>
+          <input type="text" name="contact[TikTok]">
+        </label>
+
+        <label>
+          <span>Audience size</span>
+          <input type="text" name="contact[Audience size]">
+        </label>
+
+        <label>
+          <span>Content / portfolio link</span>
+          <input type="url" name="contact[Portfolio]">
+        </label>
+
+        <label class="rv-partners__wide">
+          <span>Tell us about your community and why RIVARIE feels like a fit *</span>
+          <textarea name="contact[body]" required></textarea>
+        </label>
+      </div>
+
+      <button type="submit">
+        Submit application
+        <span>↗</span>
+      </button>
+    {% endform %}
+
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .rv-partners{
+  --rv-partners-font:var(--font-body-family, "Poppins", sans-serif);
+
+  background:#fff;
+  padding:clamp(48px,7vw,92px) 0 100px;
+  color:#141414;
+
+  font-family:var(--rv-partners-font) !important;
+}
+
+#shopify-section-{{ section.id }} .rv-partners *,
+#shopify-section-{{ section.id }} .rv-partners *::before,
+#shopify-section-{{ section.id }} .rv-partners *::after{
+  box-sizing:border-box;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__shell{
+  width:min(var(--rv-max,1440px),calc(100% - 48px));
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:.72fr 1.28fr;
+  gap:clamp(54px,6vw,92px);
+}
+
+#shopify-section-{{ section.id }} .rv-partners__intro{
+  position:sticky;
+  top:100px;
+  align-self:start;
+
+  font-family:var(--rv-partners-font) !important;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__intro h1{
+  margin:12px 0 20px;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:clamp(42px,5vw,72px);
+  font-weight:400;
+  line-height:.95;
+  letter-spacing:-.05em;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__intro p{
+  max-width:420px;
+  margin:0;
+
+  color:#686660;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.7;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form{
+  width:100%;
+
+  font-family:var(--rv-partners-font) !important;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px 18px;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form label{
+  display:grid;
+  gap:8px;
+
+  font-family:var(--rv-partners-font) !important;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form label>span{
+  font-family:var(--rv-partners-font) !important;
+  font-size:9px;
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form input,
+#shopify-section-{{ section.id }} .rv-partners__form select,
+#shopify-section-{{ section.id }} .rv-partners__form textarea{
+  width:100%;
+
+  margin:0;
+  padding:14px 12px;
+
+  border:0;
+  border-bottom:1px solid rgba(20,20,20,.22);
+  border-radius:0;
+
+  background:#F2F1EC;
+  color:#141414;
+
+  outline:0;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.45 !important;
+  letter-spacing:0 !important;
+
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form input::placeholder,
+#shopify-section-{{ section.id }} .rv-partners__form textarea::placeholder{
+  color:#8A8881;
+  opacity:1;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form select{
+  cursor:pointer;
+
+  background-image:
+    linear-gradient(45deg,transparent 50%,#141414 50%),
+    linear-gradient(135deg,#141414 50%,transparent 50%);
+  background-position:
+    calc(100% - 19px) 50%,
+    calc(100% - 14px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+
+  padding-right:38px;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form select option{
+  font-family:var(--rv-partners-font) !important;
+  font-size:13px;
+  font-weight:400;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form textarea{
+  min-height:150px;
+  resize:vertical;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__wide{
+  grid-column:1/-1;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form button{
+  margin-top:26px;
+  padding:16px 22px;
+
+  border:0;
+  border-radius:999px;
+
+  background:#141414;
+  color:#fff;
+
+  cursor:pointer;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:10px !important;
+  font-weight:500 !important;
+  line-height:1 !important;
+  letter-spacing:.08em !important;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-partners__form button span{
+  margin-left:10px;
+
+  font-family:var(--rv-partners-font) !important;
+}
+
+#shopify-section-{{ section.id }} .rv-form-success,
+#shopify-section-{{ section.id }} .rv-form-error{
+  margin:0 0 22px;
+
+  font-family:var(--rv-partners-font) !important;
+  font-size:12px;
+  line-height:1.55;
+}
+
+#shopify-section-{{ section.id }} .rv-form-success{
+  color:#315C43;
+}
+
+#shopify-section-{{ section.id }} .rv-form-error{
+  color:#8B3434;
+}
+
+@media(max-width:760px){
+  #shopify-section-{{ section.id }} .rv-partners{
+    padding:48px 0 72px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__shell{
+    width:calc(100% - 36px);
+
+    grid-template-columns:1fr;
+    gap:42px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__intro{
+    position:static;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__grid{
+    grid-template-columns:1fr;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__wide{
+    grid-column:auto;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__form input,
+  #shopify-section-{{ section.id }} .rv-partners__form select,
+  #shopify-section-{{ section.id }} .rv-partners__form textarea{
+    font-size:16px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-partners__form button{
+    width:100%;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name":"Creator partnerships",
+  "settings":[],
+  "presets":[
+    {
+      "name":"Creator partnerships"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,442 @@
+<section class="rv-size-page" id="RivarieSizeGuide-{{ section.id }}">
+  <div class="rv-size-page__shell">
+    <header class="rv-size-page__head">
+      <div class="rv-size-page__logo">{% render 'rivarie-logo' %}</div>
+      <span class="rv-editorial-kicker">RIVARIE / SIZE &amp; FIT</span>
+      <h1>Find your fit.</h1>
+      <p>Use the charts below as a starting point. Measurements are in inches. If you sit between sizes, choose based on the fit you prefer and the specific product notes.</p>
+    </header>
+
+    {% render 'rivarie-size-chart-tables' %}
+
+    <div class="rv-size-page__help">
+      <div>
+        <span class="rv-editorial-kicker">NEED A SECOND OPINION?</span>
+        <h2>We’re here to help with fit.</h2>
+      </div>
+      <a href="/pages/contact">Contact us <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .rv-size-page{
+  background:#fff;
+  color:#141414;
+  padding:clamp(44px,6vw,84px) 0 90px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__shell{
+  width:min(1440px,calc(100% - 48px));
+  margin:0 auto;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__logo{
+  width:180px;
+  margin:0 0 34px;
+  color:#141414;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__logo svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+#shopify-section-{{ section.id }} .rv-size-tables{
+  display:grid;
+  gap:42px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__head{
+  max-width:720px;
+  margin-bottom:58px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__head h1{
+  font-size:clamp(42px,5vw,72px);
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-.05em;
+  margin:10px 0 18px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__head p{
+  font-size:14px;
+  line-height:1.65;
+  color:#66645f;
+  margin:0;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table{
+  border-top:1px solid rgba(20,20,20,.14);
+  padding-top:22px;
+  margin-top:46px;
+}
+
+/* FIXED: title group is now left aligned */
+#shopify-section-{{ section.id }} .rv-size-table__title{
+  display:flex;
+  align-items:baseline;
+  justify-content:flex-start;
+  gap:12px;
+  width:100%;
+  margin-bottom:22px;
+  text-align:left;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__title>span{
+  flex:0 0 auto;
+  font-size:9px;
+  letter-spacing:.13em;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__title h3{
+  margin:0;
+  text-align:left;
+  font-size:clamp(28px,3vw,42px);
+  font-weight:400;
+  line-height:1;
+  letter-spacing:-.035em;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__title small{
+  font-size:.55em;
+  font-weight:400;
+  color:#77756f;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__scroll{
+  overflow-x:auto;
+  border-radius:18px;
+  border:1px solid rgba(20,20,20,.10);
+}
+
+#shopify-section-{{ section.id }} table{
+  width:100%;
+  min-width:840px;
+  border-collapse:collapse;
+  background:#fff;
+}
+
+#shopify-section-{{ section.id }} th,
+#shopify-section-{{ section.id }} td{
+  padding:20px 18px;
+  text-align:left;
+  border-bottom:1px solid rgba(20,20,20,.10);
+  font-size:13px;
+}
+
+#shopify-section-{{ section.id }} thead th{
+  background:#F2F1EC;
+  font-size:9px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} tbody th{
+  font-size:16px;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} tbody tr:last-child th,
+#shopify-section-{{ section.id }} tbody tr:last-child td{
+  border-bottom:0;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__notes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(20,20,20,.12);
+  border:1px solid rgba(20,20,20,.12);
+  margin-top:16px;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__notes>div{
+  background:#F2F1EC;
+  padding:20px;
+  display:grid;
+  gap:5px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__notes span{
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#6b6964;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__notes strong{
+  font-size:18px;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} .rv-size-table__notes small{
+  font-size:11px;
+  color:#77756f;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__help{
+  margin-top:64px;
+  padding:34px;
+  border-radius:20px;
+  background:#141414;
+  color:#fff;
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:30px;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__help h2{
+  font-size:clamp(25px,3vw,40px);
+  font-weight:400;
+  letter-spacing:-.035em;
+  margin:8px 0 0;
+}
+
+#shopify-section-{{ section.id }} .rv-size-page__help a{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.7);
+  padding-bottom:5px;
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+@media(max-width:640px){
+  #shopify-section-{{ section.id }} .rv-size-page{
+    padding:30px 0 52px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__shell{
+    width:calc(100% - 24px);
+    margin:0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__logo{
+    width:136px;
+    margin:0 0 24px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__head{
+    max-width:none;
+    margin-bottom:34px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__head h1{
+    margin:8px 0 14px;
+    font-size:40px;
+    line-height:1;
+    letter-spacing:-.045em;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__head p{
+    max-width:100%;
+    font-size:13px;
+    line-height:1.58;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables{
+    display:grid;
+    gap:38px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table{
+    margin-top:0;
+    padding-top:18px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__title{
+    display:flex;
+    align-items:baseline;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:8px;
+    width:100%;
+    margin-bottom:16px;
+    text-align:left;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__title>span{
+    flex:0 0 auto;
+    font-size:8px;
+    letter-spacing:.12em;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__title h3{
+    margin:0;
+    text-align:left;
+    font-size:25px;
+    line-height:1.05;
+    letter-spacing:-.03em;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__title small{
+    font-size:.55em;
+  }
+
+  /* Mobile tables become readable stacked cards instead of a wide desktop table. */
+  #shopify-section-{{ section.id }} .rv-size-table__scroll{
+    width:100%;
+    overflow:visible;
+    border:0;
+    border-radius:0;
+  }
+
+  #shopify-section-{{ section.id }} table{
+    display:block;
+    width:100%;
+    min-width:0;
+    background:transparent;
+  }
+
+  #shopify-section-{{ section.id }} thead{
+    display:none;
+  }
+
+  #shopify-section-{{ section.id }} tbody{
+    display:grid;
+    gap:10px;
+    width:100%;
+  }
+
+  #shopify-section-{{ section.id }} tbody tr{
+    display:grid;
+    width:100%;
+    overflow:hidden;
+    border:1px solid rgba(20,20,20,.11);
+    border-radius:14px;
+    background:#fff;
+  }
+
+  #shopify-section-{{ section.id }} tbody th{
+    display:block;
+    width:100%;
+    padding:13px 15px;
+    border:0;
+    border-bottom:1px solid rgba(20,20,20,.10);
+    background:#F2F1EC;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.1;
+  }
+
+  #shopify-section-{{ section.id }} tbody td{
+    display:grid;
+    grid-template-columns:minmax(112px,.8fr) minmax(0,1fr);
+    gap:12px;
+    align-items:start;
+    width:100%;
+    padding:11px 15px;
+    border:0;
+    border-bottom:1px solid rgba(20,20,20,.08);
+    font-size:12px;
+    line-height:1.45;
+  }
+
+  #shopify-section-{{ section.id }} tbody td:last-child{
+    border-bottom:0;
+  }
+
+  #shopify-section-{{ section.id }} tbody td::before{
+    color:#77756f;
+    font-size:8px;
+    font-weight:600;
+    line-height:1.35;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+
+  /* Tops & Bras labels */
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(1) tbody td:nth-of-type(1)::before{
+    content:"US Size";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(1) tbody td:nth-of-type(2)::before{
+    content:"Bust";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(1) tbody td:nth-of-type(3)::before{
+    content:"Underbust / Waist";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(1) tbody td:nth-of-type(4)::before{
+    content:"Cup Guide";
+  }
+
+  /* Bottoms labels */
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(2) tbody td:nth-of-type(1)::before{
+    content:"US Size";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(2) tbody td:nth-of-type(2)::before{
+    content:"Waist";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-tables > .rv-size-table:nth-child(2) tbody td:nth-of-type(3)::before{
+    content:"Lower Hip / Seat";
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__notes{
+    grid-template-columns:1fr;
+    gap:1px;
+    margin-top:12px;
+    border-radius:14px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__notes>div{
+    padding:16px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__notes span{
+    font-size:8px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__notes strong{
+    font-size:16px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-table__notes small{
+    font-size:10.5px;
+    line-height:1.4;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__help{
+    margin-top:46px;
+    padding:22px;
+    border-radius:16px;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:22px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__help h2{
+    margin-top:7px;
+    font-size:27px;
+    line-height:1.05;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-page__help a{
+    font-size:9.5px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name":"RIVARIE sizing guide",
+  "settings":[],
+  "presets":[
+    {
+      "name":"RIVARIE sizing guide"
+    }
+  ]
+}
+{% endschema %}

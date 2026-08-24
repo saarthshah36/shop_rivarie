@@ -1,0 +1,1852 @@
+<section
+  id="RivarieAbout-{{ section.id }}"
+  class="rv-about"
+  style="
+    --rv-about-max: {{ section.settings.section_width }}px;
+    --rv-about-bg: {{ section.settings.background }};
+    --rv-about-text: {{ section.settings.text_color }};
+    --rv-about-muted: {{ section.settings.muted_text_color }};
+    --rv-about-line: {{ section.settings.line_color }};
+    --rv-about-hero-height: {{ section.settings.hero_height }}vh;
+    --rv-about-story-bg: {{ section.settings.story_background }};
+    --rv-about-top: {{ section.settings.padding_top }}px;
+    --rv-about-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
+
+  <div class="rv-about__hero">
+
+    <div class="rv-about__hero-media">
+
+      {% if section.settings.video != blank %}
+
+        {{
+          section.settings.video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            playsinline: true,
+            controls: false
+        }}
+
+      {% elsif section.settings.image != blank %}
+
+        {{
+          section.settings.image
+          | image_url: width: 2600
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '640,960,1280,1600,2000,2400,2600',
+            sizes: '100vw',
+            alt: section.settings.heading
+        }}
+
+      {% else %}
+
+        <img
+          src="{{ 'rivarie-hero-forest.webp' | asset_url }}"
+          alt="RIVARIE activewear inspired by nature's balance"
+          loading="eager"
+          fetchpriority="high"
+          width="2048"
+          height="1152"
+        >
+
+      {% endif %}
+
+      <div class="rv-about__hero-overlay"></div>
+
+
+      <div class="rv-about__hero-content">
+
+        <div class="rv-about__shell">
+
+          <div class="rv-about__hero-copy">
+
+            {% if section.settings.kicker != blank %}
+              <span class="rv-about__kicker rv-about__kicker--light">
+                {{ section.settings.kicker | escape }}
+              </span>
+            {% endif %}
+
+            {% if section.settings.heading != blank %}
+              <h1>
+                {{ section.settings.heading | escape }}
+              </h1>
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       POINT OF VIEW — TRUE 50 / 50
+       ===================================================== -->
+
+  <div class="rv-about__section">
+
+    <div class="rv-about__shell">
+
+      <div class="rv-about__statement">
+
+        <div class="rv-about__statement-left">
+
+          {% if section.settings.statement_kicker != blank %}
+            <span class="rv-about__kicker">
+              {{ section.settings.statement_kicker | escape }}
+            </span>
+          {% endif %}
+
+          {% if section.settings.statement_heading != blank %}
+            <h2>
+              {{ section.settings.statement_heading | escape }}
+            </h2>
+          {% endif %}
+
+        </div>
+
+
+        <div class="rv-about__statement-right">
+
+          {% if section.settings.statement != blank %}
+            <p
+              class="rv-about__statement-text{% if section.settings.enable_statement_typing %} rv-about__statement-text--typing{% endif %}"
+              {% if section.settings.enable_statement_typing %}
+                data-rv-typing
+                data-rv-typing-speed="{{ section.settings.typing_speed }}"
+              {% endif %}
+            >
+              {{ section.settings.statement | escape }}
+            </p>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       VALUES
+       ===================================================== -->
+
+  {% if section.blocks.size > 0 %}
+
+    <div class="rv-about__values-section">
+
+      <div class="rv-about__shell">
+
+        <div class="rv-about__values-head">
+
+          <span class="rv-about__kicker">
+            {{ section.settings.values_kicker | escape }}
+          </span>
+
+          {% if section.settings.values_heading != blank %}
+            <h2>
+              {{ section.settings.values_heading | escape }}
+            </h2>
+          {% endif %}
+
+        </div>
+
+
+        <div class="rv-about__values">
+
+          {% for block in section.blocks %}
+
+            {% if block.type == 'value' %}
+
+              <article
+                class="rv-about__value"
+                {{ block.shopify_attributes }}
+              >
+
+                {% if block.settings.image != blank %}
+                  <div class="rv-about__value-media">
+                    {{
+                      block.settings.image
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '320,480,640,800,1000,1200',
+                        sizes: '(min-width: 768px) 33vw, 100vw',
+                        alt: block.settings.title
+                    }}
+                  </div>
+                {% endif %}
+
+                <span class="rv-about__value-number">
+                  0{{ forloop.index }}
+                </span>
+
+                <div class="rv-about__value-content">
+
+                  {% if block.settings.title != blank %}
+                    <h3>
+                      {{ block.settings.title | escape }}
+                    </h3>
+                  {% endif %}
+
+                  {% if block.settings.text != blank %}
+                    <p>
+                      {{ block.settings.text | escape }}
+                    </p>
+                  {% endif %}
+
+                </div>
+
+              </article>
+
+            {% endif %}
+
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  {% endif %}
+
+
+
+  <!-- =====================================================
+       STORY — TRUE 50 / 50
+       ===================================================== -->
+
+  <div class="rv-about__story-section">
+
+    <div class="rv-about__shell">
+
+      <div class="rv-about__story{% if section.settings.story_image_position == 'right' %} rv-about__story--reverse{% endif %}">
+
+
+        <!-- IMAGE -->
+
+        <div class="rv-about__story-media">
+
+          {% if section.settings.story_image != blank %}
+
+            {{
+              section.settings.story_image
+              | image_url: width: 1800
+              | image_tag:
+                loading: 'lazy',
+                widths: '480,720,960,1200,1500,1800',
+                sizes: '(min-width: 768px) 50vw, 100vw',
+                alt: section.settings.story_heading
+            }}
+
+          {% else %}
+
+            {% if section.settings.image != blank %}
+
+              {{
+                section.settings.image
+                | image_url: width: 1800
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '480,720,960,1200,1500,1800',
+                  sizes: '(min-width: 768px) 50vw, 100vw',
+                  alt: section.settings.story_heading
+              }}
+
+            {% else %}
+
+              <img
+                src="{{ 'rivarie-hero-forest.webp' | asset_url }}"
+                alt="RIVARIE nature-inspired movement"
+                loading="lazy"
+                width="1536"
+                height="1024"
+              >
+
+            {% endif %}
+
+          {% endif %}
+
+        </div>
+
+
+
+        <!-- COPY -->
+
+        <div class="rv-about__story-copy">
+
+          <div class="rv-about__story-copy-inner">
+
+            {% if section.settings.story_kicker != blank %}
+              <span class="rv-about__kicker">
+                {{ section.settings.story_kicker | escape }}
+              </span>
+            {% endif %}
+
+            {% if section.settings.story_heading != blank %}
+              <h2>
+                {{ section.settings.story_heading | escape }}
+              </h2>
+            {% endif %}
+
+            {% if section.settings.story != blank %}
+              <div class="rv-about__story-rte rte">
+                {{ section.settings.story }}
+              </div>
+            {% endif %}
+
+
+            {% if section.settings.story_quote != blank %}
+
+              <blockquote>
+                {{ section.settings.story_quote | escape }}
+              </blockquote>
+
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       FINAL CTA
+       ===================================================== -->
+
+  {% if section.settings.show_cta %}
+
+    <div class="rv-about__cta">
+
+      <div class="rv-about__shell">
+
+        <div class="rv-about__cta-inner">
+
+
+          <div class="rv-about__cta-copy">
+
+            {% if section.settings.cta_kicker != blank %}
+              <span class="rv-about__kicker">
+                {{ section.settings.cta_kicker | escape }}
+              </span>
+            {% endif %}
+
+            {% if section.settings.cta_heading != blank %}
+              <h2>
+                {{ section.settings.cta_heading | escape }}
+              </h2>
+            {% endif %}
+
+          </div>
+
+
+          {% if section.settings.cta_link != blank and section.settings.cta_label != blank %}
+
+            <a
+              class="rv-about__cta-link"
+              href="{{ section.settings.cta_link }}"
+            >
+
+              <span>
+                {{ section.settings.cta_label | escape }}
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12H19M13 6L19 12L13 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  {% endif %}
+
+</section>
+
+
+<style>
+
+  /* =========================================================
+     BASE
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }}{
+    width:100%;
+
+    padding-bottom:var(--rv-about-bottom);
+
+    background:var(--rv-about-bg);
+    color:var(--rv-about-text);
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+  }
+
+
+  #RivarieAbout-{{ section.id }} *,
+  #RivarieAbout-{{ section.id }} *::before,
+  #RivarieAbout-{{ section.id }} *::after{
+    box-sizing:border-box;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__shell{
+    width:calc(100% - 64px);
+    max-width:var(--rv-about-max);
+
+    margin:0 auto;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__kicker{
+    display:block;
+
+    margin:0;
+
+    color:var(--rv-about-muted);
+
+    font-size:9px;
+    font-weight:500;
+    line-height:1.2;
+
+    letter-spacing:.16em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__kicker--light{
+    color:rgba(255,255,255,.72);
+  }
+
+
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero{
+    width:100%;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-media{
+    position:relative;
+
+    width:100%;
+
+    height:
+      clamp(
+        620px,
+        var(--rv-about-hero-height),
+        920px
+      );
+
+    min-height:620px;
+
+    overflow:hidden;
+
+    background:#141414;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-media > img,
+  #RivarieAbout-{{ section.id }} .rv-about__hero-media > video{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:
+      center
+      {{ section.settings.hero_image_position }}%;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-overlay{
+    position:absolute;
+
+    inset:0;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7,10,16,.08) 0%,
+        rgba(7,10,16,.08) 45%,
+        rgba(7,10,16,.58) 100%
+      );
+
+    pointer-events:none;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-content{
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    width:100%;
+    height:100%;
+
+    z-index:2;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-content .rv-about__shell{
+    width:calc(100% - 64px);
+
+    padding-bottom:
+      clamp(44px,6vw,88px);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-copy{
+    width:100%;
+    max-width:960px;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__hero-copy h1{
+    max-width:900px;
+
+    margin:18px 0 0;
+
+    color:#FFFFFF;
+
+    font-size:
+      clamp(58px,7vw,118px);
+
+    font-weight:400;
+    line-height:.88;
+
+    letter-spacing:-.07em;
+  }
+
+
+
+  /* =========================================================
+     GENERAL SECTION
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__section{
+    padding:
+      clamp(58px,6vw,88px)
+      0;
+  }
+
+
+
+  /* =========================================================
+     STATEMENT — 50 / 50
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement{
+    display:grid;
+
+    grid-template-columns:
+      minmax(0,1fr)
+      minmax(0,1fr);
+
+    gap:
+      clamp(40px,7vw,120px);
+
+    align-items:start;
+
+    width:100%;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement-left,
+  #RivarieAbout-{{ section.id }} .rv-about__statement-right{
+    width:100%;
+    min-width:0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement-left h2{
+    max-width:500px;
+
+    margin:18px 0 0;
+
+    font-size:
+      clamp(38px,4vw,66px);
+
+    font-weight:400;
+    line-height:.97;
+
+    letter-spacing:-.055em;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement-right p{
+    width:100%;
+    max-width:620px;
+
+    margin:0;
+
+    font-size:
+      clamp(21px,2vw,30px);
+
+    font-weight:400;
+    line-height:1.35;
+
+    letter-spacing:-.03em;
+  }
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement-text--typing::after{
+    content:"";
+
+    display:inline-block;
+
+    width:1px;
+    height:.9em;
+
+    margin-left:4px;
+
+    background:currentColor;
+
+    vertical-align:-.08em;
+
+    animation:rvAboutTypingCursor-{{ section.id }} .82s steps(1,end) infinite;
+  }
+
+  #RivarieAbout-{{ section.id }} .rv-about__statement-text--typing[data-rv-typing-complete="true"]::after{
+    animation-duration:1.05s;
+  }
+
+  @keyframes rvAboutTypingCursor-{{ section.id }}{
+    0%,48%{opacity:1}
+    49%,100%{opacity:0}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    #RivarieAbout-{{ section.id }} .rv-about__statement-text--typing::after{
+      display:none;
+      animation:none;
+    }
+  }
+
+
+
+  /* =========================================================
+     VALUES
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__values-section{
+    padding:
+      clamp(54px,6vw,82px)
+      0;
+
+    border-top:
+      1px solid
+      var(--rv-about-line);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__values-head{
+    display:block;
+
+    width:100%;
+    max-width:760px;
+
+    margin-bottom:
+      clamp(28px,3.5vw,42px);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__values-head .rv-about__kicker{
+    margin-bottom:14px;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__values-head h2{
+    max-width:720px;
+
+    margin:0;
+
+    color:var(--rv-about-text);
+
+    font-size:
+      clamp(34px,3.3vw,50px);
+
+    font-weight:400;
+    line-height:1.02;
+
+    letter-spacing:-.04em;
+
+    text-align:left;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__values-head h2::after{
+    content:"";
+
+    display:block;
+
+    width:52px;
+    height:1px;
+
+    margin-top:24px;
+
+    background:var(--rv-about-line);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__values{
+    display:grid;
+
+    grid-template-columns:
+      repeat(3,minmax(0,1fr));
+
+    width:100%;
+
+    border-top:
+      1px solid
+      var(--rv-about-line);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value{
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    min-height:300px;
+
+    padding:
+      24px
+      clamp(20px,2.5vw,38px)
+      30px;
+
+    border-right:
+      1px solid
+      var(--rv-about-line);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value:first-child{
+    padding-left:0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value:last-child{
+    padding-right:0;
+
+    border-right:0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value-number{
+    color:var(--rv-about-muted);
+
+    font-size:9px;
+    font-weight:500;
+
+    letter-spacing:.12em;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value-media{
+    position:relative;
+
+    width:100%;
+    aspect-ratio:4 / 3;
+
+    margin-bottom:24px;
+
+    overflow:hidden;
+
+    background:#EFEFEA;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value-media img{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value-content h3{
+    margin:0 0 11px;
+
+    font-size:
+      clamp(22px,2vw,30px);
+
+    font-weight:400;
+    line-height:1.05;
+
+    letter-spacing:-.04em;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__value-content p{
+    max-width:330px;
+
+    margin:0;
+
+    color:var(--rv-about-muted);
+
+    font-size:13px;
+    line-height:1.65;
+  }
+
+
+
+  /* =========================================================
+     STORY
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-section{
+    padding:
+      clamp(54px,6vw,82px)
+      0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story{
+    display:grid;
+
+    grid-template-columns:
+      minmax(0,1fr)
+      minmax(0,1fr);
+
+    width:100%;
+
+    background:
+      var(--rv-about-story-bg);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story--reverse
+  .rv-about__story-media{
+    order:2;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story--reverse
+  .rv-about__story-copy{
+    order:1;
+  }
+
+
+
+  /* STORY IMAGE */
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-media{
+    position:relative;
+
+    width:100%;
+
+    min-height:720px;
+
+    overflow:hidden;
+
+    background:#EAEAE5;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-media img{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    position:absolute;
+
+    inset:0;
+
+    object-fit:cover;
+
+    object-position:
+      center
+      {{ section.settings.story_image_position_y }}%;
+  }
+
+
+
+  /* STORY COPY */
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-copy{
+    display:flex;
+
+    align-items:center;
+
+    width:100%;
+
+    padding:
+      clamp(50px,7vw,105px);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-copy-inner{
+    width:100%;
+    max-width:520px;
+
+    margin:auto;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-copy h2{
+    margin:18px 0 30px;
+
+    font-size:
+      clamp(38px,4vw,62px);
+
+    font-weight:400;
+    line-height:.98;
+
+    letter-spacing:-.055em;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-rte{
+    color:var(--rv-about-muted);
+
+    font-size:14px;
+    line-height:1.75;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-rte p{
+    margin:
+      0
+      0
+      20px;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-rte p:last-child{
+    margin-bottom:0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__story-copy blockquote{
+    position:relative;
+
+    margin:
+      42px
+      0
+      0;
+
+    padding:
+      26px
+      0
+      0;
+
+    border-top:
+      1px solid
+      var(--rv-about-line);
+
+    color:var(--rv-about-text);
+
+    font-size:
+      clamp(19px,1.7vw,25px);
+
+    font-weight:400;
+    line-height:1.4;
+
+    letter-spacing:-.025em;
+  }
+
+
+
+  /* =========================================================
+     FINAL CTA
+     ========================================================= */
+
+  #RivarieAbout-{{ section.id }} .rv-about__cta{
+    padding:
+      clamp(52px,6vw,82px)
+      0
+      0;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__cta-inner{
+    display:flex;
+
+    align-items:flex-end;
+    justify-content:space-between;
+
+    gap:50px;
+
+    width:100%;
+
+    padding-top:
+      clamp(34px,4vw,52px);
+
+    border-top:
+      1px solid
+      var(--rv-about-line);
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__cta-copy h2{
+    max-width:760px;
+
+    margin:
+      18px
+      0
+      0;
+
+    font-size:
+      clamp(42px,5vw,76px);
+
+    font-weight:400;
+    line-height:.95;
+
+    letter-spacing:-.06em;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__cta-link{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:40px;
+
+    min-width:230px;
+    min-height:56px;
+
+    padding:
+      0
+      18px;
+
+    border:
+      1px solid
+      var(--rv-about-text);
+
+    border-radius:2px;
+
+    background:
+      var(--rv-about-text);
+
+    color:
+      var(--rv-about-bg);
+
+    font-size:10px;
+    font-weight:600;
+
+    letter-spacing:.06em;
+
+    text-decoration:none;
+    text-transform:uppercase;
+
+    transition:
+      background .2s ease,
+      color .2s ease,
+      transform .2s ease;
+  }
+
+
+  #RivarieAbout-{{ section.id }} .rv-about__cta-link svg{
+    width:17px;
+    height:17px;
+
+    transition:
+      transform .2s ease;
+  }
+
+
+  @media(hover:hover){
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta-link:hover{
+      background:transparent;
+
+      color:
+        var(--rv-about-text);
+
+      transform:
+        translateY(-1px);
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta-link:hover svg{
+      transform:
+        translateX(3px);
+    }
+
+  }
+
+
+
+  /* =========================================================
+     TABLET
+     ========================================================= */
+
+  @media(max-width:980px){
+
+    #RivarieAbout-{{ section.id }} .rv-about__shell{
+      width:
+        calc(100% - 44px);
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__hero-content .rv-about__shell{
+      width:
+        calc(100% - 44px);
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__statement{
+      gap:50px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values{
+      grid-template-columns:
+        repeat(3,minmax(0,1fr));
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__value{
+      min-height:280px;
+
+      padding:
+        22px
+        20px
+        26px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-media{
+      min-height:620px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-copy{
+      padding:48px;
+    }
+
+  }
+
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media(max-width:767px){
+
+    #RivarieAbout-{{ section.id }}{
+      padding-bottom:
+        {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__shell,
+    #RivarieAbout-{{ section.id }} .rv-about__hero-content .rv-about__shell{
+      width:
+        calc(100% - 36px);
+    }
+
+
+    /* HERO */
+
+    #RivarieAbout-{{ section.id }} .rv-about__hero-media{
+      height:
+        {{ section.settings.hero_height_mobile }}vh;
+
+      min-height:560px;
+      max-height:760px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__hero-content .rv-about__shell{
+      padding-bottom:34px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__hero-copy h1{
+      margin-top:14px;
+
+      font-size:
+        clamp(50px,15vw,72px);
+
+      line-height:.9;
+    }
+
+
+    /* STATEMENT */
+
+    #RivarieAbout-{{ section.id }} .rv-about__section{
+      padding:
+        52px
+        0;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__statement{
+      grid-template-columns:1fr;
+
+      gap:42px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__statement-left h2{
+      margin-top:14px;
+
+      font-size:40px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__statement-right p{
+      max-width:none;
+
+      font-size:21px;
+      line-height:1.4;
+    }
+
+
+
+    /* VALUES */
+
+    #RivarieAbout-{{ section.id }} .rv-about__values-section{
+      padding:
+        50px
+        0;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values-head{
+      display:block;
+
+      max-width:none;
+
+      margin-bottom:26px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values-head .rv-about__kicker{
+      margin-bottom:11px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values-head h2{
+      max-width:100%;
+
+      font-size:34px;
+      line-height:1.04;
+      letter-spacing:-.035em;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values-head h2::after{
+      width:40px;
+      margin-top:18px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__values{
+      grid-template-columns:1fr;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__value,
+    #RivarieAbout-{{ section.id }} .rv-about__value:first-child,
+    #RivarieAbout-{{ section.id }} .rv-about__value:last-child{
+      min-height:220px;
+
+      padding:
+        20px
+        0
+        26px;
+
+      border-right:0;
+
+      border-bottom:
+        1px solid
+        var(--rv-about-line);
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__value:last-child{
+      border-bottom:0;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__value-media{
+      margin-bottom:18px;
+    }
+
+
+
+    /* STORY */
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-section{
+      padding:
+        50px
+        0;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story{
+      grid-template-columns:1fr;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-media,
+    #RivarieAbout-{{ section.id }} .rv-about__story--reverse
+    .rv-about__story-media{
+      order:1;
+
+      min-height:500px;
+
+      aspect-ratio:4 / 5;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-copy,
+    #RivarieAbout-{{ section.id }} .rv-about__story--reverse
+    .rv-about__story-copy{
+      order:2;
+
+      padding:
+        44px
+        24px
+        50px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-copy-inner{
+      max-width:none;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-copy h2{
+      margin:
+        15px
+        0
+        25px;
+
+      font-size:40px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__story-rte{
+      font-size:13px;
+    }
+
+
+
+    /* CTA */
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta{
+      padding-top:48px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta-inner{
+      display:block;
+
+      padding-top:32px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta-copy h2{
+      font-size:44px;
+    }
+
+
+    #RivarieAbout-{{ section.id }} .rv-about__cta-link{
+      width:100%;
+
+      margin-top:34px;
+    }
+
+  }
+
+</style>
+
+
+
+<style id="rv-v1-about-feedback-{{ section.id }}">
+#RivarieAbout-{{ section.id }} .rv-about__hero-media>video,#RivarieAbout-{{ section.id }} .rv-about__hero-media>img{filter:grayscale(1) contrast(.94);transition:filter .6s ease}
+#RivarieAbout-{{ section.id }} .rv-about__hero{min-height:68vh!important}
+#RivarieAbout-{{ section.id }} .rv-about__section{padding-top:clamp(48px,5.5vw,72px)!important;padding-bottom:clamp(48px,5.5vw,72px)!important}
+</style>
+
+<script>
+(() => {
+  const section = document.getElementById('RivarieAbout-{{ section.id }}');
+  if (!section || section.dataset.rvTypingReady === 'true') return;
+
+  section.dataset.rvTypingReady = 'true';
+
+  const target = section.querySelector('[data-rv-typing]');
+  if (!target) return;
+
+  const fullText = target.textContent.trim();
+  if (!fullText) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    target.dataset.rvTypingComplete = 'true';
+    return;
+  }
+
+  const speed = Math.max(8, Math.min(120, Number(target.dataset.rvTypingSpeed) || 24));
+  let hasStarted = false;
+  let timer = null;
+
+  const typeText = () => {
+    if (hasStarted) return;
+    hasStarted = true;
+
+    target.textContent = '';
+    target.dataset.rvTypingComplete = 'false';
+
+    let index = 0;
+
+    const tick = () => {
+      if (!document.documentElement.contains(target)) {
+        if (timer) window.clearTimeout(timer);
+        return;
+      }
+
+      target.textContent = fullText.slice(0, index + 1);
+      index += 1;
+
+      if (index < fullText.length) {
+        const currentChar = fullText.charAt(index - 1);
+        const pause =
+          currentChar === '.' || currentChar === '—'
+            ? speed * 7
+            : currentChar === ','
+              ? speed * 3
+              : speed;
+
+        timer = window.setTimeout(tick, pause);
+      } else {
+        target.dataset.rvTypingComplete = 'true';
+      }
+    };
+
+    tick();
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (!visible) return;
+
+        observer.disconnect();
+        typeText();
+      },
+      {
+        threshold: 0.35,
+        rootMargin: '0px 0px -8% 0px'
+      }
+    );
+
+    observer.observe(target);
+  } else {
+    typeText();
+  }
+
+  document.addEventListener('shopify:section:unload', (event) => {
+    if (event.detail && event.detail.sectionId === '{{ section.id }}' && timer) {
+      window.clearTimeout(timer);
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "RIVARIE about",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Hero kicker",
+      "default": "RIVARIE / OUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero heading",
+      "default": "Strength in softness."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Hero video"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image",
+      "info": "Used when no video is selected."
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 60,
+      "max": 100,
+      "step": 2,
+      "unit": "vh",
+      "label": "Desktop hero height",
+      "default": 82
+    },
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "min": 60,
+      "max": 100,
+      "step": 2,
+      "unit": "vh",
+      "label": "Mobile hero height",
+      "default": 78
+    },
+    {
+      "type": "range",
+      "id": "hero_image_position",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Hero vertical focus",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Point of view"
+    },
+    {
+      "type": "text",
+      "id": "statement_kicker",
+      "label": "Statement kicker",
+      "default": "OUR POINT OF VIEW"
+    },
+    {
+      "type": "text",
+      "id": "statement_heading",
+      "label": "Statement heading",
+      "default": "Movement, refined."
+    },
+    {
+      "type": "textarea",
+      "id": "statement",
+      "label": "Statement",
+      "default": "RIVARIE is activewear inspired by nature’s balance. Soft where you want softness. Strong where you need strength. Feather-light, sculpting pieces bring calm, balance and effortless performance to modern life — from the studio to the street and every version of movement in between."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_statement_typing",
+      "label": "Enable typing effect",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "typing_speed",
+      "label": "Typing speed",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "ms",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Values"
+    },
+    {
+      "type": "text",
+      "id": "values_kicker",
+      "label": "Values kicker",
+      "default": "WHAT GUIDES US"
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Values heading",
+      "default": "The RIVARIE philosophy."
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "select",
+      "id": "story_image_position",
+      "label": "Story image position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "story_image_position_y",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Story image vertical focus",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "story_kicker",
+      "label": "Story kicker",
+      "default": "THE RIVARIE IDEA"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story heading",
+      "default": "Designed with intention."
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "Story copy",
+      "default": "<p>RIVARIE is built around a quieter idea of performance: pieces that support movement without competing with it. We focus on softness, considered function and silhouettes that feel as natural after class as they do in it.</p><p>The result is an everyday system rather than a single-use uniform — refined, technical and easy to live in.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "story_quote",
+      "label": "Story quote",
+      "default": "For the studio. For the street. For everything in between."
+    },
+    {
+      "type": "header",
+      "content": "Final call to action"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show final CTA",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_kicker",
+      "label": "CTA kicker",
+      "default": "THE RIVARIE SYSTEM"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "CTA heading",
+      "default": "Wear what aligns."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Explore the collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "label": "Content width",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Page background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "story_background",
+      "label": "Story background",
+      "default": "#EFEFEA"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Primary text",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Secondary text",
+      "default": "#676B74"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Divider color",
+      "default": "#D8D8D2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Brand value",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Soft performance"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Technical stretch and support with a feather-touch hand feel."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "RIVARIE about",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Soft performance",
+            "text": "Technical stretch and support with a feather-touch hand feel."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Quiet design",
+            "text": "Clean lines and thoughtful details that stay out of the way."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Everyday movement",
+            "text": "Studio-to-street silhouettes made for the full rhythm of the day."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

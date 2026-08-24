@@ -1,0 +1,4 @@
+<div class="quantity">
+  <label class="visually-hidden" for="Quantity-{{ variant.id | default: section.id }}">Quantity</label>
+  <input id="Quantity-{{ variant.id | default: section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+</div>

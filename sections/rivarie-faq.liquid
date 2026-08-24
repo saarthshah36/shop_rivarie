@@ -1,0 +1,1064 @@
+<section
+  class="rv-faq"
+  id="RivarieFaq-{{ section.id }}"
+  style="
+    --rv-faq-max: {{ section.settings.section_width }}px;
+    --rv-faq-copy: {{ section.settings.hero_copy_width }}px;
+    --rv-faq-gap: {{ section.settings.column_gap }}px;
+    --rv-faq-bg: {{ section.settings.background }};
+    --rv-faq-text: {{ section.settings.text_color }};
+    --rv-faq-muted: {{ section.settings.muted_text_color }};
+    --rv-faq-line: {{ section.settings.line_color }};
+    --rv-faq-top: {{ section.settings.padding_top }}px;
+    --rv-faq-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+
+  <div class="rv-faq__shell">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="rv-faq__head">
+
+      <div class="rv-faq__head-copy">
+
+        {% if section.settings.kicker != blank %}
+          <span class="rv-faq__kicker">
+            {{ section.settings.kicker | escape }}
+          </span>
+        {% endif %}
+
+
+        {% if section.settings.heading != blank %}
+          <h1>
+            {{ section.settings.heading | escape }}
+          </h1>
+        {% endif %}
+
+
+        {% if section.settings.intro != blank %}
+          <p class="rv-faq__intro">
+            {{ section.settings.intro | escape }}
+          </p>
+        {% endif %}
+
+      </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         FAQ LAYOUT
+         ===================================================== -->
+
+    <div class="rv-faq__layout">
+
+
+      <!-- LEFT -->
+
+      <aside class="rv-faq__aside">
+
+        <div class="rv-faq__aside-inner">
+
+          <span class="rv-faq__aside-label">
+            NEED MORE HELP?
+          </span>
+
+
+          {% if section.settings.aside_text != blank %}
+            <p>
+              {{ section.settings.aside_text | newline_to_br }}
+            </p>
+          {% endif %}
+
+
+          {% if section.settings.contact_link != blank %}
+
+            <a
+              href="{{ section.settings.contact_link }}"
+              class="rv-faq__contact"
+            >
+
+              <span>
+                {{ section.settings.contact_label | escape }}
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12H19M13 6L19 12L13 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      </aside>
+
+
+
+      <!-- RIGHT -->
+
+      <div class="rv-faq__list">
+
+        {% for block in section.blocks %}
+
+          <article
+            class="rv-faq__item{% if block.settings.open %} is-open{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+
+            <button
+              class="rv-faq__question"
+              type="button"
+              aria-expanded="{% if block.settings.open %}true{% else %}false{% endif %}"
+            >
+
+              <span>
+                {{ block.settings.question | escape }}
+              </span>
+
+
+              <span
+                class="rv-faq__icon"
+                aria-hidden="true"
+              >
+                <i></i>
+                <i></i>
+              </span>
+
+            </button>
+
+
+            <div class="rv-faq__answer-wrap">
+
+              <div class="rv-faq__answer rte">
+                {{ block.settings.answer }}
+              </div>
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* =========================================================
+     BASE
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }}{
+    width:100%;
+
+    padding:
+      var(--rv-faq-top)
+      0
+      var(--rv-faq-bottom);
+
+    background:var(--rv-faq-bg);
+    color:var(--rv-faq-text);
+
+    box-sizing:border-box;
+  }
+
+
+  #RivarieFaq-{{ section.id }} *,
+  #RivarieFaq-{{ section.id }} *::before,
+  #RivarieFaq-{{ section.id }} *::after{
+    box-sizing:border-box;
+  }
+
+
+
+  /* =========================================================
+     ONE WIDTH FOR THE ENTIRE PAGE
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__shell{
+    width:calc(100% - 64px);
+    max-width:var(--rv-faq-max);
+
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__head{
+    width:100%;
+
+    margin:0 0 clamp(70px,8vw,120px);
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__head-copy{
+    width:100%;
+    max-width:var(--rv-faq-copy);
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__kicker{
+    display:block;
+
+    width:100%;
+
+    margin:0 0 18px;
+
+    color:var(--rv-faq-muted);
+
+    font-size:9px;
+    font-weight:500;
+    line-height:1.2;
+
+    letter-spacing:.15em;
+
+    text-transform:uppercase;
+  }
+
+
+
+  /* TITLE + INTRO USE EXACTLY THE SAME WIDTH */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__head-copy h1,
+  #RivarieFaq-{{ section.id }} .rv-faq__intro{
+    display:block;
+
+    width:100%;
+    max-width:none;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__head-copy h1{
+    margin:0;
+
+    color:var(--rv-faq-text);
+
+    font-size:clamp(54px,6vw,96px);
+    font-weight:400;
+    line-height:.92;
+
+    letter-spacing:-.065em;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__intro{
+    margin:27px 0 0;
+
+    color:var(--rv-faq-muted);
+
+    font-size:16px;
+    font-weight:400;
+    line-height:1.6;
+
+    letter-spacing:-.01em;
+  }
+
+
+
+  /* =========================================================
+     FAQ GRID
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__layout{
+    display:grid;
+
+    grid-template-columns:
+      minmax(220px,.42fr)
+      minmax(0,1fr);
+
+    gap:var(--rv-faq-gap);
+
+    align-items:start;
+
+    width:100%;
+
+    padding-top:38px;
+
+    border-top:1px solid var(--rv-faq-line);
+  }
+
+
+
+  /* =========================================================
+     ASIDE
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__aside{
+    width:100%;
+    min-width:0;
+
+    padding-right:clamp(20px,3vw,55px);
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__aside-inner{
+    position:sticky;
+
+    top:120px;
+
+    width:100%;
+    max-width:330px;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__aside-label{
+    display:block;
+
+    margin:0 0 18px;
+
+    color:var(--rv-faq-muted);
+
+    font-size:8px;
+    font-weight:500;
+    line-height:1.2;
+
+    letter-spacing:.14em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__aside p{
+    width:100%;
+
+    margin:0;
+
+    color:var(--rv-faq-muted);
+
+    font-size:13px;
+    font-weight:400;
+    line-height:1.65;
+  }
+
+
+
+  /* =========================================================
+     CONTACT LINK
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__contact{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:25px;
+    padding-bottom:3px;
+
+    border-bottom:1px solid rgba(20,20,20,.3);
+
+    color:var(--rv-faq-text);
+
+    font-size:11px;
+    font-weight:500;
+    line-height:1.2;
+
+    text-decoration:none;
+
+    transition:
+      opacity .2s ease,
+      gap .2s ease;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__contact svg{
+    width:15px;
+    height:15px;
+
+    flex:0 0 15px;
+  }
+
+
+  @media(hover:hover){
+
+    #RivarieFaq-{{ section.id }} .rv-faq__contact:hover{
+      gap:14px;
+
+      opacity:.62;
+    }
+
+  }
+
+
+
+  /* =========================================================
+     FAQ LIST
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__list{
+    width:100%;
+    min-width:0;
+
+    border-top:1px solid var(--rv-faq-line);
+  }
+
+
+
+  /* =========================================================
+     FAQ ITEM
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__item{
+    width:100%;
+
+    border-bottom:1px solid var(--rv-faq-line);
+  }
+
+
+
+  /* =========================================================
+     QUESTION
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__question{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:30px;
+
+    width:100%;
+
+    min-height:82px;
+
+    margin:0;
+    padding:0;
+
+    border:0;
+
+    background:transparent;
+    color:var(--rv-faq-text);
+
+    text-align:left;
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    appearance:none;
+    -webkit-appearance:none;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__question > span:first-child{
+    max-width:760px;
+
+    font-size:17px;
+    font-weight:400;
+    line-height:1.35;
+
+    letter-spacing:-.018em;
+  }
+
+
+
+  /* =========================================================
+     PLUS ICON
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__icon{
+    position:relative;
+
+    display:block;
+
+    width:18px;
+    height:18px;
+
+    flex:0 0 18px;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__icon i{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    display:block;
+
+    width:14px;
+    height:1px;
+
+    margin:0;
+
+    background:currentColor;
+
+    transform:translate(-50%,-50%);
+
+    transition:transform .28s ease;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__icon i:last-child{
+    transform:
+      translate(-50%,-50%)
+      rotate(90deg);
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__item.is-open
+  .rv-faq__icon i:last-child{
+    transform:
+      translate(-50%,-50%)
+      rotate(0deg);
+  }
+
+
+
+  /* =========================================================
+     ANSWER
+     ========================================================= */
+
+  #RivarieFaq-{{ section.id }} .rv-faq__answer-wrap{
+    display:grid;
+
+    grid-template-rows:0fr;
+
+    overflow:hidden;
+
+    transition:grid-template-rows .32s ease;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__item.is-open
+  .rv-faq__answer-wrap{
+    grid-template-rows:1fr;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__answer{
+    min-height:0;
+
+    overflow:hidden;
+
+    width:100%;
+    max-width:680px;
+
+    padding:0 0 0;
+
+    color:var(--rv-faq-muted);
+
+    font-size:13px;
+    font-weight:400;
+    line-height:1.7;
+
+    transition:padding .32s ease;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__item.is-open
+  .rv-faq__answer{
+    padding-bottom:30px;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__answer p{
+    margin:0 0 14px;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__answer p:last-child{
+    margin-bottom:0;
+  }
+
+
+  #RivarieFaq-{{ section.id }} .rv-faq__answer a{
+    color:inherit;
+
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+
+
+  /* =========================================================
+     TABLET
+     ========================================================= */
+
+  @media(max-width:980px){
+
+    #RivarieFaq-{{ section.id }} .rv-faq__shell{
+      width:calc(100% - 44px);
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__layout{
+      grid-template-columns:
+        minmax(190px,.38fr)
+        minmax(0,1fr);
+
+      gap:45px;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__aside{
+      padding-right:0;
+    }
+
+  }
+
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media(max-width:767px){
+
+    #RivarieFaq-{{ section.id }}{
+      padding:
+        {{ section.settings.padding_top_mobile }}px
+        0
+        {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__shell{
+      width:calc(100% - 36px);
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__head{
+      margin-bottom:58px;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__head-copy{
+      max-width:100%;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__head-copy h1{
+      font-size:clamp(46px,13.5vw,66px);
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__intro{
+      margin-top:20px;
+
+      font-size:14px;
+    }
+
+
+
+    /* STACK */
+
+    #RivarieFaq-{{ section.id }} .rv-faq__layout{
+      grid-template-columns:1fr;
+
+      gap:48px;
+
+      padding-top:28px;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__aside{
+      padding:0;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__aside-inner{
+      position:static;
+
+      max-width:none;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__aside p{
+      max-width:420px;
+    }
+
+
+
+    /* QUESTIONS */
+
+    #RivarieFaq-{{ section.id }} .rv-faq__question{
+      min-height:72px;
+
+      gap:20px;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__question > span:first-child{
+      font-size:15px;
+      line-height:1.4;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__answer{
+      max-width:none;
+
+      font-size:12px;
+      line-height:1.7;
+    }
+
+
+    #RivarieFaq-{{ section.id }} .rv-faq__item.is-open
+    .rv-faq__answer{
+      padding-bottom:25px;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  (function(){
+
+    var section =
+      document.getElementById(
+        'RivarieFaq-{{ section.id }}'
+      );
+
+    if (!section) return;
+
+
+    var items =
+      section.querySelectorAll(
+        '.rv-faq__item'
+      );
+
+
+    items.forEach(function(item){
+
+      var button =
+        item.querySelector(
+          '.rv-faq__question'
+        );
+
+      if (!button) return;
+
+
+      button.addEventListener(
+        'click',
+        function(){
+
+          var isOpen =
+            item.classList.contains(
+              'is-open'
+            );
+
+
+          item.classList.toggle(
+            'is-open',
+            !isOpen
+          );
+
+
+          button.setAttribute(
+            'aria-expanded',
+            !isOpen
+              ? 'true'
+              : 'false'
+          );
+
+        }
+      );
+
+    });
+
+  })();
+
+</script>
+
+
+{% schema %}
+{
+  "name": "RIVARIE FAQs",
+
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "RIVARIE / HELP"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions, answered."
+    },
+
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Sizing, care, delivery and the details that make choosing your RIVARIE pieces easier."
+    },
+
+
+    {
+      "type": "header",
+      "content": "Help column"
+    },
+
+    {
+      "type": "textarea",
+      "id": "aside_text",
+      "label": "Sidebar text",
+      "default": "Still need a hand? Send us a note and we’ll help you find the right answer."
+    },
+
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact page link"
+    },
+
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact link label",
+      "default": "Contact us"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "label": "Page content width",
+      "default": 1440
+    },
+
+    {
+      "type": "range",
+      "id": "hero_copy_width",
+      "min": 480,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "label": "Title + intro width",
+      "default": 720
+    },
+
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 30,
+      "max": 140,
+      "step": 5,
+      "unit": "px",
+      "label": "FAQ column gap",
+      "default": 90
+    },
+
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 110
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 120
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 60
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 70
+    },
+
+
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F7F7F4"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Primary text",
+      "default": "#141414"
+    },
+
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Secondary text",
+      "default": "#676B74"
+    },
+
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Divider color",
+      "default": "#D8D8D2"
+    }
+
+  ],
+
+  "blocks": [
+
+    {
+      "type": "faq",
+      "name": "FAQ",
+
+      "settings": [
+
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How should I choose my size?"
+        },
+
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Choose your usual activewear size for a close, supportive fit. Use the size guide on each product page for garment-specific guidance.</p>"
+        },
+
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        }
+
+      ]
+    }
+
+  ],
+
+  "max_blocks": 20,
+
+  "presets": [
+
+    {
+      "name": "RIVARIE FAQs",
+
+      "blocks": [
+
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How should I choose my size?",
+            "answer": "<p>Choose your usual activewear size for a close, supportive fit. Use the size guide on each product page for garment-specific guidance.</p>",
+            "open": true
+          }
+        },
+
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I care for RIVARIE pieces?",
+            "answer": "<p>Follow the care label on your garment. As a general rule for performance fabrics, wash cool with similar colours and avoid high heat to help preserve stretch and softness.</p>"
+          }
+        },
+
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I find delivery information?",
+            "answer": "<p>Current delivery options and costs are shown at checkout. You can also link your Shopify shipping policy in the global footer.</p>"
+          }
+        },
+
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is your returns policy?",
+            "answer": "<p>Your current Shopify returns policy is linked in the global footer. Product-specific eligibility should follow the terms shown in that policy.</p>"
+          }
+        },
+
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How can I contact RIVARIE?",
+            "answer": "<p>Use the Contact page to send a message directly through the store.</p>"
+          }
+        }
+
+      ]
+    }
+
+  ]
+}
+{% endschema %}

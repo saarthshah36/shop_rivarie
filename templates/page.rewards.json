@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-rewards",
+      "settings": {
+        "kicker": "RIVARIE / REWARDS",
+        "heading": "Move. Earn. Return.",
+        "intro": "RIVARIE Rewards gives members points on eligible purchases, with a 15-day post-purchase hold before points become available.",
+        "hero_image": "shopify://shop_images/vhybn.png",
+        "steps_kicker": "THE RIVARIE CLUB",
+        "steps_heading": "Simple by design.",
+        "step_1_title": "Join",
+        "step_1_text": "Create an account and become part of RIVARIE Rewards.",
+        "step_2_title": "Earn",
+        "step_2_text": "Earn points on eligible purchases. Points become available 15 days after the order is completed and remain subject to return eligibility.",
+        "step_3_title": "Redeem",
+        "step_3_text": "Redeem only available points. Points connected to items requested for return should be removed from the member balance.",
+        "card_1_title": "Your rewards",
+        "card_1_text": "Open your member overview and see your current loyalty status.",
+        "card_2_title": "Ways to earn",
+        "card_2_text": "See the actions that can add points to your account.",
+        "card_3_title": "Ways to redeem",
+        "card_3_text": "Explore the rewards currently available for your points."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

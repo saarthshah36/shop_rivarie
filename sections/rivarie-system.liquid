@@ -1,0 +1,1395 @@
+<section
+  class="prm-system"
+  id="{{ section.settings.anchor_id | default: 'shop' }}"
+  style="
+    padding-top:{{ section.settings.padding_top }}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+  "
+>
+
+  <div class="prm-system-head prm-shell">
+
+    <div class="prm-system-title-group">
+
+      {% if section.settings.kicker != blank %}
+        <div class="prm-kicker prm-kicker-dark">
+          {{ section.settings.kicker | escape }}
+        </div>
+      {% endif %}
+
+      <h2>
+        {{ section.settings.heading | escape }}
+      </h2>
+
+      {% if section.settings.intro != blank %}
+        <p class="prm-system-subtitle">
+          {{ section.settings.intro | escape }}
+        </p>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       DESKTOP VERSION
+       UNCHANGED
+       ===================================================== -->
+
+  <div
+    class="prm-system-stage"
+    data-active="{% if section.blocks.size > 0 %}{{ section.blocks.first.id }}{% endif %}"
+    style="
+      height:{{ section.settings.stage_height }}vh;
+      min-height:{{ section.settings.min_height }}px;
+      border-radius:{{ section.settings.radius }}px;
+      --rv-tab-count:{{ section.blocks.size }};
+    "
+  >
+
+    {% for block in section.blocks %}
+
+      <div
+        class="prm-system-media{% if forloop.first %} is-active{% endif %}"
+        data-panel="{{ block.id }}"
+        {{ block.shopify_attributes }}
+      >
+
+        {% if block.settings.video != blank %}
+
+          {{
+            block.settings.video
+            | video_tag:
+              autoplay: false,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              preload: 'none',
+              class: 'rv-lazy-video'
+          }}
+
+        {% elsif block.settings.image != blank %}
+
+          {{
+            block.settings.image
+            | image_url: width: 2000
+            | image_tag:
+              loading: 'lazy',
+              widths: '640,800,1000,1200,1500,1800,2000',
+              sizes: '100vw',
+              alt: block.settings.heading
+          }}
+
+        {% else %}
+
+          {% case forloop.index %}
+
+            {% when 1 %}
+
+              <video
+                class="rv-lazy-video"
+                loop
+                muted
+                playsinline
+                preload="none"
+                src="{{ 'rivarie-system-studio.mp4' | asset_url }}"
+              ></video>
+
+            {% when 2 %}
+
+              <img
+                src="{{ 'rivarie-system-train.webp' | asset_url }}"
+                alt="{{ block.settings.heading | escape }}"
+                loading="lazy"
+                decoding="async"
+                width="1536"
+                height="1024"
+              >
+
+            {% when 3 %}
+
+              <video
+                class="rv-lazy-video"
+                loop
+                muted
+                playsinline
+                preload="none"
+                src="{{ 'rivarie-system-everyday.mp4' | asset_url }}"
+              ></video>
+
+            {% else %}
+
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+
+          {% endcase %}
+
+        {% endif %}
+
+      </div>
+
+    {% endfor %}
+
+
+    <div
+      class="prm-system-overlay"
+      style="opacity:{{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+    ></div>
+
+
+    <div class="prm-system-copy">
+
+      {% for block in section.blocks %}
+
+        {% liquid
+          assign block_link = block.settings.link
+
+          if block_link == blank
+            assign block_link = routes.all_products_collection_url
+          endif
+        %}
+
+        <div
+          class="prm-system-state{% if forloop.first %} is-active{% endif %}"
+          data-copy="{{ block.id }}"
+        >
+
+          <span>
+            {{ block.settings.eyebrow | escape }}
+          </span>
+
+          <h3>
+            {{ block.settings.heading | escape }}
+          </h3>
+
+          <p>
+            {{ block.settings.text | escape }}
+          </p>
+
+          {% if block.settings.link_label != blank %}
+
+            <a
+              class="prm-motion-cta"
+              href="{{ block_link }}"
+            >
+              <span>
+                {{ block.settings.link_label | escape }}
+              </span>
+
+              <i>↗</i>
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+
+    <div
+      class="prm-system-tabs"
+      style="
+        grid-template-columns:
+        repeat(
+          {{ section.blocks.size }},
+          minmax(0,1fr)
+        );
+      "
+    >
+
+      {% for block in section.blocks %}
+
+        <button
+          class="{% if forloop.first %}is-active{% endif %}"
+          data-target="{{ block.id }}"
+          type="button"
+        >
+
+          <span>
+            {{ forloop.index | prepend: '0' }}
+          </span>
+
+          <b>
+            {{ block.settings.tab_label | escape }}
+          </b>
+
+        </button>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MOBILE VERSION
+       ===================================================== -->
+
+  <div
+    class="prm-system-mobile"
+    data-prm-system-mobile
+  >
+
+    <div
+      class="prm-system-mobile-rail"
+      data-prm-system-rail
+    >
+
+      {% for block in section.blocks %}
+
+        {% liquid
+          assign mobile_block_link = block.settings.link
+
+          if mobile_block_link == blank
+            assign mobile_block_link = routes.all_products_collection_url
+          endif
+        %}
+
+
+        <article
+          class="prm-system-mobile-card"
+          {{ block.shopify_attributes }}
+        >
+
+
+          <!-- MOBILE MEDIA -->
+
+          <div class="prm-system-mobile-media">
+
+            {% if block.settings.image_mobile != blank %}
+
+              {{
+                block.settings.image_mobile
+                | image_url: width: 1000
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '280,360,440,520,640,800,1000',
+                  sizes: '(max-width: 640px) 44vw, 100vw',
+                  alt: block.settings.heading,
+                  class: 'prm-system-mobile-image'
+              }}
+
+            {% elsif block.settings.video != blank %}
+
+              {{
+                block.settings.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  playsinline: true,
+                  preload: 'metadata',
+                  class: 'prm-system-mobile-video'
+              }}
+
+            {% elsif block.settings.image != blank %}
+
+              {{
+                block.settings.image
+                | image_url: width: 1000
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '280,360,440,520,640,800,1000',
+                  sizes: '(max-width: 640px) 44vw, 100vw',
+                  alt: block.settings.heading,
+                  class: 'prm-system-mobile-image'
+              }}
+
+            {% else %}
+
+              {% case forloop.index %}
+
+                {% when 1 %}
+
+                  <video
+                    class="prm-system-mobile-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    src="{{ 'rivarie-system-studio.mp4' | asset_url }}"
+                  ></video>
+
+                {% when 2 %}
+
+                  <img
+                    class="prm-system-mobile-image"
+                    src="{{ 'rivarie-system-train.webp' | asset_url }}"
+                    alt="{{ block.settings.heading | escape }}"
+                    loading="lazy"
+                    decoding="async"
+                    width="768"
+                    height="1024"
+                  >
+
+                {% when 3 %}
+
+                  <video
+                    class="prm-system-mobile-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    src="{{ 'rivarie-system-everyday.mp4' | asset_url }}"
+                  ></video>
+
+                {% else %}
+
+                  {{
+                    'lifestyle-1'
+                    | placeholder_svg_tag:
+                      'placeholder-svg'
+                  }}
+
+              {% endcase %}
+
+            {% endif %}
+
+
+          </div>
+
+
+
+          <!-- MOBILE COPY -->
+
+          <div class="prm-system-mobile-copy">
+
+            {% if block.settings.tab_label != blank %}
+
+              <div class="prm-system-mobile-label">
+                {{ block.settings.tab_label | escape }}
+              </div>
+
+            {% endif %}
+
+
+            <h3>
+              {{ block.settings.heading | escape }}
+            </h3>
+
+
+            {% if block.settings.text != blank %}
+
+              <p>
+                {{ block.settings.text | escape }}
+              </p>
+
+            {% endif %}
+
+
+            {% if block.settings.link_label != blank %}
+
+              <a href="{{ mobile_block_link }}">
+                {{ block.settings.link_label | escape }}
+                <span>↗</span>
+              </a>
+
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+
+
+    <!-- MOBILE SCROLL PROGRESS -->
+
+    <div
+      class="prm-system-mobile-progress"
+      aria-hidden="true"
+    >
+
+      <div
+        class="prm-system-mobile-progress-bar"
+        data-prm-system-progress
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<style>
+
+  /* =====================================================
+     DESKTOP
+     EXISTING DESIGN REMAINS
+     ===================================================== */
+
+  #shopify-section-{{ section.id }} .prm-system-stage{
+    overflow:hidden;
+  }
+
+
+  #shopify-section-{{ section.id }} .prm-system-mobile{
+    display:none;
+  }
+
+
+
+  /* =====================================================
+     MOBILE ONLY
+     ===================================================== */
+
+  @media(max-width:640px){
+
+
+    #shopify-section-{{ section.id }} .prm-system{
+      padding-top:
+        {{ section.settings.padding_top_mobile }}px !important;
+
+      padding-bottom:
+        {{ section.settings.padding_bottom_mobile }}px !important;
+
+      overflow:hidden !important;
+    }
+
+
+
+    /* ==================================================
+       MOBILE HEADER
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-head{
+      width:100% !important;
+      max-width:none !important;
+
+      padding-left:18px !important;
+      padding-right:18px !important;
+
+      margin-bottom:26px !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-head h2{
+      margin-top:7px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-subtitle{
+      max-width:330px !important;
+
+      margin-top:{{ section.settings.mobile_heading_intro_spacing }}px !important;
+
+      font-size:13px !important;
+      line-height:1.5 !important;
+    }
+
+
+
+    /* ==================================================
+       HIDE DESKTOP STAGE ON MOBILE
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-stage{
+      display:none !important;
+    }
+
+
+
+    /* ==================================================
+       SHOW MOBILE CARDS
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile{
+      display:block !important;
+
+      width:100% !important;
+    }
+
+
+
+    /* ==================================================
+       MOBILE HORIZONTAL RAIL
+
+       2 CARDS VISIBLE
+       + A SMALL PREVIEW OF NEXT CARD
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-rail{
+      display:flex !important;
+
+      align-items:stretch !important;
+
+      gap:8px !important;
+
+      width:100% !important;
+
+      padding:
+        0
+        18px
+        12px
+        18px
+        !important;
+
+      margin:0 !important;
+
+      overflow-x:auto !important;
+      overflow-y:hidden !important;
+
+      scroll-snap-type:x mandatory !important;
+
+      scroll-padding-left:18px !important;
+
+      overscroll-behavior-x:contain !important;
+
+      scrollbar-width:none !important;
+
+      -webkit-overflow-scrolling:touch !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-rail::-webkit-scrollbar{
+      display:none !important;
+    }
+
+
+
+    /* ==================================================
+       CARD WIDTH
+
+       Around 42% of viewport = 2 full cards
+       plus visible edge of the following card.
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-card{
+      position:relative !important;
+
+      flex:0 0 42vw !important;
+
+      width:42vw !important;
+      min-width:42vw !important;
+      max-width:42vw !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      background:transparent !important;
+
+      scroll-snap-align:start !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+
+    /* ==================================================
+       IMAGE
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-media{
+      position:relative !important;
+
+      width:100% !important;
+
+      aspect-ratio:3 / 4 !important;
+
+      overflow:hidden !important;
+
+      background:#EEECE7 !important;
+
+      border-radius:18px 18px 0 0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-image,
+    #shopify-section-{{ section.id }} .prm-system-mobile-video,
+    #shopify-section-{{ section.id }} .prm-system-mobile-media > svg{
+      position:absolute !important;
+
+      inset:0 !important;
+
+      display:block !important;
+
+      width:100% !important;
+      height:100% !important;
+
+      object-fit:cover !important;
+      object-position:center !important;
+
+      margin:0 !important;
+      padding:0 !important;
+    }
+
+
+
+    /* ==================================================
+       COPY PANEL
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-copy{
+      display:flex !important;
+
+      flex-direction:column !important;
+
+      min-height:158px !important;
+
+      padding:
+        14px
+        12px
+        15px
+        !important;
+
+      background:#F7F7F4 !important;
+
+      color:#141414 !important;
+
+      border-radius:0 0 18px 18px !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-label{
+      margin-bottom:8px !important;
+
+      font-size:8px !important;
+      font-weight:500 !important;
+
+      line-height:1.2 !important;
+
+      letter-spacing:.11em !important;
+
+      text-transform:uppercase !important;
+
+      opacity:.55 !important;
+    }
+
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-copy h3{
+      margin:0 !important;
+
+      font-size:18px !important;
+      font-weight:500 !important;
+
+      line-height:1.05 !important;
+
+      letter-spacing:-.035em !important;
+    }
+
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-copy p{
+      display:-webkit-box !important;
+
+      margin:
+        {{ section.settings.mobile_title_text_spacing }}px
+        0
+        0
+        !important;
+
+      overflow:hidden !important;
+
+      -webkit-line-clamp:3 !important;
+      -webkit-box-orient:vertical !important;
+
+      font-size:10px !important;
+      line-height:1.4 !important;
+
+      opacity:.68 !important;
+    }
+
+
+
+    /* ==================================================
+       MOBILE CTA
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-copy a{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:space-between !important;
+
+      gap:8px !important;
+
+      width:100% !important;
+
+      margin-top:auto !important;
+      padding-top:12px !important;
+
+      color:#141414 !important;
+
+      border-bottom:
+        1px solid currentColor !important;
+
+      font-size:10px !important;
+      font-weight:500 !important;
+
+      line-height:1.2 !important;
+
+      letter-spacing:.03em !important;
+
+      text-decoration:none !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-copy a span{
+      font-size:12px !important;
+    }
+
+
+
+    /* ==================================================
+       SCROLL PROGRESS
+       ================================================== */
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-progress{
+      position:relative !important;
+
+      width:
+        calc(100% - 36px) !important;
+
+      height:2px !important;
+
+      margin:
+        14px
+        18px
+        0
+        !important;
+
+      overflow:hidden !important;
+
+      background:
+        rgba(20,20,20,.15) !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .prm-system-mobile-progress-bar{
+      position:absolute !important;
+
+      top:0 !important;
+      left:0 !important;
+
+      width:34%;
+
+      height:100% !important;
+
+      background:#141414 !important;
+
+      transform:translateX(0);
+
+      transform-origin:left center !important;
+
+      transition:
+        transform .05s linear !important;
+    }
+
+
+
+    /* ==================================================
+       VERY SMALL MOBILES
+       ================================================== */
+
+    @media(max-width:360px){
+
+      #shopify-section-{{ section.id }} .prm-system-mobile-card{
+        flex-basis:43vw !important;
+
+        width:43vw !important;
+        min-width:43vw !important;
+        max-width:43vw !important;
+      }
+
+
+      #shopify-section-{{ section.id }} .prm-system-mobile-copy{
+        min-height:152px !important;
+
+        padding:
+          12px
+          10px
+          13px
+          !important;
+      }
+
+
+      #shopify-section-{{ section.id }} .prm-system-mobile-copy h3{
+        font-size:16px !important;
+      }
+
+    }
+
+  }
+
+</style>
+
+
+
+<script>
+  (function(){
+
+    function initRivarieSystemMobile(root){
+
+      if (!root) return;
+
+
+      var rail =
+        root.querySelector(
+          '[data-prm-system-rail]'
+        );
+
+
+      var progress =
+        root.querySelector(
+          '[data-prm-system-progress]'
+        );
+
+
+      if (!rail || !progress){
+        return;
+      }
+
+
+      if (
+        rail.dataset.prmProgressReady ===
+        'true'
+      ){
+        return;
+      }
+
+
+      rail.dataset.prmProgressReady =
+        'true';
+
+
+
+      function updateProgress(){
+
+        var maxScroll =
+          rail.scrollWidth -
+          rail.clientWidth;
+
+
+        if (maxScroll <= 0){
+
+          progress.style.width =
+            '100%';
+
+          progress.style.transform =
+            'translateX(0)';
+
+          return;
+
+        }
+
+
+        var visibleRatio =
+          rail.clientWidth /
+          rail.scrollWidth;
+
+
+        var thumbWidth =
+          Math.max(
+            28,
+            visibleRatio * 100
+          );
+
+
+        var scrollRatio =
+          rail.scrollLeft /
+          maxScroll;
+
+
+        var availableTravel =
+          100 - thumbWidth;
+
+
+        progress.style.width =
+          thumbWidth + '%';
+
+
+        progress.style.transform =
+          'translateX(' +
+          (
+            scrollRatio *
+            availableTravel /
+            thumbWidth *
+            100
+          ) +
+          '%)';
+
+      }
+
+
+      updateProgress();
+
+
+      rail.addEventListener(
+        'scroll',
+        updateProgress,
+        {
+          passive:true
+        }
+      );
+
+
+      window.addEventListener(
+        'resize',
+        updateProgress,
+        {
+          passive:true
+        }
+      );
+
+    }
+
+
+
+    function initSection(){
+
+      var section =
+        document.getElementById(
+          'shopify-section-{{ section.id }}'
+        );
+
+
+      initRivarieSystemMobile(
+        section
+      );
+
+    }
+
+
+
+    initSection();
+
+
+    document.addEventListener(
+      'shopify:section:load',
+      function(event){
+
+        if (
+          event.detail &&
+          event.detail.sectionId ===
+          '{{ section.id }}'
+        ){
+
+          initRivarieSystemMobile(
+            event.target
+          );
+
+        }
+
+      }
+    );
+
+  })();
+</script>
+
+
+
+
+<style id="rv-v1-system-clarity-{{ section.id }}">
+  #shopify-section-{{ section.id }} .prm-system-head{
+    display:block!important;
+    margin-bottom:34px!important;
+  }
+  #shopify-section-{{ section.id }} .prm-system-title-group{max-width:760px}
+  #shopify-section-{{ section.id }} .prm-system-subtitle{
+    max-width:640px!important;
+    margin:14px 0 0!important;
+    color:#5f6166!important;
+    font-size:14px!important;
+    line-height:1.55!important;
+  }
+  #shopify-section-{{ section.id }} .prm-system-tabs{left:0!important;right:0!important;width:100%!important}
+  #shopify-section-{{ section.id }} .prm-system-tabs button{padding:20px clamp(18px,2.5vw,40px) 22px!important;background:rgba(12,12,12,.12)!important;transition:background .24s ease,color .24s ease!important}
+  #shopify-section-{{ section.id }} .prm-system-tabs button b{font-size:14px!important;letter-spacing:-.01em!important}
+  #shopify-section-{{ section.id }} .prm-system-tabs button span{font-size:9px!important}
+  #shopify-section-{{ section.id }} .prm-system-tabs button.is-active{background:rgba(12,12,12,.42)!important;color:#fff!important}
+  @media(hover:hover){#shopify-section-{{ section.id }} .prm-system-tabs button:hover{background:rgba(12,12,12,.32)!important;color:#fff!important}}
+  #shopify-section-{{ section.id }} .prm-motion-cta{display:inline-flex!important;align-items:center!important;gap:13px!important;position:relative!important;border:0!important;padding-bottom:5px!important}
+  #shopify-section-{{ section.id }} .prm-motion-cta:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .28s ease}
+  #shopify-section-{{ section.id }} .prm-motion-cta i{font-style:normal;transition:transform .28s ease}
+  @media(hover:hover){#shopify-section-{{ section.id }} .prm-motion-cta:hover:after{transform:scaleX(.35)}#shopify-section-{{ section.id }} .prm-motion-cta:hover i{transform:translate(3px,-3px)}}
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .prm-system-head{margin-bottom:26px!important}
+    #shopify-section-{{ section.id }} .prm-system-title-group{max-width:none!important}
+    #shopify-section-{{ section.id }} .prm-system-subtitle{
+      max-width:330px!important;
+      margin-top:{{ section.settings.mobile_heading_intro_spacing }}px!important;
+      font-size:13px!important;
+      line-height:1.5!important;
+    }
+  }
+</style>
+
+<style id="rv-v1-activity-nav-readability">
+  /* V1 feedback: make the bottom activity navigation clearly readable/clickable. */
+  #shopify-section-{{ section.id }} .prm-system-tabs button b{
+    font-size:15px !important;
+    font-weight:500 !important;
+    letter-spacing:0 !important;
+  }
+  #shopify-section-{{ section.id }} .prm-system-tabs button span{
+    font-size:10px !important;
+    letter-spacing:.08em !important;
+  }
+  #shopify-section-{{ section.id }} .prm-system-tabs button{
+    cursor:pointer !important;
+  }
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .prm-system-tabs button b{font-size:14px !important;}
+    #shopify-section-{{ section.id }} .prm-system-tabs button span{font-size:9px !important;}
+  }
+</style>
+
+
+<style id="rv-activity-subtitle-seen-motion-match">
+  /* =========================================================
+     SHOP BY ACTIVITY — INTRO FORMATTING
+     Match the editorial formatting used in "Seen in motion."
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .prm-system-title-group{
+    width:100% !important;
+    max-width:560px !important;
+  }
+
+  #shopify-section-{{ section.id }} .prm-system-subtitle{
+    width:100% !important;
+    max-width:46ch !important;
+
+    margin:24px 0 0 !important;
+
+    color:#5f6166 !important;
+
+    font-size:14px !important;
+    font-weight:400 !important;
+    line-height:1.55 !important;
+
+    text-wrap:pretty;
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .prm-system-title-group{
+      width:100% !important;
+      max-width:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .prm-system-subtitle{
+      width:100% !important;
+      max-width:100% !important;
+
+      margin-top:14px !important;
+
+      font-size:13px !important;
+      line-height:1.45 !important;
+    }
+  }
+</style>
+
+
+
+<style id="rv-system-title-size-refine">
+  #shopify-section-{{ section.id }} .prm-system-head h2{
+    font-size:clamp(31px,3.2vw,50px) !important;
+    line-height:1.04 !important;
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .prm-system-head h2{
+      font-size:31px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE system",
+
+  "settings": [
+
+    {
+      "type":"text",
+      "id":"anchor_id",
+      "label":"Section anchor",
+      "default":"shop"
+    },
+
+    {
+      "type":"text",
+      "id":"kicker",
+      "label":"Kicker",
+      "default":"03 / THE RIVARIE SYSTEM"
+    },
+
+    {
+      "type":"text",
+      "id":"heading",
+      "label":"Heading",
+      "default":"Built around how you move."
+    },
+
+    {
+      "type":"textarea",
+      "id":"intro",
+      "label":"Intro",
+      "default":"Three expressions of the same design language: soft, technical and easy to live in."
+    },
+
+    {
+      "type":"range",
+      "id":"overlay_opacity",
+      "min":20,
+      "max":100,
+      "step":5,
+      "unit":"%",
+      "label":"Overlay strength",
+      "default":100
+    },
+
+    {
+      "type":"range",
+      "id":"stage_height",
+      "min":60,
+      "max":90,
+      "step":1,
+      "unit":"vh",
+      "label":"Desktop media height",
+      "default":78
+    },
+
+    {
+      "type":"range",
+      "id":"stage_height_mobile",
+      "min":65,
+      "max":90,
+      "step":1,
+      "unit":"vh",
+      "label":"Mobile media height",
+      "default":76
+    },
+
+    {
+      "type":"range",
+      "id":"min_height",
+      "min":520,
+      "max":900,
+      "step":10,
+      "unit":"px",
+      "label":"Desktop minimum height",
+      "default":620
+    },
+
+    {
+      "type":"range",
+      "id":"min_height_mobile",
+      "min":520,
+      "max":760,
+      "step":10,
+      "unit":"px",
+      "label":"Mobile minimum height",
+      "default":600
+    },
+
+    {
+      "type":"range",
+      "id":"radius",
+      "min":0,
+      "max":40,
+      "step":1,
+      "unit":"px",
+      "label":"Desktop radius",
+      "default":28
+    },
+
+    {
+      "type":"range",
+      "id":"radius_mobile",
+      "min":0,
+      "max":32,
+      "step":1,
+      "unit":"px",
+      "label":"Mobile radius",
+      "default":22
+    },
+
+    {
+      "type":"header",
+      "content":"Spacing"
+    },
+
+    {
+      "type":"range",
+      "id":"padding_top",
+      "min":20,
+      "max":140,
+      "step":2,
+      "unit":"px",
+      "label":"Desktop top",
+      "default":78
+    },
+
+    {
+      "type":"range",
+      "id":"padding_bottom",
+      "min":0,
+      "max":100,
+      "step":2,
+      "unit":"px",
+      "label":"Desktop bottom",
+      "default":0
+    },
+
+    {
+      "type":"range",
+      "id":"padding_top_mobile",
+      "min":20,
+      "max":100,
+      "step":2,
+      "unit":"px",
+      "label":"Mobile top",
+      "default":54
+    },
+
+    {
+      "type":"range",
+      "id":"padding_bottom_mobile",
+      "min":0,
+      "max":80,
+      "step":2,
+      "unit":"px",
+      "label":"Mobile bottom",
+      "default":0
+    },
+
+    {
+      "type":"range",
+      "id":"mobile_heading_intro_spacing",
+      "min":0,
+      "max":40,
+      "step":1,
+      "unit":"px",
+      "label":"Mobile section title to intro spacing",
+      "default":14
+    },
+
+    {
+      "type":"range",
+      "id":"mobile_title_text_spacing",
+      "min":0,
+      "max":32,
+      "step":1,
+      "unit":"px",
+      "label":"Mobile card title to text spacing",
+      "default":8
+    }
+
+  ],
+
+  "blocks":[
+
+    {
+      "type":"mode",
+      "name":"Movement mode",
+
+      "settings":[
+
+        {
+          "type":"text",
+          "id":"tab_label",
+          "label":"Tab label",
+          "default":"Studio / Pilates"
+        },
+
+        {
+          "type":"text",
+          "id":"eyebrow",
+          "label":"Eyebrow",
+          "default":"01 / Studio + Pilates"
+        },
+
+        {
+          "type":"text",
+          "id":"heading",
+          "label":"Heading",
+          "default":"Soft control."
+        },
+
+        {
+          "type":"textarea",
+          "id":"text",
+          "label":"Text",
+          "default":"Feather-touch layers made for low-impact movement and focused studio work."
+        },
+
+        {
+          "type":"text",
+          "id":"link_label",
+          "label":"Link label",
+          "default":"Shop studio"
+        },
+
+        {
+          "type":"url",
+          "id":"link",
+          "label":"Link"
+        },
+
+        {
+          "type":"video",
+          "id":"video",
+          "label":"Video"
+        },
+
+        {
+          "type":"image_picker",
+          "id":"image",
+          "label":"Desktop image"
+        },
+
+        {
+          "type":"image_picker",
+          "id":"image_mobile",
+          "label":"Mobile image",
+          "info":"Optional. If selected, this photo is used on mobile instead of the desktop video/image."
+        }
+
+      ]
+    }
+
+  ],
+
+  "max_blocks":3,
+
+  "presets":[
+    {
+      "name":"RIVARIE system",
+      "blocks":[
+        {
+          "type":"mode"
+        },
+        {
+          "type":"mode"
+        },
+        {
+          "type":"mode"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

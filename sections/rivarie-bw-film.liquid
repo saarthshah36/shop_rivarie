@@ -1,0 +1,393 @@
+<section class="rv-bw-film" data-rv-bw-film id="{{ section.settings.anchor_id | default: 'story' }}" style="--rv-bw-bg:{{ section.settings.background }};--rv-bw-card:{{ section.settings.card_background }};">
+  <div class="rv-shell rv-bw-film__grid">
+    <div class="rv-bw-film__media">
+      {% if section.settings.video != blank %}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', class: 'rv-bw-film__video', image_size: '1800x' }}
+      {% elsif section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '640,900,1200,1600,2000', sizes: '(min-width: 900px) 58vw, 100vw', alt: section.settings.heading, class: 'rv-bw-film__image' }}
+      {% else %}
+        <video
+          class="rv-bw-film__video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          src="{{ 'rivarie-material.mp4' | asset_url }}"
+        ></video>
+      {% endif %}
+
+      <span class="rv-bw-film__time">
+        RIVARIE / IN MOTION
+      </span>
+    </div>
+
+    <div class="rv-bw-film__copy">
+      {% if section.settings.kicker != blank %}
+        <span class="rv-editorial-kicker">
+          {{ section.settings.kicker | escape }}
+        </span>
+      {% endif %}
+
+      <h2>
+        {{ section.settings.heading | escape }}
+      </h2>
+
+      {% if section.settings.text != blank %}
+        <p>
+          {{ section.settings.text | escape }}
+        </p>
+      {% endif %}
+
+      {% if section.settings.cta_label != blank %}
+        <a
+          class="rv-bw-film__cta"
+          href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+        >
+          <span>
+            {{ section.settings.cta_label | escape }}
+          </span>
+
+          <i aria-hidden="true">↗</i>
+        </a>
+      {% endif %}
+
+      <div class="rv-bw-film__meta">
+        <span>STUDIO</span>
+        <span>STREET</span>
+        <span>EVERYDAY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+
+#shopify-section-{{ section.id }} .rv-bw-film{
+  padding:clamp(70px,7vw,112px) 0;
+  background:var(--rv-bw-bg);
+  color:#141414;
+}
+
+
+#shopify-section-{{ section.id }} .rv-bw-film__grid{
+  display:grid;
+  grid-template-columns:
+    minmax(0,1.35fr)
+    minmax(330px,.75fr);
+
+  gap:clamp(34px,6vw,92px);
+
+  align-items:center;
+}
+
+
+/* =========================================================
+   MEDIA
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-bw-film__media{
+  position:relative;
+
+  aspect-ratio:16 / 10;
+
+  overflow:hidden;
+
+  border-radius:30px;
+
+  background:var(--rv-bw-card);
+}
+
+
+#shopify-section-{{ section.id }} .rv-bw-film__video,
+#shopify-section-{{ section.id }} .rv-bw-film__image{
+  display:block !important;
+
+  width:100% !important;
+  height:100% !important;
+
+  object-fit:cover !important;
+
+  filter:
+    grayscale(1)
+    contrast(.96)
+    brightness(.96);
+}
+
+
+/* =========================================================
+   MEDIA LABEL
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-bw-film__time{
+  position:absolute;
+
+  left:16px;
+  bottom:16px;
+
+  display:inline-flex;
+  align-items:center;
+
+  padding:8px 10px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.90);
+
+  color:#141414;
+
+  font-size:8px;
+  font-weight:500;
+  line-height:1;
+
+  letter-spacing:.14em;
+
+  text-transform:uppercase;
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+
+/* =========================================================
+   COPY
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-bw-film__copy{
+  padding-right:clamp(0px,3vw,40px);
+}
+
+
+#shopify-section-{{ section.id }} .rv-bw-film__copy h2{
+  max-width:10ch;
+
+  margin:16px 0 22px;
+
+  font-size:clamp(42px,5vw,76px);
+  font-weight:400;
+  line-height:.94;
+
+  letter-spacing:-.052em;
+}
+
+
+#shopify-section-{{ section.id }} .rv-bw-film__copy p{
+  max-width:48ch;
+
+  margin:0 0 30px;
+
+  color:#5f6063;
+
+  font-size:15px;
+  font-weight:400;
+  line-height:1.68;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-bw-film__cta{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:16px;
+
+  padding-bottom:6px;
+
+  border-bottom:1px solid #141414;
+
+  color:#141414;
+
+  font-size:10px;
+  font-weight:500;
+  line-height:1.2;
+
+  letter-spacing:.12em;
+
+  text-transform:uppercase;
+
+  text-decoration:none;
+}
+
+
+#shopify-section-{{ section.id }} .rv-bw-film__cta i{
+  font-style:normal;
+
+  transition:
+    transform .25s ease;
+}
+
+
+@media(hover:hover){
+
+  #shopify-section-{{ section.id }} .rv-bw-film__cta:hover i{
+    transform:translate(3px,-3px);
+  }
+
+}
+
+
+/* =========================================================
+   META
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-bw-film__meta{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:18px;
+
+  margin-top:54px;
+
+  padding-top:16px;
+
+  border-top:
+    1px solid
+    rgba(20,20,20,.12);
+
+  color:#767676;
+
+  font-size:8px;
+  font-weight:500;
+  line-height:1.2;
+
+  letter-spacing:.15em;
+
+  text-transform:uppercase;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media(max-width:800px){
+
+  #shopify-section-{{ section.id }} .rv-bw-film{
+    padding:62px 0;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-bw-film__grid{
+    grid-template-columns:1fr;
+
+    gap:32px;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-bw-film__media{
+    border-radius:22px;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-bw-film__copy{
+    padding-right:0;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-bw-film__copy h2{
+    font-size:
+      clamp(
+        38px,
+        11vw,
+        56px
+      );
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-bw-film__meta{
+    margin-top:34px;
+  }
+
+}
+
+</style>
+
+
+{% schema %}
+{
+  "name":"RIVARIE B&W film",
+
+  "settings":[
+
+    {
+      "type":"text",
+      "id":"anchor_id",
+      "label":"Section anchor",
+      "default":"story"
+    },
+
+    {
+      "type":"video",
+      "id":"video",
+      "label":"Campaign video"
+    },
+
+    {
+      "type":"image_picker",
+      "id":"image",
+      "label":"Fallback image"
+    },
+
+    {
+      "type":"text",
+      "id":"kicker",
+      "label":"Kicker",
+      "default":"BEHIND THE MOVEMENT"
+    },
+
+    {
+      "type":"text",
+      "id":"heading",
+      "label":"Heading",
+      "default":"Rooted in intention. Made to move."
+    },
+
+    {
+      "type":"textarea",
+      "id":"text",
+      "label":"Text",
+      "default":"Feather-light, sculpting pieces inspired by the fluid strength of water, wind and stone — designed to move with your body, not against it."
+    },
+
+    {
+      "type":"text",
+      "id":"cta_label",
+      "label":"CTA label",
+      "default":"Shop new arrivals"
+    },
+
+    {
+      "type":"url",
+      "id":"cta_link",
+      "label":"CTA link"
+    },
+
+    {
+      "type":"color",
+      "id":"background",
+      "label":"Section background",
+      "default":"#FFFFFF"
+    },
+
+    {
+      "type":"color",
+      "id":"card_background",
+      "label":"Media background",
+      "default":"#F2F1EC"
+    }
+
+  ],
+
+  "presets":[
+    {
+      "name":"RIVARIE B&W film"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,3737 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'RivarieProductForm-' | append: section.id
+%}
+
+<section class="rv-pdp" id="RivarieProduct-{{ section.id }}" data-rv-product data-add-label="{{ section.settings.add_label | escape }}" data-sold-label="{{ section.settings.sold_out_label | escape }}" data-low-stock-threshold="{{ section.settings.low_stock_threshold }}" data-notify-me-enabled="{{ section.settings.enable_notify_me }}">
+  <div class="rv-pdp-shell">
+    <div class="rv-pdp-gallery" data-rv-gallery>
+      <div class="rv-pdp-main-media">
+        {% if product.media.size > 0 %}
+          {% for media in product.media %}
+            <div class="rv-pdp-media-slide{% if media.id == current_variant.featured_media.id or current_variant.featured_media == blank and forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}" data-media-index="{{ forloop.index0 }}">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {{ media | image_url: width: 2200 | image_tag: loading: 'eager', widths: '480,640,800,1000,1200,1600,2000,2200', sizes: '(min-width: 1200px) 44vw, (min-width: 768px) 48vw, 100vw', alt: media.alt | default: product.title }}
+                {% when 'video' %}
+                  {{ media | video_tag: controls: true, muted: true, playsinline: true, preload: 'none' }}
+                {% when 'external_video' %}
+                  {{ media | external_video_tag }}
+                {% when 'model' %}
+                  {{ media | model_viewer_tag }}
+                {% else %}
+                  {{ media.preview_image | image_url: width: 2200 | image_tag: loading: 'lazy', widths: '480,640,800,1000,1200,1600,2000,2200', sizes: '(min-width: 1200px) 44vw, (min-width: 768px) 48vw, 100vw', alt: product.title }}
+              {% endcase %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="rv-pdp-media-slide is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {% endif %}
+
+        {% if section.settings.media_badge != blank %}
+          <span class="rv-pdp-media-badge">{{ section.settings.media_badge | escape }}</span>
+        {% endif %}
+
+        {% if product.media.size > 1 and section.settings.show_gallery_arrows %}
+          <button type="button" class="rv-pdp-gallery-arrow rv-pdp-gallery-arrow--prev" data-rv-gallery-prev aria-label="Previous product image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <button type="button" class="rv-pdp-gallery-arrow rv-pdp-gallery-arrow--next" data-rv-gallery-next aria-label="Next product image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        {% endif %}
+      </div>
+
+      {% if product.media.size > 1 %}
+        <div class="rv-pdp-thumbs" aria-label="Product media">
+          {% for media in product.media %}
+            <button type="button" class="rv-pdp-thumb{% if media.id == current_variant.featured_media.id or current_variant.featured_media == blank and forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}" data-media-index="{{ forloop.index0 }}" aria-label="View media {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="rv-pdp-info">
+      <div class="rv-pdp-info-inner">
+        {% if section.settings.kicker != blank %}<div class="rv-pdp-kicker">{{ section.settings.kicker | escape }}</div>{% endif %}
+        <div class="rv-pdp-title-row">
+          <h1>{{ product.title | escape }}</h1>
+
+          <button
+            type="button"
+            class="rv-wishlist-btn rv-wishlist-btn--pdp"
+            data-rv-wishlist
+            data-product-id="{{ product.id }}"
+            data-product-handle="{{ product.handle }}"
+            data-product-title="{{ product.title | escape }}"
+            data-product-url="{{ product.url }}"
+            data-product-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 }}{% endif %}"
+            data-product-price="{{ current_variant.price | money | escape }}"
+            aria-label="Add {{ product.title | escape }} to wishlist"
+            aria-pressed="false"
+          >
+            <svg class="rv-wishlist-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.25 4.62 13.1A5.12 5.12 0 0 1 12 5.98a5.12 5.12 0 0 1 7.38 7.12L12 20.25Z"/>
+            </svg>
+            <span>Wishlist</span>
+          </button>
+        </div>
+
+        <div class="rv-pdp-price-row">
+          <div class="rv-pdp-price" data-rv-price>{{ current_variant.price | money }}</div>
+          <div class="rv-pdp-compare{% unless current_variant.compare_at_price > current_variant.price %} is-hidden{% endunless %}" data-rv-compare>
+            {% if current_variant.compare_at_price > current_variant.price %}{{ current_variant.compare_at_price | money }}{% endif %}
+          </div>
+          {% if product.metafields.reviews.rating.value != blank %}
+            <a class="rv-pdp-rating" href="#rivarie-reviews">
+              ★ {{ product.metafields.reviews.rating.value.rating | round: 1 }}
+              {% if product.metafields.reviews.rating_count != blank %}({{ product.metafields.reviews.rating_count }}){% endif %}
+            </a>
+          {% endif %}
+        </div>
+
+        {% if section.settings.show_short_description and product.description != blank %}
+          {% assign rv_short_sentence = product.description | strip_html | split: '.' | first | strip %}
+          <div class="rv-pdp-short">{{ rv_short_sentence }}{% unless rv_short_sentence == blank %}.{% endunless %}</div>
+        {% endif %}
+
+        {% if section.settings.model_fit_text != blank %}<div class="rv-model-fit">{{ section.settings.model_fit_text | escape }}</div>{% endif %}
+
+        {% form 'product', product, id: product_form_id, class: 'rv-pdp-form' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-rv-variant-id>
+
+          {% unless product.has_only_default_variant %}
+            <div class="rv-pdp-options">
+              {% for option in product.options_with_values %}
+                {% assign option_index0 = forloop.index0 %}
+                {% assign option_name_lower = option.name | downcase %}
+                <fieldset class="rv-option-group{% if option_name_lower contains 'size' %} rv-option-group--size{% endif %}" data-option-index="{{ option_index0 }}">
+                  <div class="rv-option-head">
+                    <legend>{{ option.name | escape }}</legend>
+
+                    {% if option_name_lower contains 'size' %}
+                      <span class="rv-visually-hidden" data-rv-selected-option="{{ option_index0 }}">{{ current_variant.options[option_index0] | escape }}</span>
+
+                      {% if section.settings.show_size_guide %}
+                        <button
+                          class="rv-size-guide-inline rv-size-guide-inline--head"
+                          type="button"
+                          data-rv-size-guide
+                          aria-label="{{ section.settings.size_guide_label | escape }}"
+                        >
+                          <svg class="rv-size-guide-inline__icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 17 16.5 5.5l3 3L8 20H5v-3Z"/>
+                            <path d="m13.15 8.85 2 2M10.45 11.55l2 2M7.75 14.25l2 2"/>
+                          </svg>
+                          <span>{{ section.settings.size_guide_label | escape }}</span>
+                        </button>
+                      {% endif %}
+                    {% else %}
+                      <span data-rv-selected-option="{{ option_index0 }}">{{ current_variant.options[option_index0] | escape }}</span>
+                    {% endif %}
+                  </div>
+
+                  <div class="rv-option-values{% if option_name_lower contains 'color' or option_name_lower contains 'colour' %} rv-option-values--color{% endif %}">
+                    {% for value in option.values %}
+                      {% assign is_color_option = false %}
+                      {% if option_name_lower contains 'color' or option_name_lower contains 'colour' %}{% assign is_color_option = true %}{% endif %}
+                      {% assign swatch_fallback = '#D9D9D4' %}
+                      {% assign force_swatch_hex = blank %}
+                      {% assign rv_hide_option_value = false %}
+
+                      {% if is_color_option %}
+                        {% assign swatch_name = value | handleize %}
+
+                        {% case swatch_name %}
+                          {% when 'carbon' %}{% assign swatch_fallback = section.settings.swatch_carbon %}
+                          {% when 'driftwood' %}{% assign swatch_fallback = section.settings.swatch_driftwood %}
+                          {% when 'midnight-tide' %}{% assign swatch_fallback = section.settings.swatch_midnight_tide %}
+                          {% when 'river-stone' %}{% assign swatch_fallback = section.settings.swatch_river_stone %}
+                          {% when 'magnolia' %}{% assign swatch_fallback = section.settings.swatch_magnolia %}
+                          {% when 'coastal-fog' %}{% assign swatch_fallback = section.settings.swatch_coastal_fog %}
+                          {% when 'blush-clay' %}{% assign swatch_fallback = section.settings.swatch_blush_clay %}
+                          {% when 'sand-dune' %}{% assign swatch_fallback = section.settings.swatch_sand_dune %}
+                          {% when 'wild-elderberry' %}{% assign swatch_fallback = section.settings.swatch_wild_elderberry %}
+                          {% when 'sage-meadow' %}{% assign swatch_fallback = section.settings.swatch_sage_meadow %}
+                          {% when 'twilight-fig' %}{% assign swatch_fallback = section.settings.swatch_twilight_fig %}
+                          {% when 'cedar-bark' %}{% assign swatch_fallback = section.settings.swatch_cedar_bark %}
+                          {% when 'wild-indigo' %}{% assign swatch_fallback = section.settings.swatch_wild_indigo %}
+                          {% when 'evening-mist' %}{% assign swatch_fallback = section.settings.swatch_evening_mist %}
+                          {% when 'alpine-lake' %}{% assign swatch_fallback = section.settings.swatch_alpine_lake %}
+                          {% when 'sandstone' %}{% assign swatch_fallback = section.settings.swatch_sandstone %}
+                          {% when 'desert-bloom' %}{% assign swatch_fallback = section.settings.swatch_desert_bloom %}
+                          {% when 'alpine-mist' %}{% assign swatch_fallback = section.settings.swatch_alpine_mist %}
+                          {% when 'black', 'jet-black', 'midnight-black' %}{% assign swatch_fallback = section.settings.swatch_black %}
+                          {% when 'white', 'optic-white' %}{% assign swatch_fallback = section.settings.swatch_white %}
+                          {% when 'ivory' %}{% assign swatch_fallback = section.settings.swatch_ivory %}
+                          {% when 'oatmeal', 'oat' %}{% assign swatch_fallback = section.settings.swatch_oatmeal %}
+                          {% when 'vanilla', 'cream' %}{% assign swatch_fallback = section.settings.swatch_vanilla %}
+                          {% when 'beige', 'sand' %}{% assign swatch_fallback = section.settings.swatch_beige %}
+                          {% when 'soft-stone', 'stone', 'taupe' %}{% assign swatch_fallback = section.settings.swatch_soft_stone %}
+                          {% when 'sage', 'sage-green' %}{% assign swatch_fallback = section.settings.swatch_sage %}
+                          {% when 'navy', 'navy-blue' %}{% assign swatch_fallback = section.settings.swatch_navy %}
+                          {% when 'dusty-rose', 'rose' %}{% assign swatch_fallback = section.settings.swatch_dusty_rose %}
+                          {% when 'mauve' %}{% assign swatch_fallback = section.settings.swatch_mauve %}
+                          {% when 'terracotta' %}{% assign swatch_fallback = section.settings.swatch_terracotta %}
+                          {% when 'brown', 'chocolate' %}{% assign swatch_fallback = section.settings.swatch_brown %}
+                          {% when 'grey', 'gray', 'charcoal' %}{% assign swatch_fallback = section.settings.swatch_gray %}
+                          {% when 'red' %}{% assign swatch_fallback = section.settings.swatch_red %}
+                          {% when 'blue' %}{% assign swatch_fallback = section.settings.swatch_blue %}
+                          {% when 'green' %}{% assign swatch_fallback = section.settings.swatch_green %}
+                          {% when 'pink' %}{% assign swatch_fallback = section.settings.swatch_pink %}
+                          {% when 'purple' %}{% assign swatch_fallback = section.settings.swatch_purple %}
+                        {% endcase %}
+
+                        {% if swatch_name == 'driftwood' %}
+                          {% assign force_swatch_hex = section.settings.swatch_driftwood %}
+                        {% elsif swatch_name == 'midnight-tide' %}
+                          {% assign force_swatch_hex = section.settings.swatch_midnight_tide %}
+                        {% elsif swatch_name == 'coastal-fog' %}
+                          {% assign force_swatch_hex = section.settings.swatch_coastal_fog %}
+                        {% endif %}
+
+                        {% if product.title contains 'Glide Crossover Flare' and swatch_name == 'brown' %}
+                          {% assign force_swatch_hex = section.settings.swatch_special_brown %}
+                        {% endif %}
+
+                        {% if product.title contains 'Halo Plunge Halter Bra' and swatch_name == 'brown' %}
+                          {% assign force_swatch_hex = section.settings.swatch_special_brown %}
+                        {% endif %}
+
+                        {% if product.title contains 'Eclipse Wrap Top' and swatch_name == 'pink' or product.title contains 'Eclipse Wrap Top' and swatch_name == 'blush-clay' %}
+                          {% assign force_swatch_hex = section.settings.swatch_pink %}
+                        {% endif %}
+
+                        {% if product.title contains 'Glide Zipper Jumpsuit' and swatch_name == 'evening-mist' %}
+                          {% assign force_swatch_hex = section.settings.swatch_evening_mist %}
+                        {% endif %}
+
+                        {% if product.title contains 'Glide Zipper Jumpsuit' and swatch_name == 'alpine-lake' %}
+                          {% assign force_swatch_hex = section.settings.swatch_alpine_lake %}
+                        {% endif %}
+
+                        {% if product.title contains 'Halo Halter Tank' or product.title contains 'Sol Wide-Leg Pant' %}
+                          {% if swatch_name == 'burgundy' or swatch_name == 'wild-elderberry' %}
+                            {% assign force_swatch_hex = section.settings.swatch_burgundy %}
+                          {% endif %}
+                          {% if swatch_name == 'navy' or swatch_name == 'navy-blue' or swatch_name == 'midnight-tide' %}
+                            {% assign force_swatch_hex = section.settings.swatch_navy %}
+                          {% endif %}
+                        {% endif %}
+
+                        {% if product.title contains 'Glide Contour Legging' and swatch_name == 'twilight-fig' %}
+                          {% assign rv_hide_option_value = true %}
+                        {% endif %}
+                      {% endif %}
+
+                      {% unless rv_hide_option_value %}
+                      <button
+                        type="button"
+                        class="rv-option-btn{% if value == current_variant.options[option_index0] %} is-selected{% endif %}"
+                        data-option-value="{{ value | escape }}"
+                        data-option-index="{{ option_index0 }}"
+                        aria-pressed="{% if value == current_variant.options[option_index0] %}true{% else %}false{% endif %}"
+                        {% if is_color_option %}aria-label="{{ value | escape }}" title="{{ value | escape }}"{% endif %}
+                      >
+                        {% if is_color_option %}
+                          <span
+                            class="rv-option-swatch"
+                            aria-hidden="true"
+                            {% if force_swatch_hex != blank %}
+                              style="background-color:{{ force_swatch_hex }}"
+                            {% elsif value.swatch != blank and value.swatch.image != blank %}
+                              style="background-image:url('{{ value.swatch.image | image_url: width: 96 }}')"
+                            {% elsif value.swatch != blank and value.swatch.color != blank %}
+                              style="background-color:rgb({{ value.swatch.color.rgb }})"
+                            {% else %}
+                              style="background-color:{{ swatch_fallback }}"
+                            {% endif %}
+                          ></span>
+                          <span class="rv-visually-hidden">{{ value | escape }}</span>
+                        {% else %}
+                          {{ value | escape }}
+                        {% endif %}
+                      </button>
+                      {% endunless %}
+                    {% endfor %}
+                  </div>
+
+                  {% if option_name_lower contains 'size' and section.settings.enable_kiwi_fit_finder %}
+                    <div class="rv-kiwi-fit-wrap" data-rv-kiwi-fit>
+                      <!-- Kiwi Size Chart & Recommender: official theme embed target. -->
+                      <div id="KiwiSizingChart" data-layout-type="0" data-display-mode="1" data-recommender-display-mode="2"></div>
+                    </div>
+                  {% endif %}
+
+
+                </fieldset>
+              {% endfor %}
+            </div>
+          {% endunless %}
+
+          {% unless section.settings.enable_kiwi_fit_finder %}
+            {% if section.settings.show_fit_finder and section.settings.fit_finder_url != blank %}
+              <a class="rv-fit-finder" href="{{ section.settings.fit_finder_url }}">{{ section.settings.fit_finder_label | escape }}</a>
+            {% endif %}
+          {% endunless %}
+
+          {% if section.settings.show_quantity %}
+            <div class="rv-pdp-quantity">
+              <label for="RivarieQty-{{ section.id }}">Quantity</label>
+              <div class="rv-qty">
+                <button type="button" data-rv-qty-minus aria-label="Decrease quantity">−</button>
+                <input id="RivarieQty-{{ section.id }}" name="quantity" type="number" min="1" value="1" inputmode="numeric">
+                <button type="button" data-rv-qty-plus aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          {% endif %}
+
+          <button
+            type="submit"
+            name="add"
+            class="rv-add-button{% if section.settings.enable_notify_me and current_variant.available == false %} is-rv-soldout{% endif %}"
+            data-rv-add
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            <span data-rv-add-label>{% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span>
+            <span data-rv-add-price>{% if current_variant.available %}{{ current_variant.price | money }}{% endif %}</span>
+          </button>
+          <div class="rv-product-form-error is-hidden" data-rv-product-error role="alert" aria-live="polite"></div>
+
+          {% if section.settings.enable_notify_me %}
+            <div class="rv-notifyme-zone{% if current_variant.available %} is-hidden{% endif %}" data-rv-notifyme-zone aria-live="polite">
+              {% if section.settings.notify_me_intro != blank %}
+                <p class="rv-notifyme-intro">{{ section.settings.notify_me_intro | escape }}</p>
+              {% endif %}
+              <!-- Notify Me! manual placement target. The app SDK recognises restock-{{ product.handle }} on custom PDPs. -->
+              <button
+                type="button"
+                id="restock-{{ product.handle }}"
+                class="rv-notifyme-manual"
+                data-rv-notifyme-manual
+              >{{ section.settings.notify_me_button_label | escape }}</button>
+            </div>
+          {% endif %}
+
+          {% if section.settings.show_dynamic_checkout %}
+            <div class="rv-dynamic-checkout{% unless current_variant.available %} is-hidden{% endunless %}" data-rv-dynamic-checkout>{{ form | payment_button }}</div>
+          {% endif %}
+        {% endform %}
+
+        {% if section.settings.assurance_text != blank %}
+          <div class="rv-pdp-assurance">{{ section.settings.assurance_text | escape }}</div>
+        {% endif %}
+
+        <div class="rv-low-stock{% unless current_variant.available and current_variant.inventory_management and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= section.settings.low_stock_threshold %} is-hidden{% endunless %}" data-rv-low-stock>
+          {{ section.settings.low_stock_text | escape }}
+        </div>
+        {% unless section.settings.enable_notify_me %}
+          <div class="rv-soldout-help{% if current_variant.available %} is-hidden{% endif %}" data-rv-soldout-help>
+            {% if section.settings.sold_out_help != blank %}<span>{{ section.settings.sold_out_help | escape }}</span>{% endif %}
+            {% if section.settings.back_in_stock_url != blank %}<a href="{{ section.settings.back_in_stock_url }}">{{ section.settings.back_in_stock_label | escape }}</a>{% endif %}
+          </div>
+        {% endunless %}
+
+        {% for block in section.blocks %}
+          {% if block.type == '@app' %}<div class="rv-pdp-app-block" {{ block.shopify_attributes }}>{% render block %}</div>{% endif %}
+        {% endfor %}
+
+        {% assign accordion_blocks = section.blocks | where: 'type', 'accordion' %}
+        {% if accordion_blocks.size > 0 %}
+          <div class="rv-pdp-accordions">
+            {% for block in accordion_blocks %}
+              <details class="rv-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary class="rv-accordion-trigger">
+                  <span>{{ block.settings.title | escape }}</span>
+                  <i aria-hidden="true">+</i>
+                </summary>
+                <div class="rv-accordion-panel">
+                  <div class="rv-accordion-content">
+                    {% if block.settings.use_product_description %}
+                      {{ product.description }}
+                    {% else %}
+                      {{ block.settings.content }}
+                    {% endif %}
+                  </div>
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if section.settings.show_editorial_note %}
+    <div class="rv-pdp-editorial shell">
+      <span>{{ section.settings.editorial_kicker | escape }}</span>
+      <p>{{ section.settings.editorial_text | escape }}</p>
+    </div>
+  {% endif %}
+
+  {% if product.media.size > 0 %}
+    <div
+      class="rv-pdp-lightbox"
+      data-rv-lightbox
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="rv-pdp-lightbox-backdrop"
+        data-rv-lightbox-close
+        aria-label="Close image viewer"
+      ></button>
+
+      <div
+        class="rv-pdp-lightbox-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="{{ product.title | escape }} image viewer"
+      >
+        <button
+          type="button"
+          class="rv-pdp-lightbox-close"
+          data-rv-lightbox-close
+          aria-label="Close image viewer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        {% if product.media.size > 1 %}
+          <button
+            type="button"
+            class="rv-pdp-lightbox-arrow rv-pdp-lightbox-arrow--prev"
+            data-rv-lightbox-prev
+            aria-label="Previous image"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endif %}
+
+        <div class="rv-pdp-lightbox-media">
+          <img
+            src=""
+            alt=""
+            data-rv-lightbox-image
+          >
+        </div>
+
+        {% if product.media.size > 1 %}
+          <button
+            type="button"
+            class="rv-pdp-lightbox-arrow rv-pdp-lightbox-arrow--next"
+            data-rv-lightbox-next
+            aria-label="Next image"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endif %}
+
+        <div class="rv-pdp-lightbox-count" data-rv-lightbox-count></div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="rv-pdp-mobile-bar{% if section.settings.enable_notify_me and current_variant.available == false %} is-rv-soldout{% endif %}" data-rv-mobile-bar>
+    <div>
+      <strong>{{ product.title | escape }}</strong>
+      <span data-rv-mobile-price>{{ current_variant.price | money }}</span>
+    </div>
+    <button type="button" data-rv-mobile-add {% unless current_variant.available %}disabled{% endunless %}>
+      <span data-rv-mobile-add-label>{% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span>
+    </button>
+  </div>
+
+  {% if section.settings.show_desktop_sticky_atc %}
+    <div class="rv-pdp-desktop-bar{% if section.settings.enable_notify_me and current_variant.available == false %} is-rv-soldout{% endif %}" data-rv-desktop-bar aria-hidden="true">
+      <div class="rv-pdp-desktop-bar__product">
+        <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+        <strong>{{ product.title | escape }}</strong>
+      </div>
+      <div class="rv-pdp-desktop-bar__buy">
+        <span data-rv-desktop-price>{{ current_variant.price | money }}</span>
+        <button type="button" data-rv-desktop-add {% unless current_variant.available %}disabled{% endunless %}>
+          <span data-rv-desktop-add-label>{% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span>
+        </button>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if section.settings.show_size_guide %}
+    <div class="rv-size-modal" data-rv-size-modal aria-hidden="true">
+      <button class="rv-size-modal-backdrop" type="button" data-rv-size-close aria-label="Close size guide"></button>
+      <div class="rv-size-modal-card" role="dialog" aria-modal="true" aria-labelledby="RivarieSizeGuideTitle-{{ section.id }}">
+        <div class="rv-size-modal-head">
+          <h2 id="RivarieSizeGuideTitle-{{ section.id }}">{{ section.settings.size_guide_title | escape }}</h2>
+          <button type="button" data-rv-size-close aria-label="Close">×</button>
+        </div>
+        <div class="rv-size-modal-content">
+          <div class="rv-modal-size-chart">
+            <p class="rv-modal-size-chart__intro">Use the measurements below to find your RIVARIE fit. All measurements are shown in inches.</p>
+
+            <section class="rv-modal-size-chart__section" aria-labelledby="RivarieModalTopsTitle-{{ section.id }}">
+              <div class="rv-modal-size-chart__title">
+                <span>01</span>
+                <h3 id="RivarieModalTopsTitle-{{ section.id }}">Tops &amp; Bras</h3>
+              </div>
+
+              <div class="rv-modal-size-chart__scroll" tabindex="0" aria-label="Tops and bras size chart">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Size</th>
+                      <th scope="col">US Size</th>
+                      <th scope="col">Bust Circumference</th>
+                      <th scope="col">Underbust / Waist</th>
+                      <th scope="col">Cup Reference Guide</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">S</th>
+                      <td data-label="US Size">2 – 4</td>
+                      <td data-label="Bust Circumference">31.5&quot; – 33&quot;</td>
+                      <td data-label="Underbust / Waist">24&quot; – 25.5&quot;</td>
+                      <td data-label="Cup Reference Guide">30D, 32B, 34A</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">M</th>
+                      <td data-label="US Size">4 – 6</td>
+                      <td data-label="Bust Circumference">34&quot; – 35&quot;</td>
+                      <td data-label="Underbust / Waist">26.5&quot; – 27.5&quot;</td>
+                      <td data-label="Cup Reference Guide">32C, 32D, 34A, 34B</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">L</th>
+                      <td data-label="US Size">8 – 10</td>
+                      <td data-label="Bust Circumference">36&quot; – 37.5&quot;</td>
+                      <td data-label="Underbust / Waist">28.5&quot; – 30&quot;</td>
+                      <td data-label="Cup Reference Guide">34C, 34D, 36A, 36B</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">XL</th>
+                      <td data-label="US Size">12 – 14</td>
+                      <td data-label="Bust Circumference">38.5&quot; – 40.5&quot;</td>
+                      <td data-label="Underbust / Waist">31&quot; – 33&quot;</td>
+                      <td data-label="Cup Reference Guide">34DD, 36C, 36D, 38A, 38B</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="rv-modal-size-chart__section" aria-labelledby="RivarieModalBottomsTitle-{{ section.id }}">
+              <div class="rv-modal-size-chart__title">
+                <span>02</span>
+                <h3 id="RivarieModalBottomsTitle-{{ section.id }}">Bottoms</h3>
+              </div>
+
+              <div class="rv-modal-size-chart__scroll" tabindex="0" aria-label="Bottoms size chart">
+                <table class="rv-modal-size-chart__bottoms">
+                  <thead>
+                    <tr>
+                      <th scope="col">Size</th>
+                      <th scope="col">US Size</th>
+                      <th scope="col">Waist</th>
+                      <th scope="col">Lower Hip / Seat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">S</th>
+                      <td data-label="US Size">2 – 4</td>
+                      <td data-label="Waist">24&quot; – 25.5&quot;</td>
+                      <td data-label="Lower Hip / Seat">34.5&quot; – 35.5&quot;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">M</th>
+                      <td data-label="US Size">4 – 6</td>
+                      <td data-label="Waist">26.5&quot; – 27.5&quot;</td>
+                      <td data-label="Lower Hip / Seat">36.5&quot; – 37.5&quot;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">L</th>
+                      <td data-label="US Size">8 – 10</td>
+                      <td data-label="Waist">28.5&quot; – 30&quot;</td>
+                      <td data-label="Lower Hip / Seat">38.5&quot; – 40&quot;</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">XL</th>
+                      <td data-label="US Size">12 – 14</td>
+                      <td data-label="Waist">31&quot; – 32.5&quot;</td>
+                      <td data-label="Lower Hip / Seat">41.5&quot; – 43&quot;</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="rv-modal-size-chart__notes" aria-label="Bottoms length guidance">
+                <div>
+                  <span>Leggings</span>
+                  <strong>~31.5–33.5&quot;</strong>
+                  <small>Inseam, adjusted by size.</small>
+                </div>
+                <div>
+                  <span>Flared Pants</span>
+                  <strong>~42.5–44.5&quot;</strong>
+                  <small>Floor-length baseline.</small>
+                </div>
+                <div>
+                  <span>Shorts</span>
+                  <strong>~4&quot;–5&quot;</strong>
+                  <small>Inseam, adjusted by size.</small>
+                </div>
+              </div>
+            </section>
+
+            <p class="rv-modal-size-chart__help">If you sit between sizes, choose based on your preferred fit and the specific product notes. For individual fit guidance, <a href="/pages/contact">contact us</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <script type="application/json" data-rv-variants>
+    [
+      {% for variant in product.variants %}
+        {
+          "id": {{ variant.id | json }},
+          "available": {{ variant.available | json }},
+          "inventory": {{ variant.inventory_quantity | default: 0 | json }},
+          "options": {{ variant.options | json }},
+          "price": {{ variant.price | money | json }},
+          "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}""{% endif %},
+          "media_id": {% if variant.featured_media %}{{ variant.featured_media.id | json }}{% else %}null{% endif %},
+          "media_src": {% if variant.featured_media and variant.featured_media.preview_image %}{{ variant.featured_media.preview_image | image_url: width: 1000 | json }}{% else %}""{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  </script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</section>
+
+
+<style>
+  /* =========================================================
+     PRODUCT GALLERY — CONSISTENT PREMIUM 4:5 FASHION FRAME
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp-shell{
+    display:grid !important;
+    grid-template-columns:
+      minmax(0, {{ section.settings.gallery_max_width }}px)
+      minmax(360px, {{ section.settings.info_max_width }}px)
+      !important;
+
+    column-gap:{{ section.settings.desktop_column_gap }}px !important;
+    row-gap:0 !important;
+
+    justify-content:center !important;
+    align-items:start !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-gallery{
+    width:100% !important;
+    max-width:{{ section.settings.gallery_max_width }}px !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-info{
+    width:100% !important;
+    max-width:{{ section.settings.info_max_width }}px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    justify-self:start !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-info-inner{
+    width:100% !important;
+    max-width:none !important;
+
+    margin:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-main-media{
+    position:relative !important;
+
+    width:100% !important;
+
+    aspect-ratio:4 / 5 !important;
+
+    height:auto !important;
+    min-height:0 !important;
+
+    overflow:hidden !important;
+
+    background:{{ section.settings.gallery_background }} !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide{
+    display:none !important;
+
+    position:absolute !important;
+    inset:0 !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    margin:0 !important;
+
+    overflow:hidden !important;
+
+    background:{{ section.settings.gallery_background }} !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide.is-active{
+    display:block !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide > img{
+    display:block !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    max-width:none !important;
+    max-height:none !important;
+
+    margin:0 !important;
+
+    object-fit:cover !important;
+    object-position:
+      {{ section.settings.gallery_image_position_x }}%
+      {{ section.settings.gallery_image_position_y }}%
+      !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide > video,
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide > iframe,
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide > model-viewer{
+    display:block !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    max-width:none !important;
+    max-height:none !important;
+
+    margin:0 !important;
+
+    object-fit:cover !important;
+    object-position:center !important;
+  }
+
+  /* Gallery arrows */
+  #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow{
+    position:absolute !important;
+    top:50% !important;
+    z-index:8 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:{{ section.settings.gallery_arrow_size }}px !important;
+    height:{{ section.settings.gallery_arrow_size }}px !important;
+    padding:0 !important;
+    border:1px solid rgba(20,20,20,.16) !important;
+    border-radius:50% !important;
+    background:rgba(247,247,244,.94) !important;
+    color:var(--rv-ink,#141414) !important;
+    box-shadow:0 4px 18px rgba(18,25,39,.06) !important;
+    cursor:pointer !important;
+    transform:translateY(-50%) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow svg{
+    width:20px !important;
+    height:20px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow--prev{left:14px !important;}
+  #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow--next{right:14px !important;}
+
+  /* Thumbnails */
+  #shopify-section-{{ section.id }} .rv-pdp-thumbs{
+    display:flex !important;
+    gap:8px !important;
+    width:100% !important;
+    margin-top:12px !important;
+    padding:0 0 4px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-thumbs::-webkit-scrollbar{display:none !important;}
+
+  #shopify-section-{{ section.id }} .rv-pdp-thumb{
+    flex:0 0 {{ section.settings.gallery_thumb_size }}px !important;
+    width:{{ section.settings.gallery_thumb_size }}px !important;
+    height:{{ section.settings.gallery_thumb_size }}px !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    border:1px solid transparent !important;
+    border-radius:0 !important;
+    background:{{ section.settings.gallery_background }} !important;
+    opacity:.55 !important;
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-thumb.is-active{
+    opacity:1 !important;
+    border-color:var(--rv-ink,#141414) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-thumb img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+  }
+
+  /* Color swatches */
+  #shopify-section-{{ section.id }} .rv-option-values--color{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    gap:10px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn{
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    padding:3px !important;
+    border:1px solid transparent !important;
+    border-radius:50% !important;
+    background:transparent !important;
+    font-size:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn::after{
+    content:"" !important;
+    position:absolute !important;
+    inset:0 !important;
+    border:1px solid transparent !important;
+    border-radius:50% !important;
+    pointer-events:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn.is-selected::after,
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn[aria-pressed="true"]::after{
+    border-color:var(--rv-ink,#141414) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-swatch{
+    display:block !important;
+    width:24px !important;
+    height:24px !important;
+    border:1px solid rgba(20,20,20,.14) !important;
+    border-radius:50% !important;
+    background-size:cover !important;
+    background-position:center !important;
+  }
+
+
+  /* =========================================================
+     CONVERSION-FOCUSED PRODUCT INFO
+     Clean, premium, fashion-first hierarchy.
+     ========================================================= */
+
+  @media(min-width:981px){
+
+    #shopify-section-{{ section.id }} .rv-pdp-info-inner{
+      position:sticky !important;
+      top:calc(var(--rv-announcement-h, 0px) + 96px) !important;
+
+      padding:8px 0 34px !important;
+
+      box-sizing:border-box !important;
+    }
+
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-kicker{
+    margin:0 0 10px !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:9px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+
+    letter-spacing:.14em !important;
+
+    text-transform:uppercase !important;
+
+    opacity:.48 !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-title-row{
+    display:grid !important;
+
+    grid-template-columns:minmax(0,1fr) 42px !important;
+
+    align-items:start !important;
+
+    gap:14px !important;
+
+    width:100% !important;
+
+    margin:0 0 8px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-title-row h1{
+    margin:0 !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:28px !important;
+    font-weight:400 !important;
+    line-height:1.02 !important;
+
+    letter-spacing:-.04em !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:40px !important;
+    height:40px !important;
+    min-width:40px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:1px solid rgba(20,20,20,.16) !important;
+    border-radius:50% !important;
+
+    background:transparent !important;
+    color:var(--rv-ink,#141414) !important;
+
+    cursor:pointer !important;
+
+    appearance:none !important;
+    -webkit-appearance:none !important;
+
+    transition:
+      background .2s ease,
+      border-color .2s ease,
+      color .2s ease,
+      transform .2s ease
+      !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp .rv-wishlist-icon{
+    display:block !important;
+
+    width:18px !important;
+    height:18px !important;
+
+    overflow:visible !important;
+
+    fill:transparent !important;
+    stroke:currentColor !important;
+    stroke-width:1.35 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+
+    pointer-events:none !important;
+
+    transition:
+      fill .18s ease,
+      transform .18s ease
+      !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp span{
+    display:none !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp.is-active,
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp.swym-added,
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp[aria-pressed="true"]{
+    background:var(--rv-ink,#141414) !important;
+    border-color:var(--rv-ink,#141414) !important;
+    color:#FFFFFF !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp.is-active .rv-wishlist-icon,
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp.swym-added .rv-wishlist-icon,
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp[aria-pressed="true"] .rv-wishlist-icon{
+    fill:currentColor !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp.is-loading{
+    pointer-events:none !important;
+    opacity:.55 !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp:disabled{
+    cursor:wait !important;
+  }
+
+
+  @media(hover:hover){
+
+    #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp:hover{
+      border-color:var(--rv-ink,#141414) !important;
+      transform:translateY(-1px) !important;
+    }
+
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-price-row{
+    display:flex !important;
+
+    align-items:center !important;
+
+    gap:10px !important;
+
+    width:100% !important;
+
+    margin:0 0 18px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-price{
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:15px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+
+    letter-spacing:.01em !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-compare{
+    font-size:13px !important;
+    line-height:1.2 !important;
+
+    text-decoration:line-through !important;
+
+    opacity:.45 !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-rating{
+    margin-left:auto !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:11px !important;
+    font-weight:500 !important;
+
+    letter-spacing:.02em !important;
+
+    text-decoration:none !important;
+
+    border-bottom:1px solid rgba(20,20,20,.28) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-short{
+    max-width:440px !important;
+
+    margin:0 0 10px !important;
+
+    color:rgba(20,20,20,.72) !important;
+
+    font-size:14px !important;
+    font-weight:400 !important;
+    line-height:1.58 !important;
+
+    letter-spacing:-.006em !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-model-fit{
+    margin:0 0 24px !important;
+
+    color:rgba(20,20,20,.5) !important;
+
+    font-size:11px !important;
+    line-height:1.45 !important;
+
+    letter-spacing:.01em !important;
+  }
+
+
+  /* =========================================================
+     VARIANT SELECTION
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp-options{
+    width:100% !important;
+
+    margin:0 !important;
+
+    border-top:1px solid rgba(20,20,20,.12) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-group{
+    width:100% !important;
+
+    margin:0 !important;
+    padding:20px 0 !important;
+
+    border:0 !important;
+    border-bottom:1px solid rgba(20,20,20,.12) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-head{
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:flex-start !important;
+
+    gap:7px !important;
+
+    width:100% !important;
+
+    margin:0 0 14px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-head legend{
+    flex:0 0 auto !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:11px !important;
+    font-weight:600 !important;
+    line-height:1.2 !important;
+
+    letter-spacing:.06em !important;
+
+    text-transform:uppercase !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-head > span{
+    min-width:0 !important;
+
+    color:rgba(20,20,20,.55) !important;
+
+    font-size:11px !important;
+    font-weight:400 !important;
+    line-height:1.2 !important;
+
+    white-space:nowrap !important;
+
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+
+
+  /* =========================================================
+     SIZE CHART — CLEAN TEXT LINK WITH RULER ICON
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-size-actions{
+    display:flex !important;
+    align-items:center !important;
+    width:100% !important;
+    margin-top:13px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-action{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:8px !important;
+
+    width:auto !important;
+    min-height:30px !important;
+    height:auto !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:var(--rv-ink,#141414) !important;
+
+    font-family:inherit !important;
+    font-size:11px !important;
+    font-weight:600 !important;
+    line-height:1 !important;
+    letter-spacing:.08em !important;
+    text-transform:uppercase !important;
+
+    cursor:pointer !important;
+    appearance:none !important;
+    -webkit-appearance:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-action-icon{
+    display:block !important;
+    width:19px !important;
+    height:19px !important;
+    min-width:19px !important;
+    flex:0 0 19px !important;
+    margin:0 !important;
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:1.45 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+    overflow:visible !important;
+    pointer-events:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-action > span{
+    display:block !important;
+    padding:0 0 4px !important;
+    border-bottom:1px solid currentColor !important;
+  }
+
+  @media(hover:hover){
+    #shopify-section-{{ section.id }} .rv-size-action:hover{
+      opacity:.62 !important;
+    }
+  }
+
+
+  /* =========================================================
+     SIZE BUTTONS
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-option-values:not(.rv-option-values--color){
+    display:flex !important;
+    flex-wrap:wrap !important;
+    gap:8px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-values:not(.rv-option-values--color) .rv-option-btn{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    min-width:52px !important;
+    height:44px !important;
+
+    padding:0 16px !important;
+
+    border:1px solid rgba(20,20,20,.18) !important;
+    border-radius:3px !important;
+
+    background:#FFFFFF !important;
+    color:var(--rv-ink,#141414) !important;
+
+    font-family:inherit !important;
+    font-size:12px !important;
+    font-weight:500 !important;
+    line-height:1 !important;
+
+    cursor:pointer !important;
+
+    transition:
+      background .18s ease,
+      color .18s ease,
+      border-color .18s ease
+      !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-values:not(.rv-option-values--color) .rv-option-btn.is-selected,
+  #shopify-section-{{ section.id }} .rv-option-values:not(.rv-option-values--color) .rv-option-btn[aria-pressed="true"]{
+    border-color:var(--rv-ink,#141414) !important;
+    background:var(--rv-ink,#141414) !important;
+    color:#FFFFFF !important;
+  }
+
+
+  /* =========================================================
+     COLOR SWATCHES — MORE POLISHED
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-option-values--color{
+    gap:11px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn{
+    width:38px !important;
+    height:38px !important;
+    min-width:38px !important;
+    padding:4px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-swatch{
+    width:28px !important;
+    height:28px !important;
+    border:1px solid rgba(20,20,20,.14) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn.is-selected::after,
+  #shopify-section-{{ section.id }} .rv-option-values--color .rv-option-btn[aria-pressed="true"]::after{
+    border-width:1.5px !important;
+  }
+
+
+  /* =========================================================
+     ADD TO BAG
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-add-button{
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:space-between !important;
+
+    width:100% !important;
+    min-height:56px !important;
+
+    margin-top:22px !important;
+
+    padding:0 20px !important;
+
+    border:1px solid #141414 !important;
+    border-radius:2px !important;
+
+    background:#141414 !important;
+    color:#FFFFFF !important;
+
+    font-family:inherit !important;
+    font-size:12px !important;
+    font-weight:600 !important;
+    line-height:1 !important;
+
+    letter-spacing:.035em !important;
+
+    cursor:pointer !important;
+
+    transition:
+      background .22s ease,
+      color .22s ease,
+      transform .22s ease
+      !important;
+  }
+
+
+  @media(hover:hover){
+
+    #shopify-section-{{ section.id }} .rv-add-button:not(:disabled):hover{
+      background:#FFFFFF !important;
+      color:#141414 !important;
+      transform:translateY(-1px) !important;
+    }
+
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-add-button:disabled{
+    cursor:not-allowed !important;
+    opacity:1 !important;
+    background:var(--rv-mist,#F2F1EC) !important;
+    border-color:rgba(20,20,20,.18) !important;
+    color:var(--rv-ink,#141414) !important;
+  }
+
+
+  /* =========================================================
+     ASSURANCE
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp-assurance{
+    display:flex !important;
+
+    align-items:center !important;
+
+    gap:8px !important;
+
+    width:100% !important;
+
+    margin:11px 0 0 !important;
+
+    color:rgba(20,20,20,.58) !important;
+
+    font-size:10px !important;
+    font-weight:400 !important;
+    line-height:1.35 !important;
+
+    letter-spacing:.01em !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-pdp-assurance::before{
+    content:"✓" !important;
+
+    display:inline-flex !important;
+
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:17px !important;
+    height:17px !important;
+
+    flex:0 0 17px !important;
+
+    border:1px solid rgba(20,20,20,.16) !important;
+    border-radius:50% !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:9px !important;
+    line-height:1 !important;
+  }
+
+
+  /* =========================================================
+     LOW STOCK
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-low-stock{
+    margin-top:12px !important;
+
+    color:#7A463D !important;
+
+    font-size:10px !important;
+    font-weight:500 !important;
+
+    letter-spacing:.02em !important;
+  }
+
+  /* =========================================================
+     ACCORDIONS
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp-accordions{
+    width:100% !important;
+
+    margin-top:24px !important;
+
+    border-top:1px solid rgba(20,20,20,.12) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-accordion{
+    border-bottom:1px solid rgba(20,20,20,.12) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-accordion-panel{
+    display:none !important;
+    width:100% !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion[open] .rv-accordion-panel{
+    display:block !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-content{
+    padding:0 0 18px !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-accordion-trigger{
+    min-height:56px !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-family:inherit !important;
+    font-size:13px !important;
+    font-weight:500 !important;
+    line-height:1.3 !important;
+
+    letter-spacing:.005em !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+
+    width:100% !important;
+
+    padding:0 !important;
+
+    border:0 !important;
+    background:transparent !important;
+
+    text-align:left !important;
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-trigger::-webkit-details-marker{
+    display:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-trigger::marker{
+    content:"" !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-trigger i{
+    font-style:normal !important;
+    transition:transform .18s ease !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion[open] .rv-accordion-trigger i{
+    transform:rotate(45deg) !important;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-accordion-content,
+  #shopify-section-{{ section.id }} .rv-accordion-content p,
+  #shopify-section-{{ section.id }} .rv-accordion-content li{
+    font-family:inherit !important;
+    color:rgba(20,20,20,.68) !important;
+    font-size:12.5px !important;
+    font-weight:400 !important;
+    line-height:1.68 !important;
+    letter-spacing:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-content{
+    padding:0 0 18px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-content p{
+    margin:0 0 10px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-accordion-content p:last-child{
+    margin-bottom:0 !important;
+  }
+
+
+  /* =========================================================
+     MOBILE PRODUCT INFO
+     ========================================================= */
+
+  @media(max-width:767px){
+
+    #shopify-section-{{ section.id }} .rv-pdp-info{
+      padding:0 18px 20px !important;
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-pdp-title-row{
+      grid-template-columns:minmax(0,1fr) 38px !important;
+
+      gap:12px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-pdp-title-row h1{
+      font-size:28px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-wishlist-btn--pdp{
+      width:38px !important;
+      height:38px !important;
+
+      min-width:38px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-option-group{
+      padding:18px 0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-option-head{
+      flex-wrap:wrap !important;
+
+      row-gap:8px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-size-actions{
+      margin-top:12px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-size-action{
+      min-height:28px !important;
+      font-size:10.5px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-size-action-icon{
+      width:18px !important;
+      height:18px !important;
+      min-width:18px !important;
+      flex-basis:18px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-option-values:not(.rv-option-values--color) .rv-option-btn{
+      min-width:50px !important;
+      height:43px !important;
+
+      padding:0 14px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-add-button{
+      min-height:54px !important;
+    }
+
+  }
+
+
+  /* Remove only the extra wishlist/favorites UI beneath Add to Bag. */
+  #shopify-section-{{ section.id }} .rv-pdp-form .swym-button-bar,
+  #shopify-section-{{ section.id }} .rv-pdp-form .swym-wishlist-button,
+  #shopify-section-{{ section.id }} .rv-pdp-form .swym-add-to-wishlist,
+  #shopify-section-{{ section.id }} .rv-pdp-form [class*="wishlist"]:not(.rv-wishlist-btn),
+  #shopify-section-{{ section.id }} .rv-pdp-form [data-wishlist]:not([data-rv-wishlist]){
+    display:none !important;
+  }
+
+
+  /* =========================================================
+     CLICK-TO-OPEN PRODUCT IMAGE LIGHTBOX
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp-media-slide > img{
+    cursor:zoom-in !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox{
+    position:fixed !important;
+    inset:0 !important;
+
+    z-index:2147482500 !important;
+
+    display:none !important;
+
+    width:100vw !important;
+    height:100vh !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox.is-open{
+    display:block !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-backdrop{
+    position:absolute !important;
+    inset:0 !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    border:0 !important;
+
+    background:rgba(247,247,244,.18) !important;
+    -webkit-backdrop-filter:blur(20px) saturate(.92) !important;
+    backdrop-filter:blur(20px) saturate(.92) !important;
+
+    cursor:zoom-out !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-dialog{
+    position:absolute !important;
+    inset:20px !important;
+
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:center !important;
+
+    overflow:visible !important;
+
+    background:transparent !important;
+    box-shadow:none !important;
+    border:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-media{
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:100% !important;
+    height:100% !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-media img{
+    display:block !important;
+
+    width:auto !important;
+    height:auto !important;
+
+    max-width:calc(100vw - 40px) !important;
+    max-height:calc(100vh - 40px) !important;
+
+    object-fit:contain !important;
+    object-position:center !important;
+
+    background:transparent !important;
+
+    cursor:zoom-out !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-close{
+    position:absolute !important;
+
+    top:18px !important;
+    right:18px !important;
+
+    z-index:4 !important;
+
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:42px !important;
+    height:42px !important;
+
+    padding:0 !important;
+
+    border:1px solid rgba(20,20,20,.15) !important;
+    border-radius:50% !important;
+
+    background:rgba(255,255,255,.94) !important;
+    color:var(--rv-ink,#141414) !important;
+
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-close svg{
+    width:20px !important;
+    height:20px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow{
+    position:absolute !important;
+
+    top:50% !important;
+
+    z-index:4 !important;
+
+    display:flex !important;
+
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:46px !important;
+    height:46px !important;
+
+    padding:0 !important;
+
+    border:1px solid rgba(20,20,20,.15) !important;
+    border-radius:50% !important;
+
+    background:rgba(255,255,255,.94) !important;
+    color:var(--rv-ink,#141414) !important;
+
+    transform:translateY(-50%) !important;
+
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow svg{
+    width:21px !important;
+    height:21px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow--prev{
+    left:18px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow--next{
+    right:18px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-lightbox-count{
+    position:absolute !important;
+
+    left:50% !important;
+    bottom:18px !important;
+
+    z-index:4 !important;
+
+    transform:translateX(-50%) !important;
+
+    padding:7px 11px !important;
+
+    border-radius:999px !important;
+
+    background:rgba(255,255,255,.9) !important;
+    color:var(--rv-ink,#141414) !important;
+
+    font-size:11px !important;
+    line-height:1 !important;
+    letter-spacing:.04em !important;
+  }
+
+  body.rv-pdp-lightbox-open{
+    overflow:hidden !important;
+  }
+
+  @media(max-width:980px){
+
+    #shopify-section-{{ section.id }} .rv-pdp-shell{
+      grid-template-columns:1fr !important;
+      gap:24px !important;
+      justify-content:stretch !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-gallery,
+    #shopify-section-{{ section.id }} .rv-pdp-info{
+      width:100% !important;
+      max-width:none !important;
+    }
+
+  }
+
+  @media(max-width:767px){
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-dialog{
+      inset:20px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-media{
+      padding:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-close{
+      top:12px !important;
+      right:12px !important;
+
+      width:38px !important;
+      height:38px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow{
+      width:38px !important;
+      height:38px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow--prev{
+      left:10px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-lightbox-arrow--next{
+      right:10px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-pdp-gallery{
+      width:100% !important;
+      max-width:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-main-media{
+      aspect-ratio:4 / 5 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-media-slide > img{
+      width:100% !important;
+      height:100% !important;
+
+      object-fit:cover !important;
+      object-position:
+        {{ section.settings.gallery_image_position_x_mobile }}%
+        {{ section.settings.gallery_image_position_y_mobile }}%
+        !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow{
+      width:36px !important;
+      height:36px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow--prev{left:10px !important;}
+    #shopify-section-{{ section.id }} .rv-pdp-gallery-arrow--next{right:10px !important;}
+
+    #shopify-section-{{ section.id }} .rv-pdp-thumb{
+      flex-basis:62px !important;
+      width:62px !important;
+      height:62px !important;
+    }
+  }
+
+
+  /* SIZE CHART — compact inline utility directly under the size choices */
+  #shopify-section-{{ section.id }} .rv-size-guide-inline{
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:7px !important;
+    width:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:var(--rv-ink,#141414) !important;
+    font-family:inherit !important;
+    font-size:11px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+    letter-spacing:.025em !important;
+    text-transform:uppercase !important;
+    cursor:pointer !important;
+    appearance:none !important;
+    -webkit-appearance:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-guide-inline__icon{
+    display:block !important;
+    width:18px !important;
+    height:18px !important;
+    flex:0 0 18px !important;
+    margin:0 !important;
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:1.35 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-guide-inline > span{
+    display:block !important;
+    padding-bottom:2px !important;
+    border-bottom:1px solid currentColor !important;
+    line-height:1 !important;
+  }
+
+  @media(hover:hover){
+    #shopify-section-{{ section.id }} .rv-size-guide-inline:hover{
+      opacity:.6 !important;
+    }
+  }
+
+
+  /* =========================================================
+     PDP WIDTH — reduce unnecessary outer left/right whitespace
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-pdp{
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-pdp-shell{
+    width:calc(100% - ({{ section.settings.desktop_side_padding }}px * 2)) !important;
+    max-width:none !important;
+
+    margin-left:auto !important;
+    margin-right:auto !important;
+
+    padding-left:0 !important;
+    padding-right:0 !important;
+
+    justify-content:center !important;
+  }
+
+  @media(max-width:980px){
+    #shopify-section-{{ section.id }} .rv-pdp-shell{
+      width:calc(100% - 36px) !important;
+      max-width:none !important;
+    }
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-pdp-shell{
+      width:calc(100% - 24px) !important;
+    }
+  }
+
+
+  /* =========================================================
+     FINAL PDP SPACING
+     ========================================================= */
+
+  @media(min-width:981px){
+    #shopify-section-{{ section.id }} .rv-pdp-shell{
+      justify-content:center !important;
+      column-gap:clamp(28px,2.2vw,42px) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-gallery{
+      justify-self:end !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-pdp-info{
+      justify-self:start !important;
+    }
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-group{
+    padding:15px 0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-head{
+    margin-bottom:11px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-group--size{
+    padding-top:15px !important;
+    padding-bottom:16px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-group--size .rv-option-head{
+    display:grid !important;
+    grid-template-columns:auto 1fr auto !important;
+    align-items:center !important;
+    column-gap:8px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-group--size .rv-option-head > legend{
+    grid-column:1 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-option-group--size .rv-option-head > .rv-visually-hidden{
+    position:absolute !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-guide-inline--head{
+    grid-column:3 !important;
+    justify-self:end !important;
+
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:6px !important;
+
+    width:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+
+    color:var(--rv-ink,#141414) !important;
+
+    font-family:inherit !important;
+    font-size:10.5px !important;
+    font-weight:500 !important;
+    line-height:1 !important;
+
+    letter-spacing:.035em !important;
+    text-transform:uppercase !important;
+
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-guide-inline--head .rv-size-guide-inline__icon{
+    width:16px !important;
+    height:16px !important;
+    flex:0 0 16px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-guide-inline--head > span{
+    padding-bottom:2px !important;
+    border-bottom:1px solid currentColor !important;
+    line-height:1 !important;
+  }
+
+  /* SIZE GUIDE MODAL */
+  #shopify-section-{{ section.id }} .rv-size-modal{
+    position:fixed !important;
+    inset:0 !important;
+    z-index:2147483000 !important;
+    display:none !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:20px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal.is-open{
+    display:flex !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-backdrop{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:rgba(20,20,20,.56) !important;
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-card{
+    position:relative !important;
+    z-index:1 !important;
+    width:min(980px,100%) !important;
+    max-height:calc(100vh - 40px) !important;
+    overflow:auto !important;
+    background:#fff !important;
+    color:#141414 !important;
+    border:1px solid rgba(20,20,20,.12) !important;
+    box-shadow:0 24px 70px rgba(20,20,20,.22) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-head{
+    position:sticky !important;
+    top:0 !important;
+    z-index:2 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:20px !important;
+    padding:20px 24px !important;
+    border-bottom:1px solid rgba(20,20,20,.12) !important;
+    background:#fff !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-head h2{
+    margin:0 !important;
+    color:#141414 !important;
+    font-size:20px !important;
+    line-height:1.25 !important;
+    font-weight:500 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-head [data-rv-size-close]{
+    display:grid !important;
+    place-items:center !important;
+    flex:0 0 36px !important;
+    width:36px !important;
+    height:36px !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    color:#141414 !important;
+    font-size:30px !important;
+    line-height:1 !important;
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-content{
+    padding:24px !important;
+    color:#141414 !important;
+    font-size:15px !important;
+    line-height:1.6 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-content > :first-child{
+    margin-top:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-size-modal-content > :last-child{
+    margin-bottom:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__intro{
+    max-width:620px !important;
+    margin:0 0 30px !important;
+    color:#6e6b66 !important;
+    font-size:13px !important;
+    line-height:1.6 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__section + .rv-modal-size-chart__section{
+    margin-top:38px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__title{
+    display:flex !important;
+    align-items:baseline !important;
+    gap:10px !important;
+    margin:0 0 14px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__title span{
+    color:#77756f !important;
+    font-size:9px !important;
+    font-weight:500 !important;
+    letter-spacing:.12em !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__title h3{
+    margin:0 !important;
+    color:#141414 !important;
+    font-size:26px !important;
+    font-weight:400 !important;
+    line-height:1.1 !important;
+    letter-spacing:-.025em !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__scroll{
+    width:100% !important;
+    overflow-x:auto !important;
+    border:1px solid rgba(20,20,20,.12) !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart table{
+    width:100% !important;
+    border-collapse:collapse !important;
+    table-layout:fixed !important;
+    background:#fff !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart th,
+  #shopify-section-{{ section.id }} .rv-modal-size-chart td{
+    padding:14px 12px !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(20,20,20,.12) !important;
+    color:#141414 !important;
+    text-align:left !important;
+    vertical-align:middle !important;
+    font-size:12px !important;
+    line-height:1.4 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart thead th{
+    background:#f2f1ec !important;
+    font-size:9px !important;
+    font-weight:500 !important;
+    letter-spacing:.075em !important;
+    text-transform:uppercase !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart tbody th{
+    width:64px !important;
+    background:#fff !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart tbody tr:last-child th,
+  #shopify-section-{{ section.id }} .rv-modal-size-chart tbody tr:last-child td{
+    border-bottom:0 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__notes{
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    gap:1px !important;
+    margin-top:12px !important;
+    overflow:hidden !important;
+    border:1px solid rgba(20,20,20,.12) !important;
+    background:rgba(20,20,20,.12) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__notes > div{
+    display:grid !important;
+    gap:4px !important;
+    padding:16px !important;
+    background:#f2f1ec !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__notes span{
+    color:#6e6b66 !important;
+    font-size:8px !important;
+    font-weight:500 !important;
+    letter-spacing:.1em !important;
+    text-transform:uppercase !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__notes strong{
+    color:#141414 !important;
+    font-size:16px !important;
+    font-weight:500 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__notes small{
+    color:#77756f !important;
+    font-size:10px !important;
+    line-height:1.4 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__help{
+    margin:28px 0 0 !important;
+    padding-top:20px !important;
+    border-top:1px solid rgba(20,20,20,.12) !important;
+    color:#6e6b66 !important;
+    font-size:12px !important;
+    line-height:1.6 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-modal-size-chart__help a{
+    color:#141414 !important;
+    text-decoration:underline !important;
+    text-underline-offset:3px !important;
+  }
+
+  body.rv-size-modal-open{
+    overflow:hidden !important;
+  }
+
+  @media(max-width:749px){
+    #shopify-section-{{ section.id }} .rv-size-modal{
+      align-items:flex-end !important;
+      padding:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-size-modal-card{
+      width:100% !important;
+      max-height:88vh !important;
+      border-right:0 !important;
+      border-bottom:0 !important;
+      border-left:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-size-modal-head,
+    #shopify-section-{{ section.id }} .rv-size-modal-content{
+      padding:18px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__intro{
+      margin-bottom:24px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__section + .rv-modal-size-chart__section{
+      margin-top:32px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__title h3{
+      font-size:23px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__scroll{
+      overflow:visible !important;
+      border:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart table,
+    #shopify-section-{{ section.id }} .rv-modal-size-chart thead,
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody{
+      display:block !important;
+      width:100% !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart thead{
+      display:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody{
+      display:grid !important;
+      gap:10px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody tr{
+      display:grid !important;
+      width:100% !important;
+      overflow:hidden !important;
+      border:1px solid rgba(20,20,20,.12) !important;
+      background:#fff !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody th{
+      display:block !important;
+      width:100% !important;
+      padding:12px 14px !important;
+      border-bottom:1px solid rgba(20,20,20,.10) !important;
+      background:#f2f1ec !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody td{
+      display:grid !important;
+      grid-template-columns:minmax(120px,.9fr) minmax(0,1fr) !important;
+      gap:12px !important;
+      align-items:start !important;
+      width:100% !important;
+      padding:10px 14px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart tbody td::before{
+      content:attr(data-label) !important;
+      color:#77756f !important;
+      font-size:8px !important;
+      font-weight:600 !important;
+      line-height:1.4 !important;
+      letter-spacing:.07em !important;
+      text-transform:uppercase !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__notes{
+      grid-template-columns:1fr !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-modal-size-chart__notes > div{
+      padding:14px !important;
+    }
+  }
+
+</style>
+
+<script>
+  (function(){
+    var section = document.getElementById('RivarieProduct-{{ section.id }}');
+    if (!section) return;
+
+    var gallery = section.querySelector('[data-rv-gallery]');
+    if (!gallery) return;
+
+    var slides = Array.prototype.slice.call(gallery.querySelectorAll('.rv-pdp-media-slide'));
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('.rv-pdp-thumb'));
+    var prevButton = gallery.querySelector('[data-rv-gallery-prev]');
+    var nextButton = gallery.querySelector('[data-rv-gallery-next]');
+
+    var variantsScript = section.querySelector('[data-rv-variants]');
+    var variants = [];
+
+    if (variantsScript){
+      try{
+        variants = JSON.parse(variantsScript.textContent);
+      }catch(error){
+        variants = [];
+      }
+    }
+
+    var currentIndex = slides.findIndex(function(slide){
+      return slide.classList.contains('is-active');
+    });
+
+    if (currentIndex < 0) currentIndex = 0;
+
+    function showSlide(index){
+      if (!slides.length) return;
+
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+
+      currentIndex = index;
+
+      slides.forEach(function(slide, slideIndex){
+        slide.classList.toggle('is-active', slideIndex === currentIndex);
+      });
+
+      thumbs.forEach(function(thumb, thumbIndex){
+        var active = thumbIndex === currentIndex;
+        thumb.classList.toggle('is-active', active);
+        thumb.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+
+      var activeThumb = thumbs[currentIndex];
+      var thumbRail = gallery.querySelector('.rv-pdp-thumbs');
+
+      if (activeThumb && thumbRail){
+        var activeLeft = activeThumb.offsetLeft;
+        var activeRight = activeLeft + activeThumb.offsetWidth;
+        var visibleLeft = thumbRail.scrollLeft;
+        var visibleRight = visibleLeft + thumbRail.clientWidth;
+
+        if (activeLeft < visibleLeft || activeRight > visibleRight){
+          thumbRail.scrollTo({
+            left:Math.max(0, activeLeft - 8),
+            behavior:'smooth'
+          });
+        }
+      }
+    }
+
+    function showMediaById(mediaId, fastSrc){
+      if (!mediaId) return;
+
+      var index = slides.findIndex(function(slide){
+        return String(slide.getAttribute('data-media-id')) === String(mediaId);
+      });
+
+      if (index < 0) return;
+
+      var slide = slides[index];
+      var image = slide ? slide.querySelector('img') : null;
+
+      if (image && fastSrc){
+        image.src = fastSrc;
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      }
+
+      showSlide(index);
+    }
+
+    if (prevButton){
+      prevButton.addEventListener('click', function(){
+        showSlide(currentIndex - 1);
+      });
+    }
+
+    if (nextButton){
+      nextButton.addEventListener('click', function(){
+        showSlide(currentIndex + 1);
+      });
+    }
+
+    thumbs.forEach(function(thumb, index){
+      thumb.addEventListener('click', function(){
+        showSlide(index);
+      });
+    });
+
+    /* Swipe on touch */
+    var mainMedia = gallery.querySelector('.rv-pdp-main-media');
+    var touchStartX = null;
+
+    if (mainMedia){
+      mainMedia.addEventListener('touchstart', function(event){
+        if (event.touches && event.touches.length === 1){
+          touchStartX = event.touches[0].clientX;
+        }
+      }, {passive:true});
+
+      mainMedia.addEventListener('touchend', function(event){
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+
+        var difference = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+
+        if (Math.abs(difference) < 45) return;
+
+        if (difference < 0){
+          showSlide(currentIndex + 1);
+        }else{
+          showSlide(currentIndex - 1);
+        }
+      }, {passive:true});
+    }
+
+    /* Sync gallery to selected variant image */
+    var optionButtons = Array.prototype.slice.call(section.querySelectorAll('.rv-option-btn'));
+
+    function selectedOptions(){
+      var groups = Array.prototype.slice.call(section.querySelectorAll('.rv-option-group'));
+
+      return groups.map(function(group){
+        var selected = group.querySelector('.rv-option-btn.is-selected, .rv-option-btn[aria-pressed="true"]');
+        return selected ? selected.getAttribute('data-option-value') : null;
+      });
+    }
+
+    function selectedVariant(){
+      var values = selectedOptions();
+
+      return variants.find(function(variant){
+        if (!variant.options || variant.options.length !== values.length) return false;
+
+        return variant.options.every(function(value, index){
+          return String(value) === String(values[index]);
+        });
+      }) || null;
+    }
+
+    var rvVariantPreloadCache = {};
+    variants.forEach(function(variant){
+      if (!variant || !variant.media_src || rvVariantPreloadCache[variant.media_src]) return;
+      rvVariantPreloadCache[variant.media_src] = true;
+      var image = new Image();
+      image.decoding = 'async';
+      image.src = variant.media_src;
+    });
+
+
+    optionButtons.forEach(function(button){
+      button.addEventListener('click', function(){
+        Promise.resolve().then(function(){
+          var variant = selectedVariant();
+          if (variant && variant.media_id){
+            showMediaById(variant.media_id, variant.media_src || '');
+          }
+        });
+      });
+    });
+
+    /* ---------------------------------------------------------
+       RIVARIE WISHLIST — SWYM WISHLIST PLUS
+       Uses the actual Swym wishlist so products appear on the
+       Wishlist page, rather than a separate localStorage list.
+       --------------------------------------------------------- */
+
+    var wishlistButton = section.querySelector('[data-rv-wishlist]');
+
+
+    function setWishlistButtonState(active){
+      if (!wishlistButton) return;
+
+      wishlistButton.classList.toggle('is-active', active);
+      wishlistButton.classList.toggle('swym-added', active);
+
+      wishlistButton.setAttribute(
+        'aria-pressed',
+        active ? 'true' : 'false'
+      );
+
+      var productTitle =
+        wishlistButton.getAttribute('data-product-title') ||
+        'this product';
+
+      wishlistButton.setAttribute(
+        'aria-label',
+        (active ? 'Remove ' : 'Add ') +
+        productTitle +
+        (active ? ' from wishlist' : ' to wishlist')
+      );
+    }
+
+
+    function getCurrentSwymProduct(){
+      if (!wishlistButton) return null;
+
+      var pageData = window.SwymPageData || {};
+      var variant = selectedVariant();
+      var variantId =
+        variant && variant.id
+          ? variant.id
+          : pageData.epi;
+
+      var variantInfo =
+        window.SwymProductVariants &&
+        variantId
+          ? window.SwymProductVariants[variantId]
+          : null;
+
+      var productId =
+        pageData.empi ||
+        wishlistButton.getAttribute('data-product-id');
+
+      var productUrl =
+        pageData.du ||
+        wishlistButton.getAttribute('data-product-url') ||
+        window.location.pathname;
+
+      if (!productId || !variantId || !productUrl){
+        return null;
+      }
+
+      return {
+        epi:
+          variantInfo && variantInfo.epi
+            ? variantInfo.epi
+            : variantId,
+
+        empi:productId,
+
+        du:productUrl,
+
+        dt:
+          pageData.dt ||
+          wishlistButton.getAttribute('data-product-title') ||
+          '',
+
+        iu:
+          variantInfo && variantInfo.iu
+            ? variantInfo.iu
+            : (
+                pageData.iu ||
+                wishlistButton.getAttribute('data-product-image') ||
+                ''
+              ),
+
+        pr:
+          variantInfo && variantInfo.pr != null
+            ? variantInfo.pr
+            : pageData.pr,
+
+        source:'pdp'
+      };
+    }
+
+
+    function updateWishlistCount(items){
+      var count = Array.isArray(items) ? items.length : 0;
+
+      document
+        .querySelectorAll('[data-rv-wishlist-count]')
+        .forEach(function(element){
+          element.textContent = count;
+        });
+
+      document.dispatchEvent(
+        new CustomEvent('rivarie:wishlist-updated',{
+          detail:{
+            items:items || [],
+            count:count
+          }
+        })
+      );
+    }
+
+
+    function initRivarieSwymWishlist(swat){
+      if (!wishlistButton || !swat) return;
+
+      if (wishlistButton.getAttribute('data-rv-swym-ready') === 'true'){
+        return;
+      }
+
+      wishlistButton.setAttribute('data-rv-swym-ready','true');
+
+
+      function checkWishlistState(){
+        var product = getCurrentSwymProduct();
+
+        if (!product || typeof swat.fetch !== 'function'){
+          setWishlistButtonState(false);
+          return;
+        }
+
+        swat.fetch(function(wishlisted){
+          var items = Array.isArray(wishlisted)
+            ? wishlisted
+            : [];
+
+          var found = items.some(function(item){
+            return (
+              String(item.empi) === String(product.empi) &&
+              String(item.epi) === String(product.epi)
+            );
+          });
+
+          setWishlistButtonState(found);
+          updateWishlistCount(items);
+        });
+      }
+
+
+      wishlistButton.addEventListener('click', function(event){
+        event.preventDefault();
+
+        var product = getCurrentSwymProduct();
+
+        if (!product) return;
+
+        var isAdded =
+          wishlistButton.classList.contains('swym-added') ||
+          wishlistButton.getAttribute('aria-pressed') === 'true';
+
+
+        wishlistButton.disabled = true;
+        wishlistButton.classList.add('is-loading');
+
+
+        if (isAdded){
+
+          if (typeof swat.removeFromWishList !== 'function'){
+            wishlistButton.disabled = false;
+            wishlistButton.classList.remove('is-loading');
+            return;
+          }
+
+          swat.removeFromWishList(product, function(){
+            setWishlistButtonState(false);
+
+            wishlistButton.disabled = false;
+            wishlistButton.classList.remove('is-loading');
+
+            if (typeof swat.fetch === 'function'){
+              swat.fetch(updateWishlistCount);
+            }
+          });
+
+        }else{
+
+          if (typeof swat.addToWishList !== 'function'){
+            wishlistButton.disabled = false;
+            wishlistButton.classList.remove('is-loading');
+            return;
+          }
+
+          swat.addToWishList(product, function(){
+            setWishlistButtonState(true);
+
+            wishlistButton.disabled = false;
+            wishlistButton.classList.remove('is-loading');
+
+            if (typeof swat.fetch === 'function'){
+              swat.fetch(updateWishlistCount);
+            }
+          });
+
+        }
+
+      });
+
+
+      /* The RIVARIE variant selector is custom, so re-check Swym
+         whenever a size/color option changes. */
+      optionButtons.forEach(function(button){
+        button.addEventListener('click', function(){
+          window.setTimeout(checkWishlistState, 60);
+        });
+      });
+
+
+      /* Also support Swym's native variantChanged event when present. */
+      if (
+        swat.evtLayer &&
+        swat.JSEvents &&
+        swat.JSEvents.variantChanged &&
+        typeof swat.evtLayer.addEventListener === 'function'
+      ){
+        swat.evtLayer.addEventListener(
+          swat.JSEvents.variantChanged,
+          function(){
+            window.setTimeout(checkWishlistState, 0);
+          }
+        );
+      }
+
+
+      checkWishlistState();
+    }
+
+
+    if (wishlistButton){
+
+      window.SwymCallbacks =
+        window.SwymCallbacks || [];
+
+      window.SwymCallbacks.push(
+        initRivarieSwymWishlist
+      );
+
+
+      /* Handles cases where the Swym SDK finished loading before
+         this section's script ran. */
+      if (
+        window._swat &&
+        typeof window._swat.fetch === 'function'
+      ){
+        initRivarieSwymWishlist(window._swat);
+      }
+
+    }
+
+
+    /* Hide app-injected "Add to wishlist/favorites" under ATC.
+       The Rivarie heart beside the title is intentionally kept. */
+    var form = section.querySelector('.rv-pdp-form');
+
+    function hideExtraWishlist(){
+      if (!form) return;
+
+      form.querySelectorAll('button, a, div, span').forEach(function(element){
+        var value = (element.textContent || '')
+          .replace(/\s+/g,' ')
+          .trim()
+          .toLowerCase();
+
+        var match =
+          value === 'add to wishlist' ||
+          value === 'add to favorites' ||
+          value === 'add to favourites' ||
+          value === 'добави в любими';
+
+        if (!match) return;
+
+        var target = element.closest('button, a, [class*="wishlist"], [class*="swym"]') || element;
+        target.style.setProperty('display','none','important');
+      });
+    }
+
+    hideExtraWishlist();
+
+    if (form && typeof MutationObserver !== 'undefined'){
+      new MutationObserver(hideExtraWishlist).observe(form,{
+        childList:true,
+        subtree:true
+      });
+    }
+
+
+    /* ---------------------------------------------------------
+       Size guide modal.
+       --------------------------------------------------------- */
+
+    var sizeModal = section.querySelector('[data-rv-size-modal]');
+    var sizeGuideButtons = section.querySelectorAll('[data-rv-size-guide]');
+    var sizeCloseButtons = section.querySelectorAll('[data-rv-size-close]');
+    var lastSizeGuideTrigger = null;
+
+
+    function openSizeGuide(event){
+      if (event){
+        event.preventDefault();
+        lastSizeGuideTrigger = event.currentTarget;
+      }
+
+      if (!sizeModal) return;
+
+      sizeModal.classList.add('is-open');
+      sizeModal.setAttribute('aria-hidden','false');
+      document.body.classList.add('rv-size-modal-open');
+
+      var closeButton = sizeModal.querySelector('.rv-size-modal-head [data-rv-size-close]');
+      if (closeButton){
+        window.setTimeout(function(){
+          closeButton.focus();
+        },0);
+      }
+    }
+
+
+    function closeSizeGuide(event){
+      if (event) event.preventDefault();
+      if (!sizeModal) return;
+
+      sizeModal.classList.remove('is-open');
+      sizeModal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('rv-size-modal-open');
+
+      if (lastSizeGuideTrigger){
+        lastSizeGuideTrigger.focus();
+      }
+    }
+
+
+    sizeGuideButtons.forEach(function(button){
+      button.addEventListener('click', openSizeGuide);
+    });
+
+
+    sizeCloseButtons.forEach(function(button){
+      button.addEventListener('click', closeSizeGuide);
+    });
+
+
+    document.addEventListener('keydown', function(event){
+      if (!sizeModal || !sizeModal.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape'){
+        closeSizeGuide(event);
+      }
+    });
+
+
+    /* ---------------------------------------------------------
+       Click any product image to open a full-screen viewer.
+       Keeps the currently selected gallery image in sync.
+       --------------------------------------------------------- */
+
+    var lightbox = section.querySelector('[data-rv-lightbox]');
+    var lightboxImage = section.querySelector('[data-rv-lightbox-image]');
+    var lightboxCount = section.querySelector('[data-rv-lightbox-count]');
+    var lightboxPrev = section.querySelector('[data-rv-lightbox-prev]');
+    var lightboxNext = section.querySelector('[data-rv-lightbox-next]');
+    var lightboxCloseButtons = section.querySelectorAll('[data-rv-lightbox-close]');
+
+    var imageSlides = slides.filter(function(slide){
+      return !!slide.querySelector('img');
+    });
+
+    var lightboxIndex = 0;
+
+
+    function lightboxSource(slide){
+      if (!slide) return null;
+
+      var image = slide.querySelector('img');
+      if (!image) return null;
+
+      return image.currentSrc || image.src;
+    }
+
+
+    function lightboxAlt(slide){
+      if (!slide) return '';
+
+      var image = slide.querySelector('img');
+      return image ? (image.alt || '{{ product.title | escape }}') : '';
+    }
+
+
+    function renderLightbox(){
+      if (!lightbox || !lightboxImage || !imageSlides.length) return;
+
+      if (lightboxIndex < 0){
+        lightboxIndex = imageSlides.length - 1;
+      }
+
+      if (lightboxIndex >= imageSlides.length){
+        lightboxIndex = 0;
+      }
+
+      var slide = imageSlides[lightboxIndex];
+      var source = lightboxSource(slide);
+
+      if (!source) return;
+
+      lightboxImage.src = source;
+      lightboxImage.alt = lightboxAlt(slide);
+
+      if (lightboxCount){
+        lightboxCount.textContent =
+          (lightboxIndex + 1) + ' / ' + imageSlides.length;
+      }
+    }
+
+
+    function openLightboxFromSlide(slide){
+      if (!lightbox || !slide) return;
+
+      var index = imageSlides.indexOf(slide);
+      if (index < 0) return;
+
+      lightboxIndex = index;
+
+      renderLightbox();
+
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden','false');
+
+      document.body.classList.add('rv-pdp-lightbox-open');
+    }
+
+
+    function closeLightbox(){
+      if (!lightbox) return;
+
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden','true');
+
+      document.body.classList.remove('rv-pdp-lightbox-open');
+    }
+
+
+    imageSlides.forEach(function(slide){
+      var image = slide.querySelector('img');
+
+      if (!image) return;
+
+      image.setAttribute('role','button');
+      image.setAttribute('tabindex','0');
+      image.setAttribute('aria-label','Open larger product image');
+
+      image.addEventListener('click', function(){
+        openLightboxFromSlide(slide);
+      });
+
+      image.addEventListener('keydown', function(event){
+        if (event.key === 'Enter' || event.key === ' '){
+          event.preventDefault();
+          openLightboxFromSlide(slide);
+        }
+      });
+    });
+
+
+    if (lightboxPrev){
+      lightboxPrev.addEventListener('click', function(){
+        lightboxIndex -= 1;
+        renderLightbox();
+      });
+    }
+
+
+    if (lightboxNext){
+      lightboxNext.addEventListener('click', function(){
+        lightboxIndex += 1;
+        renderLightbox();
+      });
+    }
+
+
+    lightboxCloseButtons.forEach(function(button){
+      button.addEventListener('click', closeLightbox);
+    });
+
+
+    if (lightboxImage){
+      lightboxImage.addEventListener('click', closeLightbox);
+    }
+
+
+    document.addEventListener('keydown', function(event){
+      if (!lightbox || !lightbox.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape'){
+        closeLightbox();
+      }
+
+      if (event.key === 'ArrowLeft'){
+        lightboxIndex -= 1;
+        renderLightbox();
+      }
+
+      if (event.key === 'ArrowRight'){
+        lightboxIndex += 1;
+        renderLightbox();
+      }
+    });
+
+
+    showSlide(currentIndex);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "RIVARIE main product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "RIVARIE / PERFORMANCE"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_short_description",
+      "label": "Show short description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "label": "Short description words",
+      "default": 28
+    },
+    {
+      "type": "text",
+      "id": "model_fit_text",
+      "label": "Model fit info",
+      "info": "Add the approved model height and size worn, e.g. Model is 5 ft 6 in and wears S."
+    },
+    {
+      "type": "text",
+      "id": "media_badge",
+      "label": "Media badge",
+      "default": "NEW"
+    },
+    {
+      "type": "header",
+      "content": "Product gallery"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gallery_arrows",
+      "label": "Show image arrows",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "gallery_max_width",
+      "min": 460,
+      "max": 820,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop gallery width",
+      "default": 620
+    },
+    {
+      "type": "range",
+      "id": "desktop_column_gap",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Space between gallery and product info",
+      "default": 28,
+      "info": "Controls the actual desktop gap between the left media column and the product information."
+    },
+    {
+      "type": "range",
+      "id": "info_max_width",
+      "min": 360,
+      "max": 620,
+      "step": 10,
+      "unit": "px",
+      "label": "Product info width",
+      "default": 470
+    },
+    {
+      "type": "header",
+      "content": "Gallery crop"
+    },
+    {
+      "type": "range",
+      "id": "gallery_image_position_x",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Desktop image horizontal focus",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "gallery_image_position_y",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Desktop image vertical focus",
+      "default": 42,
+      "info": "42% keeps the model slightly higher in the frame, which usually works better for fashion photography."
+    },
+    {
+      "type": "range",
+      "id": "gallery_image_position_x_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Mobile image horizontal focus",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "gallery_image_position_y_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Mobile image vertical focus",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "gallery_arrow_size",
+      "min": 34,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "label": "Gallery arrow size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "gallery_thumb_size",
+      "min": 54,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Thumbnail size",
+      "default": 72
+    },
+    {
+      "type": "color",
+      "id": "gallery_background",
+      "label": "Gallery background",
+      "default": "#F7F7F4"
+    },
+    {
+      "type": "header",
+      "content": "Product page spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop side spacing",
+      "default": 28
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to bag label",
+      "default": "Add to bag"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Out of Stock"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop_sticky_atc",
+      "label": "Show desktop sticky add-to-cart",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "assurance_text",
+      "label": "CTA reassurance",
+      "default": "Free US shipping over $99 · 15-day returns"
+    },
+    {
+      "type": "range",
+      "id": "low_stock_threshold",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "label": "Low-stock threshold",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "low_stock_text",
+      "label": "Low-stock message",
+      "default": "Low stock — this size is nearly gone."
+    },
+    {
+      "type": "header",
+      "content": "Back in stock · Notify Me!"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_notify_me",
+      "label": "Enable Notify Me! integration",
+      "default": true,
+      "info": "Install Notify Me! and enable its App Embed. When active, Rivarie hides the duplicate Sold out CTA and styles the app button to match the PDP."
+    },
+    {
+      "type": "text",
+      "id": "notify_me_intro",
+      "label": "Waitlist helper text",
+      "default": "Your size is currently unavailable. Join the waitlist and we’ll let you know when it returns."
+    },
+    {
+      "type": "text",
+      "id": "notify_me_button_label",
+      "label": "Notify Me button label",
+      "default": "Notify me when available"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_help",
+      "label": "Fallback sold-out helper text",
+      "default": "Want this size when it returns?"
+    },
+    {
+      "type": "url",
+      "id": "back_in_stock_url",
+      "label": "Fallback back-in-stock page link",
+      "info": "Used only when Notify Me! integration is disabled."
+    },
+    {
+      "type": "text",
+      "id": "back_in_stock_label",
+      "label": "Fallback back-in-stock label",
+      "default": "Notify me"
+    },
+    {
+      "type": "header",
+      "content": "Fit finder · Kiwi"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_kiwi_fit_finder",
+      "label": "Enable Kiwi Size Chart + Recommender",
+      "default": true,
+      "info": "Install Kiwi Size Chart & Recommender and publish a chart/recommender matched to this product. Rivarie includes Kiwi’s official embed beside the size selector."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fit_finder",
+      "label": "Show fallback fit finder link",
+      "default": false,
+      "info": "Used only when Kiwi integration is disabled."
+    },
+    {
+      "type": "url",
+      "id": "fit_finder_url",
+      "label": "Fallback fit finder URL"
+    },
+    {
+      "type": "text",
+      "id": "fit_finder_label",
+      "label": "Fallback fit finder label",
+      "default": "Find my size"
+    },
+    {
+      "type": "header",
+      "content": "Size guide"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "Show size guide",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "Size guide link label",
+      "default": "Size chart"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_title",
+      "label": "Size guide title",
+      "default": "Find your fit",
+      "info": "The approved RIVARIE Tops & Bras and Bottoms charts are built directly into this popup."
+    },
+    {
+      "type": "header",
+      "content": "Product color swatches"
+    },
+    {
+      "type": "paragraph",
+      "content": "Set the visual HEX/color for each product color. These controls affect the PDP swatches only and do not rename product variants."
+    },
+    {
+      "type": "color",
+      "id": "swatch_carbon",
+      "label": "Carbon",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "swatch_driftwood",
+      "label": "Driftwood",
+      "default": "#4A3B40"
+    },
+    {
+      "type": "color",
+      "id": "swatch_midnight_tide",
+      "label": "Midnight Tide",
+      "default": "#1B2A4A"
+    },
+    {
+      "type": "color",
+      "id": "swatch_river_stone",
+      "label": "River Stone",
+      "default": "#8D8B86"
+    },
+    {
+      "type": "color",
+      "id": "swatch_magnolia",
+      "label": "Magnolia",
+      "default": "#F1EDE4"
+    },
+    {
+      "type": "color",
+      "id": "swatch_coastal_fog",
+      "label": "Coastal Fog",
+      "default": "#8CA0B3"
+    },
+    {
+      "type": "color",
+      "id": "swatch_blush_clay",
+      "label": "Blush Clay",
+      "default": "#F0C9CE"
+    },
+    {
+      "type": "color",
+      "id": "swatch_sand_dune",
+      "label": "Sand Dune",
+      "default": "#CBB89B"
+    },
+    {
+      "type": "color",
+      "id": "swatch_wild_elderberry",
+      "label": "Wild Elderberry",
+      "default": "#5D354E"
+    },
+    {
+      "type": "color",
+      "id": "swatch_sage_meadow",
+      "label": "Sage Meadow",
+      "default": "#8D9A7C"
+    },
+    {
+      "type": "color",
+      "id": "swatch_twilight_fig",
+      "label": "Twilight Fig",
+      "default": "#594052"
+    },
+    {
+      "type": "color",
+      "id": "swatch_cedar_bark",
+      "label": "Cedar Bark",
+      "default": "#735447"
+    },
+    {
+      "type": "color",
+      "id": "swatch_wild_indigo",
+      "label": "Wild Indigo",
+      "default": "#414A69"
+    },
+    {
+      "type": "color",
+      "id": "swatch_evening_mist",
+      "label": "Evening Mist / Gray",
+      "default": "#57585B"
+    },
+    {
+      "type": "color",
+      "id": "swatch_alpine_lake",
+      "label": "Alpine Lake / Slate Blue",
+      "default": "#4F5B6B"
+    },
+    {
+      "type": "color",
+      "id": "swatch_sandstone",
+      "label": "Sandstone",
+      "default": "#C3A88B"
+    },
+    {
+      "type": "color",
+      "id": "swatch_desert_bloom",
+      "label": "Desert Bloom",
+      "default": "#C7857B"
+    },
+    {
+      "type": "color",
+      "id": "swatch_alpine_mist",
+      "label": "Alpine Mist",
+      "default": "#AFBDB8"
+    },
+    {
+      "type": "color",
+      "id": "swatch_burgundy",
+      "label": "Burgundy",
+      "default": "#6B1F33"
+    },
+    {
+      "type": "color",
+      "id": "swatch_navy",
+      "label": "Navy Blue",
+      "default": "#33415E"
+    },
+    {
+      "type": "color",
+      "id": "swatch_special_brown",
+      "label": "Brown (Flare Pant / Halter Bra)",
+      "default": "#654A42"
+    },
+    {
+      "type": "color",
+      "id": "swatch_brown",
+      "label": "Generic Brown / Chocolate",
+      "default": "#6D5142"
+    },
+    {
+      "type": "color",
+      "id": "swatch_pink",
+      "label": "Pink",
+      "default": "#F0C9CE"
+    },
+    {
+      "type": "color",
+      "id": "swatch_black",
+      "label": "Black",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "swatch_white",
+      "label": "White",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "swatch_ivory",
+      "label": "Ivory",
+      "default": "#EEE9DF"
+    },
+    {
+      "type": "color",
+      "id": "swatch_oatmeal",
+      "label": "Oatmeal",
+      "default": "#DDD2C1"
+    },
+    {
+      "type": "color",
+      "id": "swatch_vanilla",
+      "label": "Vanilla / Cream",
+      "default": "#ECE5D8"
+    },
+    {
+      "type": "color",
+      "id": "swatch_beige",
+      "label": "Beige / Sand",
+      "default": "#D2C1A7"
+    },
+    {
+      "type": "color",
+      "id": "swatch_soft_stone",
+      "label": "Soft Stone / Taupe",
+      "default": "#B8AFA4"
+    },
+    {
+      "type": "color",
+      "id": "swatch_sage",
+      "label": "Sage",
+      "default": "#9AA38F"
+    },
+    {
+      "type": "color",
+      "id": "swatch_dusty_rose",
+      "label": "Dusty Rose",
+      "default": "#BD9B95"
+    },
+    {
+      "type": "color",
+      "id": "swatch_mauve",
+      "label": "Mauve",
+      "default": "#A88D95"
+    },
+    {
+      "type": "color",
+      "id": "swatch_terracotta",
+      "label": "Terracotta",
+      "default": "#A66E5D"
+    },
+    {
+      "type": "color",
+      "id": "swatch_gray",
+      "label": "Generic Gray",
+      "default": "#72757A"
+    },
+    {
+      "type": "color",
+      "id": "swatch_red",
+      "label": "Red",
+      "default": "#A74747"
+    },
+    {
+      "type": "color",
+      "id": "swatch_blue",
+      "label": "Blue",
+      "default": "#6681A4"
+    },
+    {
+      "type": "color",
+      "id": "swatch_green",
+      "label": "Green",
+      "default": "#6F816D"
+    },
+    {
+      "type": "color",
+      "id": "swatch_purple",
+      "label": "Purple",
+      "default": "#75657E"
+    },
+    {
+      "type": "header",
+      "content": "Editorial note"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editorial_note",
+      "label": "Show editorial note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "editorial_kicker",
+      "label": "Editorial kicker",
+      "default": "DESIGNED WITH INTENTION"
+    },
+    {
+      "type": "textarea",
+      "id": "editorial_text",
+      "label": "Editorial text",
+      "default": "Soft enough to disappear on the body. Structured enough to move with you."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon / mark",
+          "default": "↗"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "4-way stretch"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Small text",
+          "default": "Moves without restriction"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Information row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fit & measurements"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_product_description",
+          "label": "Use product description",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add fit, measurement or product information here.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "RIVARIE main product"
+    }
+  ]
+}
+{% endschema %}

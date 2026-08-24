@@ -1,0 +1,1526 @@
+<section
+  id="RivarieOrderTracking-{{ section.id }}"
+  class="rv-order-track"
+  style="
+    --rv-track-bg: {{ section.settings.background }};
+    --rv-track-text: {{ section.settings.text_color }};
+    --rv-track-muted: {{ section.settings.muted_color }};
+    --rv-track-soft: {{ section.settings.soft_background }};
+    --rv-track-line: {{ section.settings.line_color }};
+    --rv-track-button-bg: {{ section.settings.button_background }};
+    --rv-track-button-text: {{ section.settings.button_text_color }};
+    --rv-track-max: {{ section.settings.max_width }}px;
+  "
+>
+  <div class="rv-order-track__shell">
+
+    <header class="rv-order-track__hero">
+      {% if section.settings.kicker != blank %}
+        <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+
+      {% if section.settings.intro != blank %}
+        <div class="rv-order-track__intro">
+          {{ section.settings.intro }}
+        </div>
+      {% endif %}
+    </header>
+
+
+    <!-- ======================================================
+         TRACKING WIDGET AREA
+         Supports:
+         1) Shopify app block added from Theme Customizer
+         2) Custom Liquid/widget embed pasted in section settings
+         ====================================================== -->
+    <section class="rv-order-track__widget-section">
+      <div class="rv-order-track__widget-head">
+        <div>
+          {% if section.settings.widget_kicker != blank %}
+            <span>{{ section.settings.widget_kicker | escape }}</span>
+          {% endif %}
+
+          {% if section.settings.widget_heading != blank %}
+            <h2>{{ section.settings.widget_heading | escape }}</h2>
+          {% endif %}
+        </div>
+
+        {% if section.settings.widget_text != blank %}
+          <div class="rv-order-track__widget-text">
+            {{ section.settings.widget_text }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="rv-order-track__widget">
+        {% assign has_app_block = false %}
+
+        {% for block in section.blocks %}
+          {% if block.type == '@app' %}
+            {% assign has_app_block = true %}
+            <div class="rv-order-track__app-block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% if section.settings.tracking_widget_liquid != blank %}
+          <div class="rv-order-track__custom-widget">
+            {{ section.settings.tracking_widget_liquid }}
+          </div>
+        {% elsif has_app_block == false %}
+          <div class="rv-order-track__widget-placeholder">
+            <span>TRACKING WIDGET</span>
+            <h3>Add your tracking widget here.</h3>
+            <p>Add the tracking app block from the Theme Customizer, or paste the widget/embed code into the “Tracking widget Custom Liquid” setting.</p>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+
+    {% assign info_blocks = section.blocks | where: 'type', 'info' %}
+    {% if info_blocks.size > 0 %}
+      <section class="rv-order-track__section">
+        <div class="rv-order-track__section-head">
+          {% if section.settings.info_kicker != blank %}
+            <span>{{ section.settings.info_kicker | escape }}</span>
+          {% endif %}
+
+          {% if section.settings.info_heading != blank %}
+            <h2>{{ section.settings.info_heading | escape }}</h2>
+          {% endif %}
+        </div>
+
+        <div class="rv-order-track__info-grid">
+          {% for block in info_blocks %}
+            <article class="rv-order-track__info-card" {{ block.shopify_attributes }}>
+              {% if block.settings.number != blank %}
+                <span>{{ block.settings.number | escape }}</span>
+              {% endif %}
+
+              {% if block.settings.title != blank %}
+                <h3>{{ block.settings.title | escape }}</h3>
+              {% endif %}
+
+              {% if block.settings.text != blank %}
+                <div>{{ block.settings.text }}</div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+
+    {% assign faq_blocks = section.blocks | where: 'type', 'faq' %}
+    <section class="rv-order-track__section rv-order-track__section--faq">
+      <div class="rv-order-track__section-head">
+        {% if section.settings.faq_kicker != blank %}
+          <span>{{ section.settings.faq_kicker | escape }}</span>
+        {% endif %}
+
+        {% if section.settings.faq_heading != blank %}
+          <h2>{{ section.settings.faq_heading | escape }}</h2>
+        {% endif %}
+      </div>
+
+      <div class="rv-order-track__faqs">
+        {% if faq_blocks.size > 0 %}
+          {% for block in faq_blocks %}
+            <details class="rv-order-track__faq" {{ block.shopify_attributes }}>
+              <summary>
+                <span>{{ block.settings.question | escape }}</span>
+                <i aria-hidden="true">+</i>
+              </summary>
+
+              <div class="rv-order-track__faq-answer">
+                {{ block.settings.answer }}
+              </div>
+            </details>
+          {% endfor %}
+        {% else %}
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>How do I find my order number?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Your order number is included in the confirmation email sent after your purchase. It usually begins with a # symbol.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>How do I get a tracking link for my order?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Tracking becomes available after your order has been dispatched. Once available, you can use the tracking widget above or the tracking link included in your shipping confirmation.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>It says “no tracking link found”. What should I do?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Check that the order number and email address exactly match your order confirmation. If your order has not been dispatched yet, tracking information may not be available.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>My tracking link is not updating. Is that normal?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Carrier scans can sometimes take time to appear after dispatch or between transit points. If the status has not updated for an extended period, contact us with your order number and we’ll help you check it.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>When will my package be delivered?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>The carrier tracking page provides the most current delivery estimate once your order has shipped. Delivery timing can vary depending on the destination and shipping method.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>My order says delivered, but I can’t find it. What should I do?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Check around the delivery location, with household members, neighbours, reception or your building’s parcel area first. If you still cannot locate the parcel, contact us and include your order number.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>Can I change my delivery address after placing an order?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>If your order has not yet been processed, contact us as soon as possible. Address changes cannot be guaranteed once an order has entered fulfilment or has been handed to the carrier.</p>
+            </div>
+          </details>
+
+          <details class="rv-order-track__faq">
+            <summary>
+              <span>I didn’t receive an order confirmation email. What should I do?</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="rv-order-track__faq-answer">
+              <p>Check your spam or promotions folder and make sure you are checking the email address used at checkout. If you still cannot find it, contact us so we can help locate your order.</p>
+            </div>
+          </details>
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_contact_below_faq %}
+        <div class="rv-order-track__faq-contact">
+          {% if section.settings.contact_prefix != blank %}
+            <span>{{ section.settings.contact_prefix | escape }}</span>
+          {% endif %}
+
+          {% assign rv_contact_url = section.settings.contact_link %}
+          {% if rv_contact_url == blank %}
+            {% assign rv_contact_url = '/pages/contact' %}
+          {% endif %}
+
+          {% if section.settings.contact_link_label != blank %}
+            <a href="{{ rv_contact_url }}">
+              {{ section.settings.contact_link_label | escape }}
+              <span aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+
+
+    <!-- ======================================================
+         POLICIES
+         ====================================================== -->
+    {% if section.settings.show_policies %}
+      <section class="rv-order-track__section rv-order-track__section--policies">
+        <div class="rv-order-track__section-head">
+          {% if section.settings.policies_kicker != blank %}
+            <span>{{ section.settings.policies_kicker | escape }}</span>
+          {% endif %}
+
+          {% if section.settings.policies_heading != blank %}
+            <h2>{{ section.settings.policies_heading | escape }}</h2>
+          {% endif %}
+        </div>
+
+        <div class="rv-order-track__policy-grid">
+
+          {% if section.settings.show_shipping_policy %}
+            {% if shop.shipping_policy.body != blank %}
+              <a href="{{ shop.shipping_policy.url }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.shipping_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.shipping_policy_title | escape }}</strong>
+                <p>{{ section.settings.shipping_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% elsif section.settings.shipping_policy_link != blank %}
+              <a href="{{ section.settings.shipping_policy_link }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.shipping_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.shipping_policy_title | escape }}</strong>
+                <p>{{ section.settings.shipping_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.show_return_policy %}
+            {% if shop.refund_policy.body != blank %}
+              <a href="{{ shop.refund_policy.url }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.return_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.return_policy_title | escape }}</strong>
+                <p>{{ section.settings.return_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% elsif section.settings.return_policy_link != blank %}
+              <a href="{{ section.settings.return_policy_link }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.return_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.return_policy_title | escape }}</strong>
+                <p>{{ section.settings.return_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.show_privacy_policy %}
+            {% if shop.privacy_policy.body != blank %}
+              <a href="{{ shop.privacy_policy.url }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.privacy_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.privacy_policy_title | escape }}</strong>
+                <p>{{ section.settings.privacy_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% elsif section.settings.privacy_policy_link != blank %}
+              <a href="{{ section.settings.privacy_policy_link }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.privacy_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.privacy_policy_title | escape }}</strong>
+                <p>{{ section.settings.privacy_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.show_terms_policy %}
+            {% if shop.terms_of_service.body != blank %}
+              <a href="{{ shop.terms_of_service.url }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.terms_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.terms_policy_title | escape }}</strong>
+                <p>{{ section.settings.terms_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% elsif section.settings.terms_policy_link != blank %}
+              <a href="{{ section.settings.terms_policy_link }}" class="rv-order-track__policy-card">
+                <span>{{ section.settings.terms_policy_kicker | escape }}</span>
+                <strong>{{ section.settings.terms_policy_title | escape }}</strong>
+                <p>{{ section.settings.terms_policy_text | escape }}</p>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {% endif %}
+          {% endif %}
+
+        </div>
+      </section>
+    {% endif %}
+
+  </div>
+</section>
+
+
+<style>
+#shopify-section-{{ section.id }} .rv-order-track{
+  width:100%;
+  margin:0;
+  padding:
+    {{ section.settings.padding_top }}px
+    0
+    {{ section.settings.padding_bottom }}px;
+
+  background:var(--rv-track-bg);
+  color:var(--rv-track-text);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__shell{
+  width:min(
+    var(--rv-track-max),
+    calc(100% - ({{ section.settings.side_padding }}px * 2))
+  );
+  margin:0 auto;
+}
+
+/* =========================================================
+   HERO — MORE COMPACT / EDITORIAL
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__hero{
+  max-width:720px;
+  margin:0 auto 44px;
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__hero .rv-editorial-kicker{
+  display:block;
+  margin-bottom:12px;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__hero h1{
+  margin:0 0 16px;
+
+  color:var(--rv-track-text);
+
+  font-family:inherit;
+  font-size:clamp(
+    {{ section.settings.heading_size_mobile }}px,
+    4.2vw,
+    {{ section.settings.heading_size_desktop }}px
+  );
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-.045em;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__intro{
+  max-width:600px;
+  margin:0 auto;
+
+  color:var(--rv-track-muted);
+
+  font-size:13px;
+  line-height:1.62;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__intro p,
+#shopify-section-{{ section.id }} .rv-order-track__widget-text p,
+#shopify-section-{{ section.id }} .rv-order-track__info-card p,
+#shopify-section-{{ section.id }} .rv-order-track__faq-answer p{
+  margin:0;
+}
+
+/* =========================================================
+   TRACKING WIDGET
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-section{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-head{
+  display:block;
+  max-width:620px;
+  margin:0 auto 18px;
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-head>div:first-child>span{
+  display:block;
+  margin-bottom:7px;
+
+  color:var(--rv-track-muted);
+
+  font-size:8.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-head h2{
+  margin:0;
+
+  color:var(--rv-track-text);
+
+  font-size:clamp(24px,2.4vw,34px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-text{
+  max-width:500px;
+  margin:10px auto 0;
+
+  color:var(--rv-track-muted);
+
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget{
+  width:100%;
+  min-height:0;
+
+  padding:{{ section.settings.widget_padding }}px;
+
+  border:1px solid var(--rv-track-line);
+  border-radius:16px;
+
+  background:#FFFFFF;
+  box-shadow:0 8px 28px rgba(20,20,20,.035);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__app-block,
+#shopify-section-{{ section.id }} .rv-order-track__custom-widget{
+  width:100%;
+  min-width:0;
+}
+
+/* Prevent third-party widgets from creating an oversized inner canvas */
+#shopify-section-{{ section.id }} .rv-order-track__app-block > *,
+#shopify-section-{{ section.id }} .rv-order-track__custom-widget > *{
+  max-width:100% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget iframe{
+  display:block;
+  width:100% !important;
+  max-width:100% !important;
+  min-height:560px;
+  border:0 !important;
+  background:#fff;
+}
+
+/* If the app renders directly into the theme rather than an iframe,
+   make common controls feel consistent with RIVARIE. */
+#shopify-section-{{ section.id }} .rv-order-track__widget input,
+#shopify-section-{{ section.id }} .rv-order-track__widget select,
+#shopify-section-{{ section.id }} .rv-order-track__widget textarea{
+  min-height:48px !important;
+  border:1px solid rgba(20,20,20,.16) !important;
+  border-radius:2px !important;
+  box-shadow:none !important;
+  font-family:inherit !important;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget button{
+  min-height:46px !important;
+  border-radius:2px !important;
+  font-family:inherit !important;
+  letter-spacing:.04em !important;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-placeholder{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  min-height:280px;
+  max-width:560px;
+
+  margin:0 auto;
+
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-placeholder>span{
+  margin-bottom:8px;
+  color:var(--rv-track-muted);
+  font-size:8px;
+  letter-spacing:.12em;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-placeholder h3{
+  margin:0 0 9px;
+  color:var(--rv-track-text);
+  font-size:22px;
+  font-weight:400;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__widget-placeholder p{
+  margin:0;
+  color:var(--rv-track-muted);
+  font-size:11.5px;
+  line-height:1.6;
+}
+
+/* =========================================================
+   CONTENT SECTIONS
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__section{
+  max-width:1040px;
+  margin:60px auto 0;
+  padding-top:26px;
+  border-top:1px solid var(--rv-track-line);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section-head{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  margin-bottom:24px;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section-head>span{
+  padding-top:6px;
+
+  color:var(--rv-track-muted);
+
+  font-size:8px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section-head h2{
+  margin:0;
+
+  color:var(--rv-track-text);
+
+  font-size:clamp(25px,2.8vw,36px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+
+/* =========================================================
+   GOOD TO KNOW
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  border:0;
+  background:transparent;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__info-card{
+  min-width:0;
+  padding:22px;
+
+  border:1px solid var(--rv-track-line);
+  border-radius:12px;
+
+  background:var(--rv-track-soft);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__info-card>span{
+  color:var(--rv-track-muted);
+  font-size:8px;
+  letter-spacing:.11em;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__info-card h3{
+  margin:22px 0 7px;
+
+  color:var(--rv-track-text);
+
+  font-size:15px;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__info-card>div{
+  color:var(--rv-track-muted);
+  font-size:11.5px;
+  line-height:1.58;
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__faqs{
+  max-width:none;
+  border-top:1px solid var(--rv-track-line);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq{
+  border-bottom:1px solid var(--rv-track-line);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:20px;
+
+  min-height:58px;
+
+  padding:0;
+
+  color:var(--rv-track-text);
+
+  cursor:pointer;
+  list-style:none;
+
+  font-size:12.5px;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq summary::-webkit-details-marker{
+  display:none;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq summary::marker{
+  content:"";
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq summary i{
+  font-style:normal;
+  transition:transform .18s ease;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq[open] summary i{
+  transform:rotate(45deg);
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq-answer{
+  max-width:760px;
+  padding:0 0 18px;
+
+  color:var(--rv-track-muted);
+
+  font-size:12px;
+  line-height:1.65;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq-contact{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+
+  gap:7px;
+
+  margin-top:24px;
+  padding:18px 20px;
+
+  border-radius:10px;
+
+  background:var(--rv-track-soft);
+
+  color:var(--rv-track-muted);
+
+  font-size:11.5px;
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__faq-contact a{
+  display:inline-flex;
+  align-items:center;
+
+  gap:7px;
+
+  padding-bottom:2px;
+
+  border-bottom:1px solid currentColor;
+
+  color:var(--rv-track-text);
+
+  font-weight:500;
+  text-decoration:none;
+}
+
+/* =========================================================
+   POLICIES
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-card{
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+
+  min-width:0;
+  min-height:150px;
+
+  padding:20px 42px 20px 20px;
+
+  border:1px solid var(--rv-track-line);
+  border-radius:12px;
+
+  background:var(--rv-track-bg);
+  color:var(--rv-track-text);
+
+  text-decoration:none;
+  transition:
+    background .18s ease,
+    transform .18s ease;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-card>span{
+  margin-bottom:22px;
+
+  color:var(--rv-track-muted);
+
+  font-size:8px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-card strong{
+  font-size:14px;
+  font-weight:500;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-card p{
+  margin:7px 0 0;
+
+  color:var(--rv-track-muted);
+
+  font-size:10.5px;
+  line-height:1.5;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__policy-card i{
+  position:absolute;
+  top:20px;
+  right:18px;
+  font-style:normal;
+}
+
+@media(hover:hover){
+  #shopify-section-{{ section.id }} .rv-order-track__policy-card:hover{
+    background:var(--rv-track-soft);
+    transform:translateY(-1px);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+
+/* =========================================================
+   FAQ HEADER — COMPACT LEFT-ALIGNED
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-order-track__section--faq{
+  max-width:1040px;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section--faq .rv-order-track__section-head{
+  display:block;
+  margin-bottom:22px;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section--faq .rv-order-track__section-head>span{
+  display:block;
+  padding-top:0;
+  margin-bottom:8px;
+  color:var(--rv-track-muted);
+  font-size:8px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+#shopify-section-{{ section.id }} .rv-order-track__section--faq .rv-order-track__section-head h2{
+  max-width:none;
+  margin:0;
+  font-size:clamp(26px,2.6vw,34px);
+  line-height:1.04;
+  letter-spacing:-.03em;
+  text-align:left;
+}
+
+
+@media(max-width:900px){
+  #shopify-section-{{ section.id }} .rv-order-track__info-grid{
+    grid-template-columns:1fr;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__policy-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media(max-width:640px){
+
+  #shopify-section-{{ section.id }} .rv-order-track__section--faq .rv-order-track__section-head{
+    margin-bottom:18px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__section--faq .rv-order-track__section-head h2{
+    font-size:26px;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-order-track{
+    padding:
+      {{ section.settings.mobile_padding_top }}px
+      0
+      {{ section.settings.mobile_padding_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__shell{
+    width:calc(100% - ({{ section.settings.mobile_side_padding }}px * 2));
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__hero{
+    margin-bottom:30px;
+    text-align:left;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__hero h1{
+    font-size:{{ section.settings.heading_size_mobile }}px;
+    line-height:1;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__intro{
+    margin:0;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__widget-head{
+    margin:0 0 15px;
+    text-align:left;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__widget-text{
+    margin:8px 0 0;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__widget{
+    padding:{{ section.settings.widget_padding_mobile }}px;
+    border-radius:12px;
+    box-shadow:none;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__widget iframe{
+    min-height:520px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__section{
+    margin-top:46px;
+    padding-top:20px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__section-head{
+    grid-template-columns:1fr;
+    gap:7px;
+    margin-bottom:20px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__section-head>span{
+    padding-top:0;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__section-head h2{
+    font-size:27px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__info-card{
+    padding:20px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__faq-contact{
+    align-items:flex-start;
+    justify-content:flex-start;
+    flex-direction:column;
+    text-align:left;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__policy-grid{
+    grid-template-columns:1fr;
+  }
+
+  #shopify-section-{{ section.id }} .rv-order-track__policy-card{
+    min-height:0;
+  }
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "RIVARIE order tracking",
+  "tag": "section",
+  "class": "section-rivarie-order-tracking",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page header"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "RIVARIE / ORDER TRACKING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track your order"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>Enter your order details below to check your latest tracking information and delivery status.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Tracking widget"
+    },
+    {
+      "type": "text",
+      "id": "widget_kicker",
+      "label": "Widget kicker",
+      "default": "YOUR ORDER"
+    },
+    {
+      "type": "text",
+      "id": "widget_heading",
+      "label": "Widget heading",
+      "default": "Find your order."
+    },
+    {
+      "type": "richtext",
+      "id": "widget_text",
+      "label": "Widget supporting text",
+      "default": "<p>Use the order number and email address associated with your purchase.</p>"
+    },
+    {
+      "type": "liquid",
+      "id": "tracking_widget_liquid",
+      "label": "Tracking widget Custom Liquid",
+      "info": "Paste your tracking app widget, iframe or embed code here. You can also add an app block to this section instead."
+    },
+    {
+      "type": "range",
+      "id": "widget_min_height",
+      "label": "Widget minimum height",
+      "min": 300,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "widget_padding",
+      "label": "Widget desktop padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "widget_padding_mobile",
+      "label": "Widget mobile padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "widget_radius",
+      "label": "Widget corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Tracking information"
+    },
+    {
+      "type": "text",
+      "id": "info_kicker",
+      "label": "Kicker",
+      "default": "GOOD TO KNOW"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "Heading",
+      "default": "From dispatch to delivery."
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "faq_kicker",
+      "label": "FAQ kicker",
+      "default": "QUESTIONS"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Order tracking FAQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_below_faq",
+      "label": "Show Contact Us link below FAQ",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_prefix",
+      "label": "Contact text",
+      "default": "Have more questions?"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact Us page"
+    },
+    {
+      "type": "text",
+      "id": "contact_link_label",
+      "label": "Contact link label",
+      "default": "Contact us here"
+    },
+    {
+      "type": "header",
+      "content": "Policies"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show policies",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "policies_kicker",
+      "label": "Policies kicker",
+      "default": "POLICIES"
+    },
+    {
+      "type": "text",
+      "id": "policies_heading",
+      "label": "Policies heading",
+      "default": "Helpful information."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_policy",
+      "label": "Show shipping policy",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "shipping_policy_link",
+      "label": "Fallback shipping policy link"
+    },
+    {
+      "type": "text",
+      "id": "shipping_policy_kicker",
+      "label": "Shipping policy label",
+      "default": "DELIVERY"
+    },
+    {
+      "type": "text",
+      "id": "shipping_policy_title",
+      "label": "Shipping policy title",
+      "default": "Shipping policy"
+    },
+    {
+      "type": "text",
+      "id": "shipping_policy_text",
+      "label": "Shipping policy description",
+      "default": "Processing, delivery times and shipping information."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_return_policy",
+      "label": "Show return policy",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "return_policy_link",
+      "label": "Fallback return policy link"
+    },
+    {
+      "type": "text",
+      "id": "return_policy_kicker",
+      "label": "Return policy label",
+      "default": "RETURNS"
+    },
+    {
+      "type": "text",
+      "id": "return_policy_title",
+      "label": "Return policy title",
+      "default": "Returns & exchanges"
+    },
+    {
+      "type": "text",
+      "id": "return_policy_text",
+      "label": "Return policy description",
+      "default": "Eligibility, return conditions and refund information."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_privacy_policy",
+      "label": "Show privacy policy",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "privacy_policy_link",
+      "label": "Fallback privacy policy link"
+    },
+    {
+      "type": "text",
+      "id": "privacy_policy_kicker",
+      "label": "Privacy policy label",
+      "default": "PRIVACY"
+    },
+    {
+      "type": "text",
+      "id": "privacy_policy_title",
+      "label": "Privacy policy title",
+      "default": "Privacy policy"
+    },
+    {
+      "type": "text",
+      "id": "privacy_policy_text",
+      "label": "Privacy policy description",
+      "default": "How we handle and protect your information."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_terms_policy",
+      "label": "Show terms of service",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "terms_policy_link",
+      "label": "Fallback terms link"
+    },
+    {
+      "type": "text",
+      "id": "terms_policy_kicker",
+      "label": "Terms label",
+      "default": "TERMS"
+    },
+    {
+      "type": "text",
+      "id": "terms_policy_title",
+      "label": "Terms title",
+      "default": "Terms of service"
+    },
+    {
+      "type": "text",
+      "id": "terms_policy_text",
+      "label": "Terms description",
+      "default": "Terms and conditions for using and purchasing from RIVARIE."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum page width",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1280
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "label": "Desktop side spacing",
+      "min": 12,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top spacing",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom spacing",
+      "min": 40,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 44,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 58
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 32,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_side_padding",
+      "label": "Mobile side spacing",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top spacing",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom spacing",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Page background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "soft_background",
+      "label": "Policy card background",
+      "default": "#F2F1EC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main text",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#6D6B65"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Lines / borders",
+      "default": "#DDDAD4"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "info",
+      "name": "Tracking information",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Order confirmation"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Use the same email address and order number shown in your RIVARIE confirmation email.</p>"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Tracking FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I get a tracking link for my order?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your tracking information is sent once your order has been dispatched. You can also use the tracking widget above to check the latest status.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RIVARIE order tracking",
+      "blocks": [
+        {
+          "type": "info",
+          "settings": {
+            "number": "01",
+            "title": "Find your order",
+            "text": "<p>Enter the order number and email address used when placing your order.</p>"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "number": "02",
+            "title": "Check your status",
+            "text": "<p>View the latest shipment and tracking information available for your order.</p>"
+          }
+        },
+        {
+          "type": "info",
+          "settings": {
+            "number": "03",
+            "title": "Need help?",
+            "text": "<p>If your tracking has not updated or something looks incorrect, contact us and include your order number.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I find my order number?",
+            "answer": "<p>Your order number is included in the confirmation email sent after your purchase. It usually begins with a # symbol.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I get a tracking link for my order?",
+            "answer": "<p>Tracking becomes available after your order has been dispatched. Once available, you can use the tracking widget above or the tracking link included in your shipping confirmation.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "It says “no tracking link found”. What should I do?",
+            "answer": "<p>Check that the order number and email address exactly match your order confirmation. If your order has not been dispatched yet, tracking information may not be available.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "My tracking link is not updating. Is that normal?",
+            "answer": "<p>Carrier scans can sometimes take time to appear after dispatch or between transit points. If the status has not updated for an extended period, contact us with your order number and we’ll help you check it.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "When will my package be delivered?",
+            "answer": "<p>The carrier tracking page provides the most current delivery estimate once your order has shipped. Delivery timing can vary depending on the destination and shipping method.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "My order says delivered, but I can’t find it. What should I do?",
+            "answer": "<p>Check around the delivery location, with household members, neighbours, reception or your building’s parcel area first. If you still cannot locate the parcel, contact us and include your order number.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I change my delivery address after placing an order?",
+            "answer": "<p>If your order has not yet been processed, contact us as soon as possible. Address changes cannot be guaranteed once an order has entered fulfilment or has been handed to the carrier.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "I didn’t receive an order confirmation email. What should I do?",
+            "answer": "<p>Check your spam or promotions folder and make sure you are checking the email address used at checkout. If you still cannot find it, contact us so we can help locate your order.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

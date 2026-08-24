@@ -1,0 +1,320 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-main-product",
+      "blocks": {
+        "ai_fit_finder_ai_size_block_r7myb7": {
+          "type": "shopify://apps/ai-fit-finder/blocks/ai_size_block/46de3d3b-8cf3-4cd3-9b9f-4c219a0c9fa0",
+          "settings": {}
+        },
+        "kiwi_size_chart_recommender_kiwi_sizing_zjVcqb": {
+          "type": "shopify://apps/kiwi-size-chart-recommender/blocks/kiwiSizing/b7369922-bf15-44ce-a121-a22a8fcbc4b0",
+          "settings": {
+            "fallbackToBlockPosition": false,
+            "waitForElementSelector": "",
+            "waitForElementDelay": 5
+          }
+        },
+        "ai_fit_finder_ai_size_block_DqfLdj": {
+          "type": "shopify://apps/ai-fit-finder/blocks/ai_size_block/46de3d3b-8cf3-4cd3-9b9f-4c219a0c9fa0",
+          "settings": {}
+        },
+        "benefit_stretch": {
+          "type": "benefit",
+          "settings": {
+            "icon": "○",
+            "title": "Feather feel",
+            "text": "Soft against the skin"
+          }
+        },
+        "benefit_soft": {
+          "type": "benefit",
+          "settings": {
+            "icon": "↗",
+            "title": "Moves with you",
+            "text": "Designed for everyday movement"
+          }
+        },
+        "benefit_move": {
+          "type": "benefit",
+          "settings": {
+            "icon": "＋",
+            "title": "Studio to street",
+            "text": "Considered everyday function"
+          }
+        },
+        "description": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "use_product_description": true,
+            "content": "<p>Add product information here.</p>",
+            "open_by_default": false
+          }
+        },
+        "fit": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "title": "Fit & measurements",
+            "use_product_description": false,
+            "content": "<p>Fit details, model height and size worn are listed for each style when available. See the Size Guide for garment measurements.</p>",
+            "open_by_default": false
+          }
+        },
+        "fabric": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "title": "Fabric & care",
+            "use_product_description": false,
+            "content": "<p>Fabric composition and care instructions vary by style. See the product details and follow the garment care label for best results.</p>",
+            "open_by_default": false
+          }
+        },
+        "delivery": {
+          "type": "accordion",
+          "settings": {
+            "title": "Delivery & returns",
+            "use_product_description": false,
+            "content": "<p>Free US shipping on orders over $99. Regional rates are calculated at checkout. Returns are accepted within 15 days for unused, tag-intact items; return shipping is free for damages or fulfilment errors.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "ai_fit_finder_ai_size_block_r7myb7",
+        "kiwi_size_chart_recommender_kiwi_sizing_zjVcqb",
+        "ai_fit_finder_ai_size_block_DqfLdj",
+        "benefit_stretch",
+        "benefit_soft",
+        "benefit_move",
+        "description",
+        "fit",
+        "fabric",
+        "delivery"
+      ],
+      "settings": {
+        "kicker": "RIVARIE / STUDIO TO STREET",
+        "show_short_description": true,
+        "description_words": 28,
+        "model_fit_text": "",
+        "media_badge": "NEW",
+        "show_gallery_arrows": true,
+        "gallery_max_width": 620,
+        "desktop_column_gap": 28,
+        "info_max_width": 470,
+        "gallery_image_position_x": 50,
+        "gallery_image_position_y": 42,
+        "gallery_image_position_x_mobile": 50,
+        "gallery_image_position_y_mobile": 42,
+        "gallery_arrow_size": 42,
+        "gallery_thumb_size": 72,
+        "gallery_background": "#f7f7f4",
+        "add_label": "Add to bag",
+        "sold_out_label": "Sold out",
+        "show_quantity": true,
+        "show_dynamic_checkout": false,
+        "show_desktop_sticky_atc": true,
+        "assurance_text": "",
+        "low_stock_threshold": 5,
+        "low_stock_text": "Low stock — this size is nearly gone.",
+        "enable_notify_me": true,
+        "notify_me_intro": "Your size is currently unavailable. Join the waitlist and we’ll let you know when it returns.",
+        "notify_me_button_label": "Notify me when available",
+        "sold_out_help": "Want this size when it returns?",
+        "back_in_stock_url": "",
+        "back_in_stock_label": "Notify me",
+        "enable_kiwi_fit_finder": true,
+        "show_fit_finder": false,
+        "fit_finder_url": "",
+        "fit_finder_label": "Find my size",
+        "show_size_guide": false,
+        "size_guide_label": "Size guide",
+        "size_guide_title": "Find your fit",
+        "size_guide_page": "",
+        "size_guide_text": "<p>Rivarie sizes are available in S, M, L and XL. For exact garment measurements or individual fit help, contact us before ordering.</p>",
+        "show_request_size_cta": true,
+        "request_size_label": "Request your size",
+        "request_size_contact_url": "",
+        "show_editorial_note": true,
+        "editorial_kicker": "DESIGNED WITH INTENTION",
+        "editorial_text": "Soft enough to disappear on the body. Structured enough to move with you."
+      }
+    },
+    "shop_the_look": {
+      "type": "rivarie-shop-the-look",
+      "blocks": {
+        "look_1": {
+          "type": "product",
+          "settings": {
+            "product": ""
+          }
+        },
+        "look_2": {
+          "type": "product",
+          "settings": {
+            "product": ""
+          }
+        },
+        "look_3": {
+          "type": "product",
+          "settings": {
+            "product": ""
+          }
+        },
+        "look_4": {
+          "type": "product",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "kicker": "STYLE IT YOUR WAY",
+        "heading": "Shop the Look",
+        "text": "<p>Considered layers for studio, movement and everything after.</p>",
+        "limit": 4
+      }
+    },
+    "recommendations": {
+      "type": "rivarie-product-recs",
+      "settings": {
+        "kicker": "THE RIVARIE SYSTEM",
+        "heading": "Complete the system.",
+        "collection": "",
+        "limit": 4,
+        "columns": 4,
+        "show_view_all": true,
+        "view_all_label": "Shop the edit"
+      }
+    },
+    "reviews": {
+      "type": "rivarie-reviews",
+      "blocks": {
+        "reviews_io_reviewsio_polaris_rnbcaJ": {
+          "type": "shopify://apps/reviews-io/blocks/reviewsio-polaris/92a082e5-b297-4e88-b428-ac96cbc505f9",
+          "settings": {
+            "star": "#000",
+            "review_type": "product_review,questions",
+            "per_page": 8,
+            "primary_btn_bg_color": "#000",
+            "primary_btn_border_color": "#000",
+            "primary_btn_text_color": "#fff",
+            "secondary_btn_border_color": "#000",
+            "secondary_btn_text_color": "#000",
+            "border_color": "#d9d9d9",
+            "heading_text_color": "#000",
+            "heading_font": "sans_serif_n4",
+            "body_text_color": "#000",
+            "badge_icon_color": "#000",
+            "badge_text_color": "#000",
+            "enable_rich_snippets": true,
+            "show_location": true,
+            "show_tab_selector": false,
+            "show_dates": true,
+            "show_avatar": true,
+            "enable_sentiment_analysis": false,
+            "enable_replies": false,
+            "widget_spacing": 0,
+            "capitalise_headers_and_buttons": false,
+            "show_review_title": false,
+            "default_sort": "date_desc"
+          }
+        }
+      },
+      "block_order": [
+        "reviews_io_reviewsio_polaris_rnbcaJ"
+      ],
+      "settings": {
+        "kicker": "WORN / FELT / LOVED",
+        "heading": "Reviews"
+      }
+    },
+    "rivarie_home_faqs_QQTmWE": {
+      "type": "rivarie-home-faqs",
+      "blocks": {
+        "faq_pGHkbi": {
+          "type": "faq",
+          "settings": {
+            "question": "What is RIVARIE designed for?",
+            "answer": "<p>RIVARIE is designed for movement that continues beyond the studio — from Pilates, yoga and barre to cardio, runs, travel and everyday life. Each piece balances considered performance with an elevated, easy-to-wear silhouette.</p>"
+          }
+        },
+        "faq_CF89y6": {
+          "type": "faq",
+          "settings": {
+            "question": "How does RIVARIE fit?",
+            "answer": "<p>Our silhouettes are designed to feel considered, flattering and easy to move in. Fit can vary by style, so we recommend checking the size and fit information on the individual product page before choosing your size.</p>"
+          }
+        },
+        "faq_4LNKbM": {
+          "type": "faq",
+          "settings": {
+            "question": "What if my size isn't available?",
+            "answer": "<p>If you don't see the size you need, use the Request Your Size option on the product page. It will take you directly to our contact form with the product details so our team can help.</p>"
+          }
+        },
+        "faq_m7QG3d": {
+          "type": "faq",
+          "settings": {
+            "question": "What fabrics does RIVARIE use?",
+            "answer": "<p>Our collection is developed around softness, movement, stretch and an elevated hand-feel. Because fabric composition varies by design, you'll find the specific material details on each product page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_pGHkbi",
+        "faq_CF89y6",
+        "faq_4LNKbM",
+        "faq_m7QG3d"
+      ],
+      "name": "RIVARIE home FAQs",
+      "settings": {
+        "anchor_id": "faq",
+        "kicker": "FAQ / RIVARIE",
+        "heading": "Questions,<br>answered.",
+        "intro": "<p>Everything you need to know before finding your next everyday essential.</p>",
+        "link_label": "More FAQs",
+        "faq_link": "shopify://pages/faqs",
+        "open_first": false,
+        "background": "#f7f7f4",
+        "text_color": "#1a2238",
+        "line_color": "#d9d9d2",
+        "heading_size": 50,
+        "heading_size_mobile": 39,
+        "question_size": 18,
+        "question_size_mobile": 16,
+        "max_width": 1480,
+        "column_gap": 100,
+        "padding_top": 72,
+        "padding_bottom": 64,
+        "padding_top_mobile": 68,
+        "padding_bottom_mobile": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shop_the_look",
+    "recommendations",
+    "reviews",
+    "rivarie_home_faqs_QQTmWE"
+  ]
+}

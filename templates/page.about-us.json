@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-about",
+      "blocks": {
+        "soft": {
+          "type": "value",
+          "settings": {
+            "title": "Soft performance",
+            "text": "Considered support with a feather-touch hand feel."
+          }
+        },
+        "quiet": {
+          "type": "value",
+          "settings": {
+            "title": "Quiet design",
+            "text": "Clean lines and thoughtful details that stay out of the way."
+          }
+        },
+        "movement": {
+          "type": "value",
+          "settings": {
+            "title": "Everyday movement",
+            "text": "Studio-to-street silhouettes made for the full rhythm of the day."
+          }
+        }
+      },
+      "block_order": [
+        "soft",
+        "quiet",
+        "movement"
+      ],
+      "settings": {
+        "kicker": "RIVARIE / OUR STORY",
+        "heading": "Rooted in intention. Made to move.",
+        "statement_kicker": "OUR PURPOSE",
+        "statement": "RIVARIE is activewear inspired by nature’s balance. Soft where you want softness. Strong where you need strength. Feather-light, sculpting pieces bring calm, balance and effortless performance to modern life — from the studio to the street and every version of movement in between.",
+        "story_heading": "Designed with intention.",
+        "story": "<p>Grounded in the fluid strength of water, wind and stone, RIVARIE is designed to move with your body, not against it.</p><p>We translate the calm, texture and balance of nature into feather-touch fabric, considered support and silhouettes made for modern movement.</p>",
+        "statement_heading": "Performance pieces inspired by places worth escaping to.",
+        "values_kicker": "THE RIVARIE PHILOSOPHY",
+        "values_heading": "Strength that moves with you.",
+        "story_kicker": "THE RIVARIE APPROACH",
+        "story_quote": "Soft where you want softness. Strong where you need strength."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

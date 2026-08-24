@@ -1,0 +1,37 @@
+<section class="rv-collection rv-list-collections">
+  <div class="rv-collection-shell">
+    <header class="rv-collection-head">
+      <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
+    </header>
+    <div class="rv-list-collections-grid">
+      {% for collection in collections %}
+        {% unless collection.handle == 'frontpage' %}
+          <a class="rv-list-collection-card" href="{{ collection.url }}">
+            <div class="rv-list-collection-media">
+              {% if collection.featured_image != blank %}
+                {{ collection.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '420,640,900,1200', sizes: '(min-width: 990px) 33vw, 50vw', alt: collection.title }}
+              {% elsif collection.products.first.featured_image != blank %}
+                {{ collection.products.first.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '420,640,900,1200', sizes: '(min-width: 990px) 33vw, 50vw', alt: collection.title }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="rv-list-collection-meta"><h2>{{ collection.title | escape }}</h2></div>
+          </a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name":"RIVARIE collections index",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"THE RIVARIE SYSTEM"},
+    {"type":"text","id":"heading","label":"Heading","default":"Shop by collection."},
+    {"type":"textarea","id":"intro","label":"Intro","default":"Considered pieces for studio, movement and the everyday in between."}
+  ]
+}
+{% endschema %}

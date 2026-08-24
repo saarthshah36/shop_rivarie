@@ -1,0 +1,91 @@
+<style>
+  .sf-header.scroll-down,
+  .sf-header.scroll-down .header__wrapper {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .sf-header.force-dark-header a,
+  .sf-header.force-dark-header .sf__icon,
+  .sf-header.force-dark-header svg,
+  .sf-header.force-dark-header .sf-header__link {
+    color: #000 !important;
+    fill: #000 !important;
+    transition: color .25s ease, fill .25s ease;
+  }
+}
+
+  
+</style>
+
+
+<script>
+(function () {
+  let lastScroll = 0;
+
+  function updateHeader() {
+    const section = document.querySelector('section.sf-header');
+    if (!section) return;
+    const wrapper = section.querySelector('.header__wrapper');
+    const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const transparentEnabled = section.dataset.transparent === "true";
+
+    // Keep header stuck only after you pass its height
+    if (y > 0) {
+      section.classList.add('stuck');
+    } else {
+      section.classList.remove('stuck');
+    }
+
+    // Force always-visible (scroll-up)
+    section.classList.add('scroll-up');
+    section.classList.remove('scroll-down');
+
+    if (transparentEnabled && y <= 0) {
+      wrapper?.classList.add('transparent-on-top');
+      section.classList.remove('force-dark-header');
+      wrapper.style.backgroundColor = 'transparent';
+      wrapper.style.backdropFilter = 'none';
+    } else {
+      wrapper?.classList.remove('transparent-on-top');
+      section.classList.add('force-dark-header');
+      wrapper.style.backgroundColor = 'rgba(255,255,255,0.85)';
+      wrapper.style.backdropFilter = 'blur(6px)';
+    }
+
+    lastScroll = y;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateHeader);
+  window.addEventListener('load', updateHeader);
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('resize', updateHeader);
+})();
+</script>
+
+<script>
+(function () {
+  function handleTransparentHeader() {
+    const header = document.querySelector('section.sf-header');
+    if (!header || header.dataset.transparent !== "true") return;
+    const wrapper = header.querySelector('.header__wrapper');
+    const atTop = (window.pageYOffset || document.documentElement.scrollTop) <= 0;
+    const isMobile = window.innerWidth <= 1023;
+
+    if (!wrapper) return;
+
+    if (isMobile) {
+      if (atTop) {
+        wrapper.classList.add('transparent-on-top');
+      } else {
+        wrapper.classList.remove('transparent-on-top');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', handleTransparentHeader);
+  window.addEventListener('load', handleTransparentHeader);
+  window.addEventListener('scroll', handleTransparentHeader, { passive: true });
+  window.addEventListener('resize', handleTransparentHeader);
+})();
+</script>

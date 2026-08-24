@@ -1,0 +1,93 @@
+{%- capture body_classes -%}
+template-{{ template.name | handle }}{% if template.suffix != blank %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}{% if cart.item_count == 0 %} cart-empty{% endif %}
+{%- endcapture -%}
+
+{% liquid
+  assign enable_rtl = settings.enable_rtl
+  assign language_support_rtl = settings.language_support_rtl
+  if enable_rtl and language_support_rtl != blank
+    assign shop_locale = localization.language.iso_code
+    assign language_support_rtl_list = language_support_rtl | split: ','
+    assign is_rtl = language_support_rtl_list | where: shop_locale
+    if is_rtl.size == 0
+      assign enable_rtl = false
+    endif
+  endif
+%}
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}"{% if enable_rtl %} dir="rtl"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.rv_ink | default: '#141414' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  {% if settings.rv_use_preview_font %}<link rel="preload" href="{{ 'rivarie-poppins.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>{% endif %}
+
+  {% render 'SEO' %}
+  {% render 'social-meta-tags' %}
+
+  {% if template.name == 'index' %}{{ 'rivarie-preview.css' | asset_url | stylesheet_tag }}{% endif %}
+  {{ 'rivarie-theme.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    @font-face{
+      font-family:'RivariePoppins';
+      src:url('{{ 'rivarie-poppins.woff2' | asset_url }}') format('woff2');
+      font-display:swap;
+      font-style:normal;
+      font-weight:300 600;
+    }
+    {% unless settings.rv_use_preview_font %}
+      {{ settings.rv_body_font | font_face: font_display: 'swap' }}
+      {{ settings.rv_heading_font | font_face: font_display: 'swap' }}
+    {% endunless %}
+    :root{
+      --rv-ink:{{ settings.rv_ink | default: '#141414' }};
+      --rv-espresso:{{ settings.rv_espresso | default: '#3C2218' }};
+      --rv-navy:var(--rv-ink);
+      --rv-paper:{{ settings.rv_paper }};
+      --rv-mist:{{ settings.rv_mist }};
+      --rv-sand:{{ settings.rv_sand }};
+      --rv-sage:{{ settings.rv_sage }};
+      --rv-max:{{ settings.rv_max_width }}px;
+      --rv-gutter:{{ settings.rv_gutter_desktop }}px;
+      --rv-gutter-mobile:{{ settings.rv_gutter_mobile }}px;
+      --rv-radius:{{ settings.rv_radius }}px;
+      --rv-body-size:{{ settings.rv_body_size }}px;
+      --rv-header-height:62px;
+      --rv-font-family:{% if settings.rv_use_preview_font %}'RivariePoppins',Poppins,'Avenir Next',Arial,sans-serif{% else %}'{{ settings.rv_body_font.family }}',{{ settings.rv_body_font.fallback_families }}{% endif %};
+      --rv-heading-family:{% if settings.rv_use_preview_font %}'RivariePoppins',Poppins,'Avenir Next',Arial,sans-serif{% else %}'{{ settings.rv_heading_font.family }}',{{ settings.rv_heading_font.fallback_families }}{% endif %};
+      --navy:var(--rv-ink);
+      --espresso:var(--rv-espresso);
+      --ink:var(--rv-ink);
+      --paper:var(--rv-paper);
+      --mist:var(--rv-mist);
+      --sand:var(--rv-sand);
+      --sage:var(--rv-sage);
+      --max:var(--rv-max);
+      --prm-max:var(--rv-max);
+      --pad:var(--rv-gutter);
+      --prm-pad:var(--rv-gutter);
+      --lux-radius:var(--rv-radius);
+    }
+  </style>
+  {% render 'custom-code-head' %}
+  {{ content_for_header }}
+</head>
+<body class="{{ body_classes | strip }}{% if customer %} customer-logged-in{% endif %}"{% if template.name == 'product' %} data-product-id="{{ product.id }}"{% endif %}>
+  <a class="rv-skip-link" href="#MainContent">Skip to content</a>
+  {% section 'header' %}
+
+  <main role="main" id="MainContent">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {% render 'custom-code-body' %}
+  {% if template.name == 'index' %}<script src="{{ 'rivarie-preview.js' | asset_url }}" defer></script>{% endif %}
+  <script src="{{ 'rivarie-theme.js' | asset_url }}" defer></script>
+</body>
+</html>

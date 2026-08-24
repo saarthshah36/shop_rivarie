@@ -1,0 +1,124 @@
+{% liquid
+  assign rv_filter_label_lower = filter.label | downcase
+  assign rv_is_color_filter = false
+  assign rv_is_size_filter = false
+
+  if rv_filter_label_lower contains 'color' or rv_filter_label_lower contains 'colour'
+    assign rv_is_color_filter = true
+  endif
+
+  if rv_filter_label_lower contains 'size'
+    assign rv_is_size_filter = true
+  endif
+%}
+
+<details
+  class="rv-filter{% if rv_is_color_filter %} rv-filter--color{% endif %}{% if rv_is_size_filter %} rv-filter--size{% endif %}"
+  {% if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %}open{% endif %}
+>
+  <summary>
+    {{ filter.label | escape }}
+    {% if filter.active_values.size > 0 %}
+      <span>{{ filter.active_values.size }}</span>
+    {% endif %}
+  </summary>
+
+  <div class="rv-filter-panel">
+    {% case filter.type %}
+      {% when 'boolean', 'list' %}
+        {% for value in filter.values %}
+          {% liquid
+            assign rv_filter_swatch = '#D9D9D4'
+            if rv_is_color_filter
+              assign rv_value_key = value.label | handleize
+
+              case rv_value_key
+                when 'black', 'carbon'
+                  assign rv_filter_swatch = '#171717'
+                when 'white', 'morning-mist', 'ivory'
+                  assign rv_filter_swatch = '#FFFFFF'
+                when 'driftwood'
+                  assign rv_filter_swatch = '#4A3B40'
+                when 'coastal-fog'
+                  assign rv_filter_swatch = '#8CA0B3'
+                when 'burgundy'
+                  assign rv_filter_swatch = '#6B1F33'
+                when 'navy', 'navy-blue'
+                  assign rv_filter_swatch = '#33415E'
+                when 'midnight-tide'
+                  assign rv_filter_swatch = '#1B2A4A'
+                when 'evening-mist'
+                  assign rv_filter_swatch = '#57585B'
+                when 'alpine-lake'
+                  assign rv_filter_swatch = '#4F5B6B'
+                when 'pink', 'desert-bloom'
+                  assign rv_filter_swatch = '#F0C9CE'
+                when 'sage', 'sage-green', 'sage-meadow'
+                  assign rv_filter_swatch = '#8D9A7C'
+                when 'brown', 'cedar', 'cedar-bark'
+                  assign rv_filter_swatch = '#654A42'
+                when 'grey', 'gray', 'river-stone'
+                  assign rv_filter_swatch = '#8D8B86'
+              endcase
+            endif
+          %}
+
+          <label class="rv-filter-option{% if rv_is_color_filter %} rv-filter-option--color{% endif %}{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+            <input
+              type="checkbox"
+              name="{{ value.param_name }}"
+              value="{{ value.value }}"
+              {% if value.active %}checked{% endif %}
+              {% if value.count == 0 and value.active == false %}disabled{% endif %}
+            >
+
+            {% if rv_is_color_filter %}
+              <i
+                class="rv-filter-color-dot"
+                aria-hidden="true"
+                {% if value.swatch != blank and value.swatch.image != blank %}
+                  style="background-image:url('{{ value.swatch.image | image_url: width: 64 }}')"
+                {% elsif value.swatch != blank and value.swatch.color != blank %}
+                  style="background-color:rgb({{ value.swatch.color.rgb }})"
+                {% else %}
+                  style="background-color:{{ rv_filter_swatch }}"
+                {% endif %}
+              ></i>
+            {% endif %}
+
+            <span>{{ value.label | escape }}</span>
+            <small>{{ value.count }}</small>
+          </label>
+        {% endfor %}
+
+      {% when 'price_range' %}
+        <div class="rv-price-filter">
+          <label>
+            Min
+            <input
+              name="{{ filter.min_value.param_name }}"
+              type="number"
+              min="0"
+              max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+              value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | replace: ',', '' }}{% endif %}"
+              placeholder="0"
+            >
+          </label>
+
+          <label>
+            Max
+            <input
+              name="{{ filter.max_value.param_name }}"
+              type="number"
+              min="0"
+              max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+              value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | replace: ',', '' }}{% endif %}"
+              placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+            >
+          </label>
+
+          <button type="submit">Apply</button>
+        </div>
+    {% endcase %}
+  </div>
+</details>

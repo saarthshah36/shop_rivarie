@@ -1,0 +1,17 @@
+<section class="rv-wishlist-page" data-rv-wishlist-page>
+  <div class="rv-shell">
+    <div class="rv-wishlist-page-head">
+      <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.text != blank %}<div>{{ section.settings.text }}</div>{% endif %}
+    </div>
+    <div class="rv-wishlist-page-grid" data-rv-wishlist-grid></div>
+    <div class="rv-wishlist-empty" data-rv-wishlist-empty hidden>
+      <p>{{ section.settings.empty_text | escape }}</p>
+      <a href="{{ routes.all_products_collection_url }}">{{ section.settings.empty_button | escape }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"RIVARIE wishlist","settings":[{"type":"text","id":"kicker","label":"Kicker","default":"SAVED FOR LATER"},{"type":"text","id":"heading","label":"Heading","default":"Your Wishlist"},{"type":"richtext","id":"text","label":"Text","default":"<p>Pieces you want to come back to.</p>"},{"type":"text","id":"empty_text","label":"Empty message","default":"Your wishlist is waiting for its first piece."},{"type":"text","id":"empty_button","label":"Empty button","default":"Explore the collection"}],"presets":[{"name":"RIVARIE wishlist"}]}
+{% endschema %}

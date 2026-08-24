@@ -1,0 +1,450 @@
+{% comment %}
+  About Timeline — responsive alternating layout + adjustable typography per item
+{% endcomment %}
+
+<section class="about-timeline"
+  style="
+    --pad-top: {{ section.settings.padding_top }}px;
+    --pad-bot: {{ section.settings.padding_bottom }}px;
+    --text: {{ section.settings.text_color }};
+    --heading: {{ section.settings.heading_color }};
+    --accent: {{ section.settings.accent_color }};
+    --bg: {{ section.settings.background_color }};
+    --year-color: {{ section.settings.year_bg_color }};
+    --year-opacity: {{ section.settings.year_bg_opacity | times: 0.01 }};
+    --item-gap: {{ section.settings.item_gap }}px;
+    --line-h: {{ section.settings.line_height }}px;
+  "
+>
+  <div class="about-timeline__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="about-timeline__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="about-timeline__subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="about-timeline__list">
+      {% for block in section.blocks %}
+        {% assign mod = forloop.index0 | modulo: 2 %}
+        {% if mod == 0 %}
+          {% assign side = 'left' %}
+        {% else %}
+          {% assign side = 'right' %}
+        {% endif %}
+
+        <article class="tl-item tl-item--{{ side }}">
+          <div class="tl-item__year-bg">{{ block.settings.year_bg }}</div>
+
+          <div class="tl-item__inner" style="--title-size: {{ block.settings.title_size }}px; --text-size: {{ block.settings.text_size }}px;">
+            <div class="tl-meta">
+              <span class="tl-meta__year">{{ block.settings.year_label }}</span>
+              <span class="tl-meta__line"></span>
+            </div>
+
+            <div class="tl-body">
+              <h3 class="tl-title">{{ block.settings.title }}</h3>
+              <p class="tl-desc">{{ block.settings.text }}</p>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    .about-timeline {
+      background: var(--bg);
+      padding: var(--pad-top) 0 var(--pad-bot);
+      overflow: hidden;
+    }
+
+    .about-timeline__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .about-timeline__heading {
+      text-align: center;
+      color: var(--heading);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+@media (min-width: 769px) {
+   .about-timeline__heading,
+.about-timeline__subheading {
+  position: relative;
+  top: {{ section.settings.heading_offset }}px;
+}
+
+.about-timeline__subheading {
+  text-align: center;
+  color: var(--text);
+  font-size: 17px;
+  max-width: 700px;
+  margin: 0 auto 100px;
+  line-height: 1.6;
+}
+}
+
+    .about-timeline__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--item-gap);
+    }
+
+    .tl-item {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LARGE YEAR BACKGROUND */
+    .tl-item__year-bg {
+      position: absolute;
+      top: 50%;
+      font-size: clamp(200px, 35vw, 580px);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--year-color);
+      opacity: var(--year-opacity);
+      transform: translateY(-60%);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .tl-item--left .tl-item__year-bg { left: -8%; }
+    .tl-item--right .tl-item__year-bg { right: -8%; }
+
+    /* INNER STRUCTURE */
+    .tl-item__inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+      transition: color 0.3s ease;
+    }
+    .tl-item--left .tl-item__inner { justify-content: flex-start; text-align: left; }
+    .tl-item--right .tl-item__inner { justify-content: flex-end; text-align: left; }
+
+    /* YEAR + LINE */
+    .tl-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    .tl-meta__year {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transform: rotate(-90deg);
+    }
+
+    .tl-meta__line {
+      width: 1px;
+      background: rgba(0,0,0,0.15);
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tl-meta__line::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transition: all 0.5s ease-in-out;
+    }
+
+    /* text content */
+    .tl-body {
+      max-width: 460px;
+      color: var(--text);
+      position: relative;
+    }
+
+    .tl-title {
+      font-size: var(--title-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .tl-desc {
+      font-size: var(--text-size);
+      line-height: 1.8;
+      margin: 0;
+      transition: color 0.3s ease;
+    }
+
+    /* dynamic line height */
+    .tl-item__inner { align-items: stretch; }
+    .tl-meta { justify-content: center; }
+    .tl-meta__line { flex-grow: 1; }
+
+    /* Hover animation */
+    .tl-item__inner:hover .tl-meta__line::after {
+      top: 0;
+    }
+
+    .tl-item__inner:hover .tl-title,
+    .tl-item__inner:hover .tl-desc {
+      color: var(--accent);
+    }
+
+    /* RESPONSIVE */
+   /* RESPONSIVE — improved mobile years visibility */
+@media (max-width: 768px) {
+  .about-timeline__subheading { 
+    margin-bottom: 50px; 
+    font-size: 15px; 
+  }
+
+  .tl-item__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+  }
+
+  /* alternate alignment per side */
+  .tl-item--left .tl-item__inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .tl-item--right .tl-item__inner {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* year + line inline layout */
+  .tl-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+
+  .tl-item--right .tl-meta {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  /* fix hidden year issue */
+  .tl-meta__year {
+    transform: none !important;
+    opacity: 1 !important;
+    display: inline-block !important;
+  }
+
+  .tl-meta__line {
+    width: 50px;
+    height: 1px;
+    flex-grow: 0;
+    background: rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-meta__line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transition: all 0.5s ease;
+  }
+
+  /* hover animation horizontal */
+  .tl-item__inner:hover .tl-meta__line::after {
+    left: 0;
+  }
+
+  .tl-item__year-bg {
+    font-size: 180px;
+    opacity: 0.08;
+  }
+
+  .tl-item--left .tl-item__year-bg {
+    left: -20%;
+  }
+
+  .tl-item--right .tl-item__year-bg {
+    right: -20%;
+  }
+
+  .tl-body {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .tl-item__year-bg { display: none; }
+}
+
+    }
+    /* --- FINAL MOBILE YEAR VISIBILITY FIX --- */
+@media (max-width: 768px) {
+  /* Ensure the year labels are visible and properly aligned */
+  .tl-meta__year {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    position: relative !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: var(--accent) !important;
+    line-height: 1;
+  }
+
+  /* Make sure the tl-meta container doesn’t collapse */
+  .tl-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    flex-shrink: 0 !important;
+    min-height: 20px !important;
+    overflow: visible !important;
+  }
+
+  .tl-item--right .tl-meta {
+    justify-content: flex-end !important;
+  }
+
+  /* Prevent clipping */
+  .tl-item__inner {
+    overflow: visible !important;
+  }
+
+  /* If the line was hiding the year, push it back slightly */
+  .tl-meta__line {
+    z-index: 0 !important;
+  }
+
+  .tl-meta__year {
+    z-index: 1 !important;
+  }
+}
+/* --- FINAL PATCH: Make the large background years visible on mobile --- */
+@media (max-width: 768px) {
+  /* allow background numbers to overflow the section */
+  .about-timeline,
+  .about-timeline__container,
+  .tl-item,
+  .tl-item__inner {
+    overflow: visible !important;
+  }
+
+  /* ensure the background number is rendered and above the background */
+  .tl-item__year-bg {
+    display: block !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    opacity: var(--year-opacity) !important;
+    color: var(--year-color) !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    font-size: clamp(180px, 45vw, 320px) !important;
+    line-height: 1;
+    top: 50% !important;
+    transform: translateY(-55%) !important;
+  }
+
+  /* alternate alignment */
+  .tl-item--left .tl-item__year-bg {
+    left: -15% !important;
+    right: auto !important;
+    text-align: left !important;
+  }
+
+  .tl-item--right .tl-item__year-bg {
+    right: -15% !important;
+    left: auto !important;
+    text-align: right !important;
+  }
+
+  /* guarantee stacking above background but below text */
+  .tl-item__inner,
+  .tl-body,
+  .tl-meta {
+    position: relative;
+    z-index: 2 !important;
+  }
+}
+@media (max-width: 768px) {
+  .tl-item--left .tl-item__inner {
+    align-items: flex-end !important;
+    text-align: right !important;
+  }
+  .tl-item--right .tl-item__inner {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "About Timeline",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Main Heading", "default": "About INAYAH" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec magna risus." },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#000000" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#000000" },
+    { "type": "color", "id": "accent_color", "label": "Accent color (year & line)", "default": "#000000" },
+    { "type": "color", "id": "year_bg_color", "label": "Large year color", "default": "#000000" },
+    { "type": "range", "id": "year_bg_opacity", "min": 1, "max": 15, "step": 1, "unit": "%", "label": "Large year opacity", "default": 5 },
+    { "type": "range", "id": "item_gap", "min": 80, "max": 260, "step": 10, "unit": "px", "label": "Gap between items", "default": 180 },
+    { "type": "range", "id": "line_height", "min": 24, "max": 120, "step": 2, "unit": "px", "label": "Vertical line height (desktop)", "default": 56 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 10, "unit": "px", "label": "Padding top", "default": 100 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 10, "unit": "px", "label": "Padding bottom", "default": 100 },
+    {
+ "type": "range",
+  "id": "heading_offset",
+  "min": -100,
+  "max": 100,
+  "step": 5,
+  "unit": "px",
+  "label": "Heading vertical offset",
+  "default": -40
+}
+  ],
+  "blocks": [
+    {
+      "type": "timeline_item",
+      "name": "Timeline item",
+      "settings": [
+        { "type": "text", "id": "year_bg", "label": "Large Background Year", "default": "2023" },
+        { "type": "text", "id": "year_label", "label": "Small Year Label", "default": "2023" },
+        { "type": "text", "id": "title", "label": "Title", "default": "THE BEGINNING OF OUR JOURNEY" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Suspendisse accumsan orci sit amet urna semper..." },
+        { "type": "range", "id": "title_size", "min": 14, "max": 36, "step": 1, "unit": "px", "label": "Title font size", "default": 18 },
+        { "type": "range", "id": "text_size", "min": 12, "max": 22, "step": 1, "unit": "px", "label": "Text font size", "default": 15 }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "About Timeline", "blocks": [ { "type": "timeline_item" }, { "type": "timeline_item" } ] }
+  ]
+}
+{% endschema %}

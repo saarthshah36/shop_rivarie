@@ -1,0 +1,75 @@
+<section
+  class="xp-craft"
+  id="{{ section.settings.anchor_id | default: 'story' }}"
+  style="height:{{ section.settings.section_height }}vh;background:{{ section.settings.background }};"
+>
+  <div class="xp-craft-sticky">
+    <div class="xp-craft-index">{{ section.settings.index_text | escape }}</div>
+
+    <h2 aria-label="{{ section.settings.accessibility_title | escape }}" class="xp-craft-title">
+      <span>{{ section.settings.line_1 | escape }}</span>
+      <strong>{{ section.settings.word_1 | escape }}</strong><br>
+      <span>{{ section.settings.line_2 | escape }}</span>
+      <strong>{{ section.settings.word_2 | escape }}</strong>
+    </h2>
+
+    <div aria-label="{{ section.settings.media_label | escape }}" class="xp-expand-media">
+      {% if section.settings.video != blank %}
+        {{ section.settings.video | video_tag: loop: true, muted: true, controls: false, playsinline: true, preload: 'none', class: 'xp-expand-gray rv-lazy-video' }}
+      {% else %}
+        <video class="xp-expand-gray rv-lazy-video" loop muted playsinline preload="none" src="{{ 'rivarie-material.mp4' | asset_url }}"></video>
+      {% endif %}
+
+      <div class="xp-color-mask">
+        {% if section.settings.video != blank %}
+          {{ section.settings.video | video_tag: loop: true, muted: true, controls: false, playsinline: true, preload: 'none', class: 'xp-expand-color rv-lazy-video' }}
+        {% else %}
+          <video class="xp-expand-color rv-lazy-video" loop muted playsinline preload="none" src="{{ 'rivarie-material.mp4' | asset_url }}"></video>
+        {% endif %}
+      </div>
+
+      <div class="xp-divider"></div>
+      <div class="xp-film-meta">
+        <span>{{ section.settings.meta_left | escape }}</span>
+        <span>{{ section.settings.meta_right | escape }}</span>
+      </div>
+      <div class="xp-film-line">{{ section.settings.film_line }}</div>
+    </div>
+
+    {% if section.settings.show_scroll_hint %}
+      <div class="xp-scroll-hint">{{ section.settings.scroll_hint | escape }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .xp-craft{height:{{ section.settings.section_height_mobile }}vh !important;}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE material",
+  "settings": [
+    {"type":"text","id":"anchor_id","label":"Section anchor","default":"story"},
+    {"type":"text","id":"index_text","label":"Index","default":"01 / MATERIAL INTELLIGENCE"},
+    {"type":"text","id":"line_1","label":"Title line 1","default":"where"},
+    {"type":"text","id":"word_1","label":"Title emphasis 1","default":"PERFORMANCE"},
+    {"type":"text","id":"line_2","label":"Title line 2","default":"meets"},
+    {"type":"text","id":"word_2","label":"Title emphasis 2","default":"SOFTNESS"},
+    {"type":"text","id":"accessibility_title","label":"Accessibility title","default":"Where performance meets softness"},
+    {"type":"video","id":"video","label":"Movement video","info":"Leave blank to use the preview video."},
+    {"type":"text","id":"media_label","label":"Media accessibility label","default":"RIVARIE movement film"},
+    {"type":"text","id":"meta_left","label":"Film meta left","default":"RIVARIE / SS26"},
+    {"type":"text","id":"meta_right","label":"Film meta right","default":"Performance that disappears on the body."},
+    {"type":"html","id":"film_line","label":"Film line","default":"<em>From</em> STUDIO, <em>to</em> STREET, <em>to</em> EVERYDAY."},
+    {"type":"checkbox","id":"show_scroll_hint","label":"Show scroll hint","default":true},
+    {"type":"text","id":"scroll_hint","label":"Scroll hint","default":"SCROLL TO EXPAND ↓"},
+    {"type":"color","id":"background","label":"Background","default":"#F4F2ED"},
+    {"type":"range","id":"section_height","min":110,"max":180,"step":1,"unit":"vh","label":"Desktop scroll length","default":132},
+    {"type":"range","id":"section_height_mobile","min":105,"max":160,"step":1,"unit":"vh","label":"Mobile scroll length","default":120}
+  ],
+  "presets":[{"name":"RIVARIE material"}]
+}
+{% endschema %}

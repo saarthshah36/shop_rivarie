@@ -1,0 +1,271 @@
+{% comment %}
+  RIVARIE direct search template.
+  Deliberately implemented as the actual search route so Shopify cannot
+  fall back to the legacy list-style search output.
+{% endcomment %}
+
+<section class="rv-collection rv-search rv-search-collection rv-search-direct" style="--rv-columns:4">
+  <header class="rv-editorial-head rv-search-head">
+    <div class="rv-shell rv-search-head__inner">
+      {% if search.performed and search.terms != blank %}
+        <h1>Search results</h1>
+        <p class="rv-search-summary">
+          {{ search.results_count }} result{% unless search.results_count == 1 %}s{% endunless %}
+          for “{{ search.terms | escape }}”
+        </p>
+      {% else %}
+        <h1>Search</h1>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="rv-collection-controls rv-search-shell">
+    <form
+      action="{{ routes.search_url }}"
+      method="get"
+      role="search"
+      class="rv-search-form"
+      data-rv-search-page-form
+    >
+      <input
+        id="RivarieSearchPageInput"
+        type="search"
+        aria-label="Search products"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="Search products"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        data-rv-search-page-input
+      >
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[unavailable_products]" value="last">
+      <button type="submit">
+        <span>Search</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.75" cy="10.75" r="6.25" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    {% if search.performed and search.terms != blank and search.filters.size > 0 %}
+      <form class="rv-search-filters" action="{{ routes.search_url }}" method="get" data-rv-search-filters>
+        <input type="hidden" name="q" value="{{ search.terms | escape }}">
+        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="options[unavailable_products]" value="last">
+
+        <div class="rv-filter-row">
+          <span class="rv-filter-row__title">Filter by</span>
+          <div class="rv-filters">
+            {% for filter in search.filters %}
+              {% assign rv_filter_name = filter.label | downcase %}
+              {% if rv_filter_name contains 'color' or rv_filter_name contains 'colour' or rv_filter_name contains 'size' %}
+                {% render 'rivarie-collection-filter', filter: filter %}
+              {% endif %}
+            {% endfor %}
+            {% for filter in search.filters %}
+              {% assign rv_filter_name = filter.label | downcase %}
+              {% unless rv_filter_name contains 'color' or rv_filter_name contains 'colour' or rv_filter_name contains 'size' %}
+                {% render 'rivarie-collection-filter', filter: filter %}
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% assign rv_has_active_filters = false %}
+        {% for filter in search.filters %}
+          {% if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %}
+            {% assign rv_has_active_filters = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if rv_has_active_filters %}
+          <div class="rv-active-filters">
+            {% for filter in search.filters %}
+              {% for value in filter.active_values %}
+                <a href="{{ value.url_to_remove }}">{{ value.label | escape }} ×</a>
+              {% endfor %}
+              {% if filter.min_value.value != nil or filter.max_value.value != nil %}
+                <a href="{{ filter.url_to_remove }}">
+                  {{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }} ×
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </form>
+    {% endif %}
+  </div>
+
+  {% if search.performed and search.terms != blank %}
+    {% paginate search.results by 24 %}
+      <div class="rv-collection-grid rv-search-results rv-shell" aria-live="polite">
+        {% if search.results_count > 0 %}
+          <div class="rv-product-grid">
+            {% for item in search.results %}
+              {% if item.object_type == 'product' %}
+                {% render 'rivarie-product-card', product: item, search_mode: true %}
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if paginate.pages > 1 %}
+            <nav class="rv-pagination" aria-label="Search pagination">
+              {% if paginate.previous %}<a href="{{ paginate.previous.url }}" aria-label="Previous page">←</a>{% endif %}
+              {% for part in paginate.parts %}
+                {% if part.is_link %}
+                  <a href="{{ part.url }}">{{ part.title }}</a>
+                {% else %}
+                  <span{% if part.title == paginate.current_page %} class="current"{% endif %}>{{ part.title }}</span>
+                {% endif %}
+              {% endfor %}
+              {% if paginate.next %}<a href="{{ paginate.next.url }}" aria-label="Next page">→</a>{% endif %}
+            </nav>
+          {% endif %}
+        {% else %}
+          <div class="rv-search-empty">
+            <h2>No results found</h2>
+            <p>Try a different product name, color or category.</p>
+            <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endpaginate %}
+  {% endif %}
+</section>
+
+<style>
+  /* Search route intentionally mirrors the collection page. */
+  .rv-search-direct{
+    background:#fff;
+    padding-bottom:84px;
+  }
+
+  .rv-search-direct .rv-search-head{
+    padding:12px 0 4px!important;
+    margin:0!important;
+  }
+
+  .rv-search-direct .rv-search-head h1{
+    margin:0 0 4px!important;
+    font-size:clamp(34px,3.6vw,56px)!important;
+    line-height:1!important;
+    letter-spacing:-.035em!important;
+  }
+
+  .rv-search-direct .rv-search-summary{
+    margin:0!important;
+    color:#6d7076!important;
+    font-size:11px!important;
+  }
+
+  .rv-search-direct .rv-search-shell{
+    width:min(var(--rv-max,1600px),calc(100% - (var(--rv-gutter,32px) * 2)))!important;
+    max-width:var(--rv-max,1600px)!important;
+    margin:0 auto!important;
+  }
+
+  .rv-search-direct .rv-search-form{
+    width:100%!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    margin:5px 0 7px!important;
+    border:0!important;
+    border-bottom:1px solid #141414!important;
+  }
+
+  .rv-search-direct .rv-search-form input{
+    min-width:0!important;
+    padding:10px 0 11px!important;
+    border:0!important;
+    outline:0!important;
+    background:transparent!important;
+    font-family:'Poppins',Arial,sans-serif!important;
+    font-size:14px!important;
+  }
+
+  .rv-search-direct .rv-search-form button{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    padding:0 0 0 16px!important;
+    border:0!important;
+    background:transparent!important;
+    cursor:pointer!important;
+    font-size:10px!important;
+  }
+
+  .rv-search-direct .rv-search-form button svg{width:18px!important;height:18px!important;}
+
+  .rv-search-direct .rv-filter-row{
+    margin:0!important;
+    padding:7px 0 8px!important;
+    border-bottom:1px solid rgba(20,20,20,.12)!important;
+  }
+
+  .rv-search-direct .rv-search-results{
+    width:min(var(--rv-max,1600px),calc(100% - (var(--rv-gutter,32px) * 2)))!important;
+    max-width:var(--rv-max,1600px)!important;
+    margin:12px auto 0!important;
+  }
+
+  .rv-search-direct .rv-product-grid{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:22px 12px!important;
+    align-items:start!important;
+  }
+
+  .rv-search-direct .rv-card{
+    width:100%!important;
+    min-width:0!important;
+  }
+
+  .rv-search-direct .rv-card-media,
+  .rv-search-direct .rv-card-media-link{
+    border-radius:16px!important;
+    overflow:hidden!important;
+    background:#F2F1EC!important;
+  }
+
+  .rv-search-direct .rv-card-media-link{
+    display:block!important;
+    aspect-ratio:1 / 1.08!important;
+  }
+
+  .rv-search-direct .rv-card-image{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+
+  .rv-search-direct .rv-card-meta{
+    padding-top:9px!important;
+  }
+
+  .rv-search-direct .rv-card-quick{
+    display:block!important;
+    z-index:8!important;
+  }
+
+  @media(max-width:1100px){
+    .rv-search-direct .rv-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  }
+
+  @media(max-width:767px){
+    .rv-search-direct .rv-search-shell,
+    .rv-search-direct .rv-search-results{
+      width:calc(100% - (var(--rv-gutter-mobile,16px) * 2))!important;
+    }
+    .rv-search-direct .rv-product-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:18px 8px!important;
+    }
+    .rv-search-direct .rv-card-media-link{aspect-ratio:4 / 5!important;}
+  }
+</style>

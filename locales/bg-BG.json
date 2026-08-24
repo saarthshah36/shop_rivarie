@@ -1,0 +1,980 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "video": {
+      "close": "",
+      "pause": "",
+      "resume": "",
+      "play": ""
+    },
+    "collection_template": {
+      "apply": "",
+      "clear": "",
+      "clear_all": "",
+      "empty": "",
+      "from": "",
+      "filter_and_sort": "Филтър",
+      "filter_by_label": "Филтър:",
+      "filter_button": "Филтър",
+      "filters_selected": {
+        "one": "",
+        "other": ""
+      },
+      "max_price": "",
+      "product_count": {
+        "one": "",
+        "other": ""
+      },
+      "product_count_simple": {
+        "one": "",
+        "other": ""
+      },
+      "reset": "",
+      "sort_button": "",
+      "sort_by_label": "",
+      "title": "",
+      "to": "",
+      "use_fewer_filters_html": ""
+    }
+  },
+  "general": {
+    "404": {
+      "title": "",
+      "button": "Върни се обратно",
+      "subtext": "Страницата не е намерена!"
+    },
+    "accessibility": {
+      "skip_to_content": "",
+      "close_modal": "Затвори",
+      "unit_price_separator": "",
+      "error": "",
+      "link_messages": {
+        "new_window": "",
+        "external": "",
+        "new_window_and_external": ""
+      },
+      "refresh_page": "",
+      "selection_help": ""
+    },
+    "meta": {
+      "tags": "",
+      "page": ""
+    },
+    "time": {
+      "days": "",
+      "hrs": "",
+      "hours": "",
+      "mins": "",
+      "minutes": "",
+      "secs": "",
+      "seconds": ""
+    },
+    "breadcrumbs": {
+      "home": "",
+      "home_link_title": ""
+    },
+    "password_page": {
+      "opening_soon": "",
+      "spread_the_word": "",
+      "login_form_heading": "",
+      "login_form_password_label": "",
+      "login_form_password_placeholder": "",
+      "login_form_submit": "",
+      "signup_form_heading": "",
+      "signup_form_email_label": "",
+      "signup_form_email_placeholder": "",
+      "signup_form_submit": "",
+      "signup_form_success": "",
+      "admin_link_html": "",
+      "password_link": "",
+      "powered_by_shopify_html": ""
+    },
+    "social": {
+      "share_on_facebook": "",
+      "share_on_twitter": "",
+      "share_on_pinterest": "",
+      "alt_text": {
+        "share_on_facebook": "",
+        "share_on_twitter": "",
+        "share_on_pinterest": ""
+      }
+    },
+    "search": {
+      "title": "",
+      "placeholder": "",
+      "placeholder_short": "",
+      "popular_searches": "",
+      "results_for": "",
+      "more_results": "",
+      "submit": "",
+      "heading": {
+        "one": "Резултати: \"{{ terms }}\"",
+        "other": "Резултати: \"{{ terms }}\""
+      },
+      "results_with_count": {
+        "one": "Намерени {{ count }} резултата за \"{{ terms }}\"",
+        "other": "Намерени {{ count }} резултата за \"{{ terms }}\""
+      },
+      "no_results": "",
+      "no_results_html": ""
+    },
+    "newsletter_form": {
+      "newsletter_email": "Абонирай се!",
+      "email_placeholder": "Имейл",
+      "confirmation": "Благодарим!",
+      "submit": "Абонирай се!"
+    },
+    "payment": {
+      "options": "Начини на плащане"
+    },
+    "notifications": {
+      "item_added": "Продуктът е успешно добавен в количката",
+      "required_field": "Моля попълнете полетата (*) преди да добавите в количката!"
+    },
+    "foxkit": {
+      "add": "Добави",
+      "show_more": "Покажи повече",
+      "show_less": "Покажи по-малко"
+    }
+  },
+  "blogs": {
+    "general": {
+      "author_by_html": "",
+      "on": "",
+      "comment": "",
+      "no_article": ""
+    },
+    "article": {
+      "by_author": "",
+      "posted_in": "",
+      "tags": "",
+      "share": "",
+      "read_more": "",
+      "back_to_blog": "",
+      "title_result": "Филтрирай по:",
+      "related_title": "",
+      "next_post": "",
+      "previous_post": ""
+    },
+    "fields": {
+      "name": "",
+      "email": "",
+      "message": ""
+    },
+    "comments": {
+      "title": "",
+      "sub_title": "",
+      "name": "",
+      "email": "",
+      "message": "",
+      "post": "",
+      "website": "",
+      "reply": "",
+      "at_time": "",
+      "moderated": "",
+      "success_moderated": "",
+      "success": "",
+      "comments_with_count": {
+        "one": "",
+        "other": ""
+      }
+    }
+  },
+  "sidebar": {
+    "filtres_title": "",
+    "back": "",
+    "clear_all": "",
+    "text_remove_parameter": "",
+    "empty_search_parameter_html": ""
+  },
+  "cart": {
+    "form": {
+      "name": "Име",
+      "email": "Имейл",
+      "phone": "Телефон",
+      "message": "Съобщение",
+      "send": "Изпрати",
+      "post_success": "Благодарим ви, че се свързахте с нас! Ще ви отговорим възможно най-бързо!"
+    },
+    "general": {
+      "title": "Количка",
+      "summary": "Всичко",
+      "remove": "Премахни",
+      "note": "",
+      "drawer_note": "",
+      "add_note": "",
+      "drawer_gift": "",
+      "shipping": "Доставка",
+      "drawer_coupon": "Код за отстъпка",
+      "subtotal": "Общо",
+      "taxes_and_shipping_at_checkout": "",
+      "taxes_and_shipping_policy_at_checkout_html": "",
+      "taxes_included_but_shipping_at_checkout": "",
+      "taxes_included_and_shipping_policy_html": "",
+      "update": "Обнови Количка",
+      "enter_discount_code": "Въведи код за отстъпка",
+      "instruction_for_seller": "",
+      "checkout": "Поръчай",
+      "viewcart": "Виж Количка",
+      "empty": "Количката е празна",
+      "cookies_required": "",
+      "continue_browsing_html": "",
+      "continue_shopping": "Продължи Пазаруването",
+      "item_quantity": "Количество",
+      "savings": "Спестявате",
+      "coupon_title": "Добави Код За Отстъпка",
+      "gift_title": "",
+      "estimate_shipping_title": "",
+      "estimate_shipping_button": "",
+      "note_title": "",
+      "cancel": "Откажи",
+      "save": "Запази",
+      "zipcode_validate": "",
+      "shipping_rates_result": "",
+      "no_found_shipping_rate": "",
+      "recommend_title": "Ще Харесате Също"
+    },
+    "label": {
+      "product": "Продукт",
+      "price": "Цена",
+      "quantity": "Количество",
+      "qty": "Кол.",
+      "total": "Общо",
+      "discounted_price": "Намалена Цена",
+      "original_price": "Цена",
+      "regular_total": "Общо",
+      "discounted_total": "С Отстъпка",
+      "product_details": "Детайли"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "",
+      "link_title": "",
+      "collection_items": ""
+    },
+    "sidebar": {
+      "filtres_title": "Филтър",
+      "back": "",
+      "filter_by": "Филтрирай по:",
+      "clear_all": "",
+      "text_remove_parameter": "",
+      "empty_search_parameter_html": ""
+    },
+    "toolbar": {
+      "filter": "Филтър",
+      "sort_by_title": "",
+      "grid_amount_title": "",
+      "items": "",
+      "button_show_more": "",
+      "button_show_more_disabled": "",
+      "all": "",
+      "show_filter": "Филтър",
+      "view_layout": "",
+      "view_list": "",
+      "grid_2cloumns": "",
+      "grid_3cloumns": "",
+      "grid_4cloumns": "",
+      "grid_5cloumns": ""
+    },
+    "sorting": {
+      "title": "",
+      "featured": "",
+      "best_selling": "",
+      "az": "",
+      "za": "",
+      "price_ascending": "",
+      "price_descending": "",
+      "date_ascending": "",
+      "date_descending": ""
+    },
+    "paginate": {
+      "load_more": ""
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Име",
+      "email": "Имейл",
+      "phone": "Телефон",
+      "message": "Съобщение",
+      "send": "Изпрати",
+      "post_success": "Благодарим ви, че се свързахте с нас! Ще ви отговорим възможно най-бързо!",
+      "save_infor_message": "Запази информация"
+    },
+    "ask-form": {
+      "heading": "Имаш въпрос?",
+      "name": "Име",
+      "email": "Имейл",
+      "phone": "Телефон",
+      "message": "Съобщение",
+      "required-fields": "Задължителни полета",
+      "send": "Изпрати",
+      "post_success": "Благодарим ви, че се свързахте с нас! Ще ви отговорим възможно най-бързо!"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Моят Профил",
+      "page_title": "Профил",
+      "dashboard": "",
+      "addresses": "Адреси",
+      "wishlist": "Любими",
+      "log_out": "Излез",
+      "details": "Детайли",
+      "name": "Име",
+      "email": "Имейл",
+      "view_addresses": "Виж Адреси",
+      "return": ""
+    },
+    "activate_account": {
+      "title": "Активирай профил",
+      "subtext": "Създай парола за да активираш профила.",
+      "password": "Парола",
+      "password_confirm": "Потвърди паролата",
+      "submit": "Активирай",
+      "cancel": "Отказ"
+    },
+    "addresses": {
+      "title": "Твоя Адрес",
+      "your_addresses": "",
+      "default": "",
+      "add_new": "Добави нов адресс",
+      "edit_address": "",
+      "name": "Име",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "company": "",
+      "address1": "Адрес",
+      "address2": "",
+      "city": "Град",
+      "country": "Държава",
+      "province": "",
+      "zip": "Пощенски код",
+      "phone": "Телефон",
+      "set_default": "",
+      "add": "",
+      "update": "",
+      "cancel": "",
+      "edit": "",
+      "delete": "",
+      "delete_confirm": ""
+    },
+    "login": {
+      "title": "Влез",
+      "email": "Имейл",
+      "password": "Парола",
+      "forgot_password": "Забравена парола?",
+      "sign_in": "Влез",
+      "sign_out": "Излез",
+      "new_customer": "Нов Клиент",
+      "register": "Регистрирай се",
+      "cancel": "Върни се към магазина",
+      "guest_title": "Продължи като гост",
+      "guest_continue": "Продължи"
+    },
+    "orders": {
+      "title": "",
+      "order_number": "",
+      "date": "",
+      "payment_status": "",
+      "fulfillment_status": "",
+      "total": "",
+      "make_your_first_order": "",
+      "none": ""
+    },
+    "order": {
+      "title": "",
+      "date": "",
+      "cancelled": "",
+      "cancelled_reason": "",
+      "billing_address": "",
+      "fulfilled_at_html": "",
+      "payment_status": "",
+      "shipping_address": "",
+      "fulfillment_status": "",
+      "discounts": "",
+      "shipping": "",
+      "tax": "",
+      "product": "",
+      "sku": "",
+      "price": "",
+      "quantity": "",
+      "total": "",
+      "fulfilled_at": "",
+      "track_shipment": "",
+      "tracking_url": "",
+      "tracking_company": "",
+      "tracking_number": "",
+      "subtotal": "",
+      "discount": ""
+    },
+    "recover_password": {
+      "title": "Възстановяване на парола",
+      "email": "Имейл",
+      "submit": "",
+      "cancel": "",
+      "subtext": "",
+      "success": ""
+    },
+    "reset_password": {
+      "title": "",
+      "subtext": "",
+      "password": "",
+      "password_confirm": "",
+      "submit": ""
+    },
+    "register": {
+      "title": "Регистрирай се",
+      "description": "Регистрирай се и получи ексклузивни кодове за отстъпка, както и последните новини и актуални предложения",
+      "first_name": "Име",
+      "last_name": "Фамилия",
+      "email": "Имейл",
+      "password": "Парола",
+      "submit": "Създай",
+      "cancel": "Обратно към магазина"
+    }
+  },
+  "homepage": {
+    "onboarding": {
+      "blog_title": "",
+      "blog_excerpt": "",
+      "blog_author": "",
+      "product_title": "",
+      "product_description": "",
+      "collection_title": "",
+      "no_content": "",
+      "blog_readmore": ""
+    }
+  },
+  "layout": {
+    "back_to_shopping": "",
+    "back": "",
+    "wishlist": {
+      "title": "Любими",
+      "no_products": ""
+    },
+    "compare": {
+      "title": "",
+      "no_products": ""
+    },
+    "cart": {
+      "title": "Количка",
+      "items_count": {
+        "one": " ",
+        "other": " "
+      }
+    },
+    "customer": {
+      "account": "Акаунт",
+      "logged_in_as_html": "",
+      "log_out": "Излез",
+      "log_in": "Влез",
+      "create_account": "Създай акаунт"
+    },
+    "footer": {
+      "social_platform": "",
+      "copyright": "",
+      "payment_methods": "",
+      "mobile_menu": {
+        "home": "",
+        "wishlist": "",
+        "compare": "",
+        "account": ""
+      }
+    }
+  },
+  "pages": {
+    "find_a_store": ""
+  },
+  "products": {
+    "product": {
+      "regular_price": "Цена",
+      "sold_out": "Продадено",
+      "availability": "",
+      "brand": "",
+      "colors": "Цветове",
+      "in_stock": "Налично",
+      "out_of_stock": "Изчерпано",
+      "unavailable": "Неналично",
+      "on_sale": "Намаление",
+      "on_sale_from_html": "",
+      "from_text_html": "",
+      "quantity": "Брой",
+      "add_to_cart": "Добави в количка",
+      "add_to_wishlist": "Добави в любими",
+      "remove_from_wishlist": "Премахни от любими",
+      "add_to_compare": "Сравни",
+      "add_a_question": "Задай въпрос",
+      "remove_from_compare": "",
+      "quick_add": "Добави в количка",
+      "zoom_in": "",
+      "quick_view": "",
+      "show_options": "Покажи опции",
+      "collection": "Колекция",
+      "decrease_quantity": "",
+      "decrease_quantity_instant": "",
+      "increase_quantity": "",
+      "increase_quantity_instant": "",
+      "include_taxes": "",
+      "item_added_to_cart": {
+        "single": "",
+        "multi": ""
+      },
+      "quantity_indicator": {
+        "single": "",
+        "multi": ""
+      },
+      "preorder": "",
+      "product_quantity": "",
+      "product_quantity_instant": "",
+      "product_added_to_cart_title": "",
+      "product_updated_cart": "",
+      "product_removed_cart": "",
+      "product_recommendation_heading": "",
+      "product_details_table_heading": "",
+      "product_reviews_heading": "",
+      "quantity_minimum_message": "",
+      "not_enough_items_message": "",
+      "sale_price": "",
+      "see_more_options": "",
+      "sold_out_items_message": "",
+      "shipping_policy_html": "",
+      "view_details": "",
+      "vendor": "",
+      "type": "",
+      "sku": "",
+      "collections": "",
+      "no_collections": "",
+      "social_share": "",
+      "copy_link": "",
+      "unit_price_label": "",
+      "size_guide": "",
+      "estimation_text": "",
+      "save_html": "",
+      "recently_viewed_products": "Последно Разглеждани",
+      "select_options": "БЪРЗ ПРЕГЛЕД",
+      "sold": "",
+      "available": "",
+      "saving_html": "",
+      "xr_button": "",
+      "xr_button_label": ""
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "",
+      "subtext": "",
+      "gift_card_code": "",
+      "shop_link": "",
+      "remaining_html": "",
+      "add_to_apple_wallet": "",
+      "qr_image_alt": "",
+      "copy_code": "",
+      "expired": "",
+      "copy_code_success": "",
+      "print_gift_card": ""
+    }
+  },
+  "date_formats": {
+    "month_day_year": ""
+  },
+  "accessibility": {
+    "link_messages": {
+      "new_window": ""
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Regular price",
+        "sold_out": "Sold out",
+        "unavailable": "Unavailable",
+        "on_sale": "Sale",
+        "quantity": "Quantity",
+        "add_to_cart": "Добави в количка",
+        "back_to_collection": "Back to {{ title }}",
+        "view_details": "View details"
+      }
+    },
+    "article": {
+      "tags": "Tags:",
+      "all_topics": "All topics",
+      "by_author": "by {{ author }}",
+      "posted_in": "Posted in",
+      "read_more": "Read more",
+      "back_to_blog": "Back to {{ title }}"
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "moderated": "Please note, comments must be approved before they are published",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "success": "Your comment was posted successfully! Thank you!",
+      "comments_with_count": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Enter store using password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "We will send you an email right before we open!",
+      "password_link": "Enter using password"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "order_summary": {
+        "vat_label_html": " "
+      },
+      "general": {
+        "cart": "Количка"
+      },
+      "contact": {
+        "first_name_label": "Име",
+        "last_name_label": "Фамилия",
+        "address1_label": "Личен адрес или адрес на офис на Еконт"
+      },
+      "shop_policies": {
+        "subscription_policy": " "
+      }
+    }
+  },
+  "smind": {
+    "general": {
+      "view_all": "View all",
+      "load_more": "Load more",
+      "verified_buyer": "Verified buyer",
+      "show_more": "Show more",
+      "search": "Search",
+      "recent_searches": "Recent searches",
+      "popular_searches": "Popular searches",
+      "popular_items": "Popular items",
+      "suggestions": "Suggestions",
+      "products": "Products",
+      "pages": "Pages",
+      "search_for": "Search for “{{ terms }}”",
+      "cart_is_empty": "Your cart is empty",
+      "continue_shopping": "Continue shopping",
+      "cart": "Cart",
+      "estimated_total": "Estimated total",
+      "checkout": "Check out",
+      "view_cart": "View cart",
+      "view_product": "View product",
+      "on": "On",
+      "by": "By",
+      "view_more": "View more"
+    },
+    "collection": {
+      "clear_all": "Clear all",
+      "to": "To",
+      "sort_by": "Sort by:",
+      "product_count": {
+        "one": "{{ product_count }} product found",
+        "other": "{{ product_count }} products found"
+      },
+      "load_more": "Load more"
+    },
+    "search": {
+      "results_count": {
+        "one": "Found {{ count }} result for \"{{ terms }}\"",
+        "other": "Found {{ count }} results for \"{{ terms }}\""
+      },
+      "sort_by": "Sort by:",
+      "no_results": "No results could be found. Please try again with a different query.",
+      "blog": "Blog",
+      "page": "Page"
+    },
+    "article": {
+      "next_post": "Next",
+      "previous_post": "Previous",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_form_title": "Leave a comment",
+      "comment_form_description": "Your email address will not be published",
+      "moderated": "Please note, comments need to be approved before they are published.",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "error": "Error: An issue has occurred!",
+      "success": "Your comment was posted successfully! Thank you!",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated."
+    },
+    "form": {
+      "text_button_subscribe": "Subscribe",
+      "text_button_copy": "Copy",
+      "text_copy_discount": "Copy Discount",
+      "text_copied_discount": "Copied Discount",
+      "text_button_send_message": "Send message",
+      "label_name": "Name",
+      "label_message": "Message",
+      "placeholder_email": "Enter your email",
+      "placeholder_email_password": "Your email",
+      "field_required": "{{ field }} is required",
+      "field_invalid": "{{ field }} is invalid",
+      "form_error": "An error occurred, please check the information and resubmit.",
+      "form_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "form_email_success": "Thanks for subscribing",
+      "label_email": "Email",
+      "label_password": "Password",
+      "log_in": "Login",
+      "forgot_password": "Forgot your password?",
+      "sign_in": "Sign in",
+      "dont_have_account": "Don't have account?",
+      "sign_up": "Sign up",
+      "reset_your_password": "Reset your password",
+      "reset_your_password_msg": "We will send you an email to reset your password",
+      "submit": "Submit",
+      "recover_password_success": "We've sent you an email with a link to update your password.",
+      "recover_password_err": "No account found with that email.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "create_account": "Create account"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "buy_now": "Buy it now",
+      "quantity": "Quantity",
+      "product_type": "Product type",
+      "vendor": "Vendor",
+      "collections": "Collections",
+      "tags": "Tags",
+      "send_as_gift": "I want to send this as a gift",
+      "max_textarea": "200 characters max",
+      "send_on": "Send on(optional)",
+      "in_cart": "in cart",
+      "item_in_cart": "{{ cart_qty }} in cart",
+      "all": "All",
+      "one_item_al_added_cart": "item is already added to cart!",
+      "many_items_al_added_cart": "items are already added to cart!",
+      "one_item_in_cart": "item is in cart!",
+      "many_items_in_cart": "items are in cart!",
+      "cant_add_more": "You can't add more",
+      "to_the_cart": "to the cart",
+      "cart_added": "Cart added",
+      "cart_failed": "Add cart failed",
+      "sold_out": "Sold out",
+      "sale": "Sale {{ sale_percent }}",
+      "saleText": "Sale",
+      "no_products": "No products",
+      "from_price_html": "From {{ price }}",
+      "unit_price": "Unit price",
+      "unit_price_separator": "per",
+      "select_options": "Select options",
+      "total_price_product_bundle": "Total price",
+      "add_item_to_cart_product_bundle_html": "Add (<span class='item-bunble-selected'></span>) items to cart",
+      "add_all_item_to_cart_product_bundle_html": "Add all items to cart",
+      "this_item": "This item"
+    },
+    "cart": {
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout",
+      "taxes_included_but_shipping_at_checkout": "Tax included and shipping and discounts calculated at checkout",
+      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">shipping</a> and discounts calculated at checkout.",
+      "taxes_and_shipping_at_checkout": "Taxes, discounts and shipping calculated at checkout",
+      "save": "Save",
+      "cancel": "Cancel",
+      "note_empty": "Note field is required",
+      "note_error": "An error occurred, please check the information and resubmit",
+      "product_lable": "Product",
+      "quantity_label": "Quantity",
+      "total_label": "Total",
+      "title_cart_is_empty": "Your cart is empty",
+      "subtitle_cart_is_empty": "Your cart is currently empty. Discover exciting products on our Shop page",
+      "back_to_shopping": "Back to shopping",
+      "empty": "Your cart is empty",
+      "title_page": "Your cart",
+      "continue_shopping": "Continue shopping",
+      "empty_text": "Your cart is currently empty. Discover exciting products on our Shop page",
+      "login": {
+        "title": "Have an account?",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
+      },
+      "quantity": {
+        "decrease": "Decrease quantity for",
+        "increase": "Increase quantity for",
+        "input": "Quantity for"
+      },
+      "product": {
+        "price": {
+          "regular_price": "Regular price",
+          "sale_price": "Sale price",
+          "unit_price": "Sale price"
+        }
+      },
+      "add_order_note": "Add order note",
+      "estimated_total": "Estimated total",
+      "estimated_shipping": "Estimate shipping",
+      "tax_discount_shipping": "Taxes, discounts and shipping calculated at checkout",
+      "remove_title": "Remove {{ title }}",
+      "shipping_estimator": {
+        "title": "Estimate Shipping",
+        "country": "Country",
+        "choose_country": "Choose Country",
+        "province": "Province",
+        "choose_province": "Choose Province",
+        "zip_code": "Enter a ZIP code",
+        "estimate": "Estimate",
+        "multiple_rates": "We found several shipping rates available for your address:",
+        "one_rate": "There are several shipping rates for your address:",
+        "no_rates": "There are no shipping rates for your address.",
+        "errors": "There are some errors:",
+        "free": "FREE"
+      }
+    },
+    "account": {
+      "dashboard": "Dashboard",
+      "address": "Address",
+      "wishlist": "Wishlist",
+      "compare": "Compare",
+      "log_out": "Log out",
+      "order_history": "Order history",
+      "order_title": "Order",
+      "order_date": "Date",
+      "order_payment_status": "Payment status",
+      "order_fulfil": "Fulfillment status",
+      "order_total": "Total",
+      "account_address": "Account details",
+      "default_address": "default address",
+      "order_page": {
+        "title": "Order {{ name }}",
+        "date_html": "Placed on {{ date }}",
+        "cancelled_html": "Order Cancelled on {{ date }}",
+        "cancelled_reason": "Reason: {{ reason }}",
+        "billing_address": "Billing Address",
+        "payment_status": "Payment Status",
+        "shipping_address": "Shipping Address",
+        "fulfillment_status": "Fulfillment Status",
+        "discount": "Discount",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "product": "Product",
+        "sku": "SKU",
+        "price": "Price",
+        "quantity": "Quantity",
+        "total": "Total",
+        "total_refunded": "Refunded",
+        "fulfilled_at_html": "Fulfilled {{ date }}",
+        "track_shipment": "Track shipment",
+        "tracking_url": "Tracking link",
+        "tracking_company": "Carrier",
+        "tracking_number": "Tracking number",
+        "subtotal": "Subtotal",
+        "total_duties": "Duties"
+      },
+      "addresses": {
+        "title1": "Your address",
+        "title2": "Your addresses",
+        "default": "default adderss",
+        "add_new": "Add a new address",
+        "edit_address": "Edit address",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "company": "Company",
+        "address1": "Address 1",
+        "address2": "Address 2",
+        "city": "City",
+        "country": "Country/region",
+        "province": "Province",
+        "zip": "Postal/ZIP code",
+        "phone": "Phone",
+        "set_default": "Set as default address",
+        "add": "Add address",
+        "update": "Update address",
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "delete": "Delete",
+        "delete_confirm": "Are you sure you wish to delete this address?"
+      },
+      "password": {
+        "error": "Error",
+        "login_form_error": "Wrong password!",
+        "login_password_button": "Enter using password",
+        "close": "Close",
+        "login_form_heading": "Enter store using password:",
+        "login_form_password_placeholder": "Your password",
+        "login_form_submit": "Enter",
+        "admin_link_html": "<span>Are you the store owner?</span> <a href=\"/admin\" class=\"link underlined-link\">Log in here</a>",
+        "text_button_subscribe": "Notify me"
+      }
+    }
+  },
+  "shinepages": {
+    "general": {
+      "view_all": "View all",
+      "load_more": "Load more",
+      "read_more": "READ MORE"
+    },
+    "form": {
+      "field_required": "{{ field }} is required",
+      "field_invalid": "{{ field }} is invalid",
+      "error_required": "is required",
+      "error_invalid": "is invalid",
+      "form_error": "An error occurred, please check the information and resubmit.",
+      "form_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "input_error": "Subscribe failed",
+      "input_success": "Subscribe successes",
+      "name_label": "Your name",
+      "email_label": "Your email",
+      "phone_label": "Your phone",
+      "message_label": "Your message"
+    },
+    "product": {
+      "product_title_default": "Example product title",
+      "add_to_cart": "Add to cart",
+      "cart_added": "Cart added!",
+      "cart_failed": "Add cart failed",
+      "sold_out": "Sold out",
+      "sale_html": "Save {{ price }}",
+      "no_products": "No products",
+      "from_price_html": "From {{ price }}",
+      "unit_price": "Unit price",
+      "unit_price_separator": "per",
+      "unavailable": "Unavailable",
+      "value_unavailable": "{{ option_value }} - Unavailable",
+      "quantity": {
+        "label": "Quantity",
+        "input_label": "Quantity Input"
+      }
+    },
+    "contact": {
+      "form": {
+        "error_heading": "Please adjust the following:"
+      }
+    },
+    "recipient": {
+      "form": {
+        "checkbox": "I want to send this as a gift",
+        "expanded": "Gift card recipient form expanded",
+        "collapsed": "Gift card recipient form collapsed",
+        "email_label": "Recipient email",
+        "email_label_optional_for_no_js_behavior": "Recipient email (optional)",
+        "email": "Email",
+        "name_label": "Recipient name (optional)",
+        "name": "Name",
+        "message_label": "Message (optional)",
+        "message": "Message",
+        "max_characters": "{{ max_chars }} characters max",
+        "send_on": "YYYY-MM-DD",
+        "send_on_label": "Send on (optional)"
+      }
+    }
+  }
+}

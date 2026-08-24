@@ -1,0 +1,43 @@
+{% liquid
+  assign look_products = product.metafields.custom.shop_the_look.value
+  assign has_metafield_look = false
+  if look_products != blank
+    assign has_metafield_look = true
+  endif
+%}
+<section class="rv-look" id="RivarieLook-{{ section.id }}">
+  <div class="rv-shell">
+    <div class="rv-look-head">
+      <div>
+        {% if section.settings.kicker != blank %}<span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>{% endif %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+      </div>
+      {% if section.settings.text != blank %}<div class="rv-look-intro">{{ section.settings.text }}</div>{% endif %}
+    </div>
+    <div class="rv-look-track" data-rv-look-track>
+      {% if has_metafield_look %}
+        {% for look_product in look_products limit: section.settings.limit %}
+          {% render 'rivarie-look-card', product: look_product %}
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          {% assign look_product = block.settings.product %}
+          {% if look_product != blank %}<div {{ block.shopify_attributes }}>{% render 'rivarie-look-card', product: look_product %}</div>{% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name":"RIVARIE Shop the Look",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"STYLE IT YOUR WAY"},
+    {"type":"text","id":"heading","label":"Heading","default":"Shop the Look"},
+    {"type":"richtext","id":"text","label":"Intro","default":"<p>Considered layers for studio, movement and everything after.</p>"},
+    {"type":"range","id":"limit","min":2,"max":6,"step":1,"label":"Maximum products from metafield","default":4}
+  ],
+  "blocks":[{"type":"product","name":"Product","limit":6,"settings":[{"type":"product","id":"product","label":"Product"}]}],
+  "presets":[{"name":"RIVARIE Shop the Look","blocks":[{"type":"product"},{"type":"product"},{"type":"product"},{"type":"product"}]}]
+}
+{% endschema %}

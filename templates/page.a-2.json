@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-about",
+      "blocks": {
+        "soft": {
+          "type": "value",
+          "settings": {
+            "image": "shopify://shop_images/c5b90ae5-95e0-4982-b740-53db51316d28_1.png",
+            "title": "Designed with Intention",
+            "text": "We started with one question: why should activewear have to choose between style and performance?\n\nAfter countless samples and refinements, we created pieces that hold their shape, perform through movement, and still feel considered long after. Every seam, stitch and color is chosen with intention."
+          }
+        },
+        "quiet": {
+          "type": "value",
+          "settings": {
+            "image": "shopify://shop_images/5b3fba68-ee2f-4b3a-8c6b-1aadc74ebb90_1.png",
+            "title": "Everyday Movement",
+            "text": "Everyone moves differently. That's the point. Some days it's a run. Some days it's a stretch. Some days it's just getting through the errands without thinking twice about what you're wearing. Rivarie wasn't built for one kind of movement. It was built for yours."
+          }
+        },
+        "movement": {
+          "type": "value",
+          "settings": {
+            "image": "shopify://shop_images/5e020f1d-0770-4474-aec3-2aa9b6191c43_1.png",
+            "title": "Softest Performance Fabrics",
+            "text": "Every rep, every stretch, every quiet moment of focus. This is what feather-light really means to us. Fabric that moves with you so fully, you forget you're wearing it. Made for the stillness between movements, and the strength you build one session at a time."
+          }
+        }
+      },
+      "block_order": [
+        "soft",
+        "quiet",
+        "movement"
+      ],
+      "settings": {
+        "kicker": "RIVARIE / OUR STORY",
+        "heading": "Strength in softness.",
+        "video": "shopify://files/videos/iceland_bw_website.mp4",
+        "hero_height": 82,
+        "hero_height_mobile": 78,
+        "hero_image_position": 50,
+        "statement_kicker": "OUR PURPOSE",
+        "statement_heading": "Performance pieces inspired by places worth escaping to.",
+        "statement": "RIVARIE is activewear inspired by nature’s balance. Soft where you want softness. Strong where you need strength. Feather-light, sculpting pieces bring calm, balance and effortless performance to modern life — from the studio to the street and every version of movement in between.",
+        "values_kicker": "THE RIVARIE PHILOSOPHY",
+        "values_heading": "Designed for more than the workout.",
+        "story_image": "shopify://shop_images/result-3_copy.png",
+        "story_image_position": "left",
+        "story_image_position_y": 50,
+        "story_kicker": "THE RIVARIE APPROACH",
+        "story_heading": "Designed with intention.",
+        "story": "<p>RIVARIE is built around a quieter idea of performance: pieces that support movement without competing with it. We focus on softness, considered function and silhouettes that feel as natural after class as they do in it.</p><p>The result is an everyday system rather than a single-use uniform — refined, technical and easy to live in.</p>",
+        "story_quote": "For the studio. For the street. For everything in between.",
+        "show_cta": true,
+        "cta_kicker": "THE RIVARIE SYSTEM",
+        "cta_heading": "Wear what aligns.",
+        "cta_label": "Explore the collection",
+        "cta_link": "shopify://collections/shop",
+        "section_width": 1440,
+        "padding_top": 0,
+        "padding_bottom": 120,
+        "padding_bottom_mobile": 60,
+        "background": "#ffffff",
+        "story_background": "#efefea",
+        "text_color": "#141414",
+        "muted_text_color": "#676b74",
+        "line_color": "#d8d8d2"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

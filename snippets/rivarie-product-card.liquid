@@ -1,0 +1,567 @@
+{% liquid
+  assign card_product = product
+  assign preferred_color_handle = preferred_color | default: '' | handleize
+  assign set_mode_enabled = false
+  if preferred_color != blank
+    assign set_mode_enabled = true
+  endif
+
+  assign badge_text = blank
+  if card_product.tags contains 'Limited Edition'
+    assign badge_text = 'Limited Edition'
+  elsif card_product.tags contains 'Best Seller'
+    assign badge_text = 'Best Seller'
+  elsif card_product.tags contains 'New'
+    assign badge_text = 'New'
+  endif
+
+  assign size_option_index = 0
+  assign size_option = blank
+  assign color_option_index = 0
+  assign color_option = blank
+
+  for option in card_product.options_with_values
+    assign option_key = option.name | downcase
+
+    if option_key contains 'size' and size_option == blank
+      assign size_option_index = forloop.index
+      assign size_option = option
+    endif
+
+    if option_key contains 'color' or option_key contains 'colour'
+      assign color_option_index = forloop.index
+      assign color_option = option
+    endif
+  endfor
+
+  assign size_option_zero = size_option_index | minus: 1
+  assign color_option_zero = color_option_index | minus: 1
+  assign first_available_variant = card_product.selected_or_first_available_variant
+
+  assign preferred_variant = blank
+  assign preferred_any_variant = blank
+  assign preferred_image_variant = blank
+
+  if preferred_color_handle != blank and color_option_index > 0
+    for rv_variant in card_product.variants
+      assign rv_variant_color_handle = rv_variant.options[color_option_zero] | handleize
+
+      if rv_variant_color_handle == preferred_color_handle
+        if preferred_any_variant == blank
+          assign preferred_any_variant = rv_variant
+        endif
+
+        if preferred_variant == blank and rv_variant.available
+          assign preferred_variant = rv_variant
+        endif
+
+        if preferred_image_variant == blank and rv_variant.featured_media != blank
+          assign preferred_image_variant = rv_variant
+        endif
+      endif
+    endfor
+  endif
+
+  if preferred_variant == blank and preferred_any_variant != blank
+    assign preferred_variant = preferred_any_variant
+  endif
+
+  if preferred_variant == blank
+    assign preferred_variant = first_available_variant
+  endif
+
+  assign primary_media = card_product.featured_media
+  if preferred_image_variant != blank and preferred_image_variant.featured_media != blank
+    assign primary_media = preferred_image_variant.featured_media
+  elsif preferred_variant != blank and preferred_variant.featured_media != blank
+    assign primary_media = preferred_variant.featured_media
+  endif
+
+  assign secondary_image = blank
+  unless set_mode_enabled
+    if card_product.media.size > 1
+      assign secondary_image = card_product.media[1]
+    endif
+  endunless
+
+  assign card_url = card_product.url
+  if preferred_variant != blank
+    assign card_url = card_product.url | append: '?variant=' | append: preferred_variant.id
+  endif
+
+  assign rv_active_card_color_handle = blank
+  if color_option_index > 0 and preferred_variant != blank
+    assign rv_active_card_color_handle = preferred_variant.options[color_option_zero] | handleize
+  endif
+%}
+<article class="rv-card{% if set_mode_enabled %} rv-card--set{% endif %}" data-rv-product-card data-product-id="{{ card_product.id }}" data-rv-wishlist-card="{{ card_product.id }}" {% if set_mode_enabled %}data-rv-set-color="{{ preferred_color_handle }}"{% endif %}>
+  <div class="rv-card-media">
+
+    <a class="rv-card-media-link" href="{{ card_url }}" aria-label="{{ card_product.title | escape }}">
+      {% if primary_media != blank %}
+        {{ primary_media | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360,540,720,960,1200,1600', sizes: '(max-width: 767px) 50vw, 25vw', alt: primary_media.alt | default: card_product.title, class: 'rv-card-image rv-card-image--primary' }}
+        {% if secondary_image != blank and secondary_image.media_type == 'image' %}
+          {{ secondary_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360,540,720,960,1200,1600', sizes: '(max-width: 767px) 50vw, 25vw', alt: secondary_image.alt | default: card_product.title, class: 'rv-card-image rv-card-image--secondary' }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {% endif %}
+      {% unless card_product.available %}
+        <span class="rv-card-badge">Out of stock</span>
+      {% elsif badge_text != blank %}
+        <span class="rv-card-badge">{{ badge_text | escape }}</span>
+      {% endunless %}
+    </a>
+
+    {% if card_product.available %}
+      <div class="rv-card-quick{% if search_mode %} rv-card-quick--search{% endif %}" aria-label="{% if search_mode %}Select size{% else %}Quick add{% endif %} {{ card_product.title | escape }}">
+        <div class="rv-card-quick__head">
+          {% if search_mode %}
+            <span>Select size</span>
+          {% else %}
+            <span>Quick add</span><span>{% if size_option_index > 0 %}Select size{% else %}Add to bag{% endif %}</span>
+          {% endif %}
+        </div>
+        <div class="rv-card-quick__options">
+          {% if size_option_index > 0 %}
+            {% for size_value in size_option.values %}
+              {% assign quick_variant = blank %}
+              {% for variant in card_product.variants %}
+                {% assign rv_quick_size_match = false %}
+                {% assign rv_quick_color_match = true %}
+
+                {% if variant.options[size_option_zero] == size_value %}
+                  {% assign rv_quick_size_match = true %}
+                {% endif %}
+
+                {% if set_mode_enabled and preferred_color_handle != blank and color_option_index > 0 %}
+                  {% assign rv_quick_variant_color = variant.options[color_option_zero] | handleize %}
+                  {% unless rv_quick_variant_color == preferred_color_handle %}
+                    {% assign rv_quick_color_match = false %}
+                  {% endunless %}
+                {% endif %}
+
+                {% if variant.available and rv_quick_size_match and rv_quick_color_match %}
+                  {% assign quick_variant = variant %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+
+              {% if search_mode %}
+                <button
+                  type="button"
+                  class="rv-card-quick__size{% if quick_variant != blank and quick_variant.id == first_available_variant.id %} is-selected{% endif %}" data-rv-card-size="{{ size_value | escape }}"
+                  {% if quick_variant != blank %}
+                    data-rv-search-size-select
+                    data-variant-id="{{ quick_variant.id }}"
+                  {% else %}
+                    disabled
+                  {% endif %}
+                >{{ size_value | escape }}</button>
+              {% else %}
+                <button type="button" class="rv-card-quick__size" data-rv-card-size="{{ size_value | escape }}"{% if quick_variant != blank %} data-rv-card-quick-add data-variant-id="{{ quick_variant.id }}" data-product-url="{{ card_url }}"{% else %} disabled{% endif %}>{{ size_value | escape }}</button>
+              {% endif %}
+            {% endfor %}
+          {% elsif first_available_variant != blank and search_mode == false %}
+            <button type="button" class="rv-card-quick__single" data-rv-card-quick-add data-variant-id="{{ first_available_variant.id }}" data-product-url="{{ card_url }}">Add to bag</button>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="rv-card-meta">
+    <div>
+      <h3 class="rv-card-title"><a href="{{ card_url }}">{{ card_product.title | escape }}</a></h3>
+      {% if card_product.type != blank %}<p class="rv-card-sub">{{ card_product.type | escape }}</p>{% endif %}
+      {% if set_mode_enabled %}
+        <div class="rv-card-set-color" aria-label="Recommended color {{ preferred_color | escape }}">
+          <span>{{ preferred_color | escape }}</span>
+        </div>
+      {% elsif color_option != blank %}
+        <div class="rv-card-swatches" aria-label="Available {{ color_option.name | escape }} options">
+          {% assign rv_first_card_swatch = true %}
+          {% for value in color_option.values limit: 6 %}
+            {% assign value_label = value %}
+            {% if value.name != blank %}{% assign value_label = value.name %}{% endif %}
+            {% assign rv_card_swatch_name = value_label | handleize %}
+            {% assign rv_hide_card_color = false %}
+            {% if card_product.title contains 'Glide Contour Legging' and rv_card_swatch_name == 'twilight-fig' %}{% assign rv_hide_card_color = true %}{% endif %}
+            {% unless rv_hide_card_color %}
+              {% liquid
+                assign rv_card_swatch_variant = blank
+                assign rv_card_swatch_any_variant = blank
+                assign rv_card_swatch_image_variant = blank
+                assign rv_card_swatch_image = blank
+
+                if color_option_index > 0
+                  assign rv_card_value_handle = value_label | handleize
+
+                  for rv_variant in card_product.variants
+                    assign rv_card_variant_color_handle = rv_variant.options[color_option_zero] | handleize
+
+                    if rv_card_variant_color_handle == rv_card_value_handle
+                      if rv_card_swatch_any_variant == blank
+                        assign rv_card_swatch_any_variant = rv_variant
+                      endif
+
+                      if rv_card_swatch_variant == blank and rv_variant.available
+                        assign rv_card_swatch_variant = rv_variant
+                      endif
+
+                      if rv_card_swatch_image_variant == blank and rv_variant.featured_media != blank
+                        assign rv_card_swatch_image_variant = rv_variant
+                      endif
+                    endif
+                  endfor
+                endif
+
+                if rv_card_swatch_variant == blank
+                  assign rv_card_swatch_variant = rv_card_swatch_any_variant
+                endif
+
+                if rv_card_swatch_image_variant != blank and rv_card_swatch_image_variant.featured_media != blank
+                  assign rv_card_swatch_image = rv_card_swatch_image_variant.featured_media.preview_image
+                elsif rv_card_swatch_variant != blank and rv_card_swatch_variant.featured_media != blank
+                  assign rv_card_swatch_image = rv_card_swatch_variant.featured_media.preview_image
+                endif
+
+                if rv_card_swatch_image == blank
+                  assign rv_card_color_media_key = value_label | handleize
+
+                  for rv_media in card_product.media
+                    if rv_media.media_type == 'image'
+                      assign rv_media_alt_key = rv_media.alt | default: '' | handleize
+
+                      if rv_media_alt_key contains rv_card_color_media_key
+                        assign rv_card_swatch_image = rv_media.preview_image
+                        break
+                      endif
+                    endif
+                  endfor
+                endif
+              %}
+              {% liquid
+                assign rv_card_swatch_color = blank
+                assign rv_card_color_key = value_label | strip | handleize
+
+                case rv_card_color_key
+                  when 'carbon', 'black'
+                    assign rv_card_swatch_color = '#141414'
+                  when 'white'
+                    assign rv_card_swatch_color = '#FFFFFF'
+                  when 'driftwood'
+                    assign rv_card_swatch_color = '#4A3B40'
+                  when 'midnight-tide'
+                    assign rv_card_swatch_color = '#1B2A4A'
+                  when 'river-stone'
+                    assign rv_card_swatch_color = '#8D8B86'
+                  when 'magnolia'
+                    assign rv_card_swatch_color = '#F1EDE4'
+                  when 'coastal-fog'
+                    assign rv_card_swatch_color = '#8CA0B3'
+                  when 'pink', 'blush-clay'
+                    assign rv_card_swatch_color = '#F0C9CE'
+                  when 'sand-dune'
+                    assign rv_card_swatch_color = '#CBB89B'
+                  when 'wild-elderberry'
+                    assign rv_card_swatch_color = '#5D354E'
+                  when 'sage-meadow'
+                    assign rv_card_swatch_color = '#8D9A7C'
+                  when 'twilight-fig'
+                    assign rv_card_swatch_color = '#594052'
+                  when 'cedar', 'cedar-bark'
+                    assign rv_card_swatch_color = '#735447'
+                  when 'wild-indigo'
+                    assign rv_card_swatch_color = '#414A69'
+                  when 'evening-mist', 'gray', 'grey'
+                    assign rv_card_swatch_color = '#57585B'
+                  when 'alpine-lake', 'slate-blue'
+                    assign rv_card_swatch_color = '#4F5B6B'
+                  when 'sandstone'
+                    assign rv_card_swatch_color = '#C3A88B'
+                  when 'desert-bloom'
+                    assign rv_card_swatch_color = '#C7857B'
+                  when 'alpine-mist'
+                    assign rv_card_swatch_color = '#AFBDB8'
+                  when 'burgundy'
+                    assign rv_card_swatch_color = '#6B1F33'
+                  when 'navy', 'navy-blue'
+                    assign rv_card_swatch_color = '#33415E'
+                  when 'brown'
+                    assign rv_card_swatch_color = '#654A42'
+                endcase
+              %}
+
+              {% assign rv_card_swatch_is_active = false %}
+              {% if rv_active_card_color_handle != blank and rv_card_swatch_name == rv_active_card_color_handle %}
+                {% assign rv_card_swatch_is_active = true %}
+              {% elsif rv_active_card_color_handle == blank and rv_first_card_swatch %}
+                {% assign rv_card_swatch_is_active = true %}
+              {% endif %}
+
+
+              <button
+                type="button"
+                class="rv-card-swatch{% if rv_card_swatch_is_active %} is-active{% endif %}"
+                aria-label="Show {{ value_label | escape }}"
+                aria-pressed="{% if rv_card_swatch_is_active %}true{% else %}false{% endif %}"
+                title="{{ value_label | escape }}"
+                data-rv-card-color-swatch
+                data-color-name="{{ value_label | escape }}"
+                {% if rv_card_swatch_variant != blank %}
+                  data-variant-id="{{ rv_card_swatch_variant.id }}"
+                  data-variant-url="{{ card_product.url }}?variant={{ rv_card_swatch_variant.id }}"
+                {% endif %}
+                {% if rv_card_swatch_image != blank %}
+                  data-image-src="{{ rv_card_swatch_image | image_url: width: 1600 }}"
+                  data-image-src-360="{{ rv_card_swatch_image | image_url: width: 360 }}"
+                  data-image-src-540="{{ rv_card_swatch_image | image_url: width: 540 }}"
+                  data-image-src-720="{{ rv_card_swatch_image | image_url: width: 720 }}"
+                  data-image-src-960="{{ rv_card_swatch_image | image_url: width: 960 }}"
+                  data-image-src-1200="{{ rv_card_swatch_image | image_url: width: 1200 }}"
+                  data-image-width="{{ rv_card_swatch_image.width }}"
+                  data-image-height="{{ rv_card_swatch_image.height }}"
+                {% endif %}
+                {% if rv_card_swatch_color != blank %}
+                  style="background-color:{{ rv_card_swatch_color }}"
+                {% elsif value.swatch != blank and value.swatch.image != blank %}
+                  style="background-image:url('{{ value.swatch.image | image_url: width: 72 }}')"
+                {% elsif value.swatch != blank and value.swatch.color != blank %}
+                  style="background-color:rgb({{ value.swatch.color.rgb }})"
+                {% else %}
+                  style="background-color:#D8D8D3"
+                {% endif %}
+              ></button>
+              {% assign rv_first_card_swatch = false %}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <span class="rv-card-price">
+      {% if card_product.compare_at_price_max > card_product.price %}<s>{{ card_product.compare_at_price_max | money }}</s>{% endif %}
+      {% if card_product.price_varies %}From {% endif %}{{ card_product.price | money }}
+    </span>
+  </div>
+
+  {% if search_mode and card_product.available and first_available_variant != blank %}
+    <button
+      type="button"
+      class="rv-search-card-add"
+      data-rv-card-quick-add
+      data-rv-search-add-to-cart
+      data-variant-id="{{ first_available_variant.id }}"
+      data-product-url="{{ card_url }}"
+    >Add to cart</button>
+  {% endif %}
+  {% if color_option_index > 0 %}
+    <script type="application/json" data-rv-card-variant-data>
+      [
+        {% for rv_variant in card_product.variants %}
+          {
+            "id": {{ rv_variant.id | json }},
+            "available": {{ rv_variant.available | json }},
+            "color": {{ rv_variant.options[color_option_zero] | json }},
+            {% if size_option_index > 0 %}
+              "size": {{ rv_variant.options[size_option_zero] | json }},
+            {% else %}
+              "size": "",
+            {% endif %}
+            "url": {{ card_product.url | append: '?variant=' | append: rv_variant.id | json }},
+            {% if rv_variant.featured_media != blank %}
+              "image": {{ rv_variant.featured_media.preview_image | image_url: width: 1600 | json }}
+            {% else %}
+              "image": null
+            {% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    </script>
+  {% endif %}
+
+</article>
+
+
+<script>
+(() => {
+  if (window.__RIVARIE_PRODUCT_CARD_SWATCH_V4__) return;
+  window.__RIVARIE_PRODUCT_CARD_SWATCH_V4__ = true;
+
+  const normalize = (value) =>
+    String(value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+
+  const getVariants = (card) => {
+    const node = card.querySelector('[data-rv-card-variant-data]');
+    if (!node) return [];
+
+    try {
+      return JSON.parse(node.textContent || '[]');
+    } catch (error) {
+      return [];
+    }
+  };
+
+  const setImageFromSwatch = (img, swatch) => {
+    if (!img || !swatch || !swatch.dataset.imageSrc) return false;
+
+    const src = swatch.dataset.imageSrc;
+
+    const srcset = [
+      swatch.dataset.imageSrc360 ? `${swatch.dataset.imageSrc360} 360w` : '',
+      swatch.dataset.imageSrc540 ? `${swatch.dataset.imageSrc540} 540w` : '',
+      swatch.dataset.imageSrc720 ? `${swatch.dataset.imageSrc720} 720w` : '',
+      swatch.dataset.imageSrc960 ? `${swatch.dataset.imageSrc960} 960w` : '',
+      swatch.dataset.imageSrc1200 ? `${swatch.dataset.imageSrc1200} 1200w` : '',
+      `${src} 1600w`
+    ].filter(Boolean).join(', ');
+
+    /* Stop lazy-load/theme code from restoring the old image. */
+    [
+      'data-src',
+      'data-srcset',
+      'data-lazy-src',
+      'data-lazy-srcset'
+    ].forEach((attr) => img.removeAttribute(attr));
+
+    img.setAttribute('src', src);
+    img.src = src;
+
+    if (srcset) {
+      img.setAttribute('srcset', srcset);
+      img.srcset = srcset;
+    } else {
+      img.removeAttribute('srcset');
+    }
+
+    if (swatch.dataset.imageWidth) {
+      img.setAttribute('width', swatch.dataset.imageWidth);
+    }
+
+    if (swatch.dataset.imageHeight) {
+      img.setAttribute('height', swatch.dataset.imageHeight);
+    }
+
+    return true;
+  };
+
+  const updateQuickAdd = (card, selectedColor) => {
+    const variants = getVariants(card);
+    if (!variants.length) return;
+
+    const wantedColor = normalize(selectedColor);
+
+    card.querySelectorAll('[data-rv-card-size]').forEach((button) => {
+      const wantedSize = normalize(
+        button.dataset.rvCardSize || button.textContent
+      );
+
+      const match =
+        variants.find((variant) =>
+          normalize(variant.color) === wantedColor &&
+          normalize(variant.size) === wantedSize &&
+          variant.available
+        ) ||
+        variants.find((variant) =>
+          normalize(variant.color) === wantedColor &&
+          normalize(variant.size) === wantedSize
+        );
+
+      if (!match || !match.available) {
+        button.disabled = true;
+        button.removeAttribute('data-variant-id');
+        return;
+      }
+
+      button.disabled = false;
+      button.dataset.variantId = String(match.id);
+
+      if (match.url) {
+        button.dataset.productUrl = match.url;
+      }
+    });
+
+    const searchButton = card.querySelector('[data-rv-search-add-to-cart]');
+
+    if (searchButton) {
+      const selectedSize =
+        card.querySelector('[data-rv-card-size].is-selected:not([disabled])') ||
+        card.querySelector('[data-rv-card-size]:not([disabled])');
+
+      if (selectedSize && selectedSize.dataset.variantId) {
+        searchButton.dataset.variantId = selectedSize.dataset.variantId;
+      }
+    }
+  };
+
+  const handleSwatchClick = (event) => {
+    const swatch = event.target.closest('[data-rv-card-color-swatch]');
+    if (!swatch) return;
+
+    const card = swatch.closest('[data-rv-product-card]');
+    if (!card) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const colorName = swatch.dataset.colorName || swatch.title || '';
+    const variantUrl = swatch.dataset.variantUrl || '';
+
+    /* Active state */
+    card.querySelectorAll('[data-rv-card-color-swatch]').forEach((button) => {
+      const isActive = button === swatch;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    /*
+      IMPORTANT:
+      This image URL is generated in Liquid from the Shopify variant
+      whose Color option matches the clicked swatch.
+    */
+    const primaryImage = card.querySelector('.rv-card-image--primary');
+    const secondaryImage = card.querySelector('.rv-card-image--secondary');
+
+    const changed = setImageFromSwatch(primaryImage, swatch);
+
+    /*
+      The second image is used for hover in this card design.
+      Sync it as well so hover does not bring back the old color.
+    */
+    if (secondaryImage && changed) {
+      setImageFromSwatch(secondaryImage, swatch);
+    }
+
+    /* Selected color should also open the exact selected variant. */
+    if (variantUrl) {
+      const mediaLink = card.querySelector('.rv-card-media-link');
+      const titleLink = card.querySelector('.rv-card-title a');
+
+      if (mediaLink) mediaLink.href = variantUrl;
+      if (titleLink) titleLink.href = variantUrl;
+
+      card.querySelectorAll('[data-product-url]').forEach((button) => {
+        button.dataset.productUrl = variantUrl;
+      });
+    }
+
+    updateQuickAdd(card, colorName);
+  };
+
+  /*
+    Capture phase makes this win over older theme listeners that may
+    also be attached to the card.
+  */
+  document.addEventListener('click', handleSwatchClick, true);
+})();
+</script>
+
+<style>
+.rv-card-swatch.is-active{
+  outline:1px solid currentColor;
+  outline-offset:3px;
+}
+</style>

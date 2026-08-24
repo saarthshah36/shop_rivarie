@@ -1,0 +1,867 @@
+{% liquid
+  assign slide_count = section.blocks.size
+  if slide_count == 0
+    assign slide_count = 1
+  endif
+%}
+
+<section
+  class="rv-v1-hero"
+  id="{{ section.settings.anchor_id | default: 'top' }}"
+  data-rv-hero-carousel
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.autoplay_seconds | times: 1000 }}"
+  style="
+    --rv-hero-radius:{{ section.settings.radius }}px;
+    --rv-hero-radius-mobile:{{ section.settings.radius_mobile }}px;
+    --rv-hero-gutter:{{ section.settings.outer_gutter }}px;
+    --rv-hero-gutter-mobile:{{ section.settings.outer_gutter_mobile }}px;
+    --rv-header-overlay-opacity:{{ section.settings.header_overlay_strength | divided_by: 100.0 }};
+    --rv-copy-overlay-opacity:{{ section.settings.copy_overlay_strength | divided_by: 100.0 }};
+  "
+>
+  <div class="rv-v1-hero__stage" style="height:{{ section.settings.height_desktop }}svh;min-height:{{ section.settings.min_height }}px;">
+    <div class="rv-v1-hero__slides">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% liquid
+            assign hero_loading = 'lazy'
+            assign hero_fetch = 'auto'
+            if forloop.first
+              assign hero_loading = 'eager'
+              assign hero_fetch = 'high'
+            endif
+
+            assign rv_text_horizontal = block.settings.text_horizontal | default: 'left'
+            assign rv_text_vertical = block.settings.text_vertical | default: 'middle'
+            assign rv_text_tone = block.settings.text_tone | default: 'light'
+            assign rv_campaign_asset = blank
+            case forloop.index
+              when 1
+                assign rv_campaign_asset = 'rivarie-hero-forest.webp'
+              when 2
+                assign rv_campaign_asset = 'rivarie-hero-ladder.webp'
+              else
+                assign rv_campaign_asset = 'rivarie-hero-studio.webp'
+            endcase
+
+            if block.settings.layout_mode == 'auto' or block.settings.layout_mode == blank
+              case forloop.index
+                when 1
+                  assign rv_text_horizontal = 'left'
+                  assign rv_text_vertical = 'top'
+                  assign rv_text_tone = 'light'
+                when 2
+                  assign rv_text_horizontal = 'right'
+                  assign rv_text_vertical = 'middle'
+                  assign rv_text_tone = 'light'
+                else
+                  assign rv_text_horizontal = 'right'
+                  assign rv_text_vertical = 'middle'
+                  assign rv_text_tone = 'light'
+              endcase
+            endif
+          %}
+          <article
+            class="rv-v1-hero__slide{% if forloop.first %} is-active{% endif %}"
+            data-rv-hero-slide
+            data-slide-index="{{ forloop.index }}"
+            data-text-horizontal="{{ rv_text_horizontal }}"
+            data-text-vertical="{{ rv_text_vertical }}"
+            data-text-tone="{{ rv_text_tone }}"
+            style="
+              --rv-focus-x:{{ block.settings.image_focus_x | default: 50 }}%;
+              --rv-focus-y:{{ block.settings.image_focus_y | default: 50 }}%;
+              --rv-focus-x-mobile:{{ block.settings.image_focus_x_mobile | default: 50 }}%;
+              --rv-focus-y-mobile:{{ block.settings.image_focus_y_mobile | default: 50 }}%;
+            "
+            {{ block.shopify_attributes }}
+          >
+            <picture class="rv-v1-hero__media">
+              {% if block.settings.image_mobile != blank %}
+                <source media="(max-width: 640px)" srcset="{{ block.settings.image_mobile | image_url: width: 900 }}">
+              {% endif %}
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 2200 | image_tag: loading: hero_loading, fetchpriority: hero_fetch, widths: '750,1100,1400,1800,2200', sizes: '(max-width: 640px) 100vw, calc(100vw - 24px)', alt: block.settings.image_alt | default: block.settings.heading, class: 'rv-v1-hero__image', style: 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important' }}
+              {% elsif rv_campaign_asset != blank %}
+                <img class="rv-v1-hero__image" style="position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important" src="{{ rv_campaign_asset | asset_url }}" alt="{{ block.settings.image_alt | default: block.settings.heading | escape }}" width="2048" height="1152" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              {% elsif section.settings.image != blank %}
+                {{ section.settings.image | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750,1100,1400,1800,2200', sizes: '(max-width: 640px) 100vw, calc(100vw - 24px)', alt: section.settings.image_alt | default: shop.name, class: 'rv-v1-hero__image', style: 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important' }}
+              {% else %}
+                <img class="rv-v1-hero__image" style="position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important" src="{{ 'rivarie-hero-poster.webp' | asset_url }}" alt="RIVARIE campaign" width="1672" height="941" {% unless forloop.first %}loading="lazy"{% endunless %}>
+              {% endif %}
+            </picture>
+            <div class="rv-v1-hero__scrim"></div>
+            <div class="rv-v1-hero__copy">
+              <div class="rv-v1-hero__copy-inner">
+                {% if block.settings.kicker != blank %}<span class="rv-v1-hero__kicker">{{ block.settings.kicker | escape }}</span>{% endif %}
+                {% if block.settings.heading != blank %}
+                  <h1>{{ block.settings.heading | escape | replace: '&lt;br&gt;', '<br>' | replace: '&lt;br/&gt;', '<br>' | replace: '&lt;br /&gt;', '<br>' }}</h1>
+                {% endif %}
+                {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+                {% if section.settings.primary_label != blank %}
+                  <a class="rv-v1-hero__cta" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}"><span>{{ section.settings.primary_label | escape }}</span><i aria-hidden="true">↗</i></a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article
+          class="rv-v1-hero__slide is-active"
+          data-rv-hero-slide
+          data-slide-index="1"
+          data-text-horizontal="left"
+          data-text-vertical="top"
+          data-text-tone="light"
+          style="--rv-focus-x:50%;--rv-focus-y:50%;--rv-focus-x-mobile:50%;--rv-focus-y-mobile:50%;"
+        >
+          <picture class="rv-v1-hero__media">
+            {% if section.settings.image_mobile != blank %}<source media="(max-width: 640px)" srcset="{{ section.settings.image_mobile | image_url: width: 900 }}">{% endif %}
+            {% if section.settings.image != blank %}
+              {{ section.settings.image | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750,1100,1400,1800,2200', sizes: '(max-width: 640px) 100vw, calc(100vw - 24px)', alt: section.settings.image_alt | default: shop.name, class: 'rv-v1-hero__image', style: 'position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important' }}
+            {% else %}
+              <img class="rv-v1-hero__image" style="position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;display:block!important" src="{{ 'rivarie-hero-poster.webp' | asset_url }}" alt="RIVARIE campaign" width="1672" height="941">
+            {% endif %}
+          </picture>
+          <div class="rv-v1-hero__scrim"></div>
+          <div class="rv-v1-hero__copy">
+            <div class="rv-v1-hero__copy-inner">
+              {% if section.settings.kicker != blank %}<span class="rv-v1-hero__kicker">{{ section.settings.kicker | escape }}</span>{% endif %}
+              <h1>{{ section.settings.heading | escape | replace: '&lt;br&gt;', '<br>' | replace: '&lt;br/&gt;', '<br>' | replace: '&lt;br /&gt;', '<br>' }}</h1>
+              {% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}
+              {% if section.settings.primary_label != blank %}<a class="rv-v1-hero__cta" href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}"><span>{{ section.settings.primary_label | escape }}</span><i aria-hidden="true">↗</i></a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% endif %}
+    </div>
+
+    {% if slide_count > 1 %}
+      <div class="rv-v1-hero__arrows" aria-label="Hero slideshow controls">
+        <button type="button" data-rv-hero-prev aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M14.5 6.5L9 12l5.5 5.5"/>
+          </svg>
+        </button>
+        <button type="button" data-rv-hero-next aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9.5 6.5L15 12l-5.5 5.5"/>
+          </svg>
+        </button>
+      </div>
+    {% endif %}
+
+    {% if slide_count > 1 %}
+      <div class="rv-v1-hero__counter" aria-hidden="true"><span data-rv-hero-current>01</span><b>/</b><span>{{ slide_count | prepend: '0' }}</span></div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .rv-v1-hero{
+  padding:var(--rv-hero-gutter);
+  padding-bottom:clamp(30px,3.2vw,52px);
+  background:#fff;
+  color:#fff;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__stage{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--rv-hero-radius);
+  background:#141414;
+  isolation:isolate;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slides,
+#shopify-section-{{ section.id }} .rv-v1-hero__slide,
+#shopify-section-{{ section.id }} .rv-v1-hero__media{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__media{
+  display:block!important;
+  overflow:hidden!important;
+  line-height:0!important;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide{
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .72s cubic-bezier(.22,.76,.25,1),visibility .72s;
+  pointer-events:none;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide.is-active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__image{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:var(--rv-focus-x,50%) var(--rv-focus-y,50%)!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  transform:scale(1.008);
+  transform-origin:center;
+  transition:transform 7s ease;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide.is-active .rv-v1-hero__image{
+  transform:scale(1);
+}
+
+/* =========================================================
+   PROFESSIONAL READABILITY SYSTEM
+   Full-frame gradients only — no box / oval behind the copy.
+   Designed to support a transparent header over photography.
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-v1-hero__scrim{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+  background:none;
+}
+
+/* Permanent top vignette so a transparent / white-icon header
+   remains legible over bright sky, studio, grass and skin tones. */
+#shopify-section-{{ section.id }} .rv-v1-hero__scrim::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:var(--rv-header-overlay-opacity,.42);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.78) 0%,
+      rgba(0,0,0,.48) 8%,
+      rgba(0,0,0,.20) 18%,
+      rgba(0,0,0,0) 34%
+    );
+}
+
+/* Directional copy gradient.
+   This is a broad editorial image treatment, not a shaped text background. */
+#shopify-section-{{ section.id }} .rv-v1-hero__scrim::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:var(--rv-copy-overlay-opacity,.48);
+  transition:opacity .35s ease;
+}
+
+/* LEFT copy */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="left"][data-text-tone="light"] .rv-v1-hero__scrim::after{
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.82) 0%,
+      rgba(0,0,0,.56) 23%,
+      rgba(0,0,0,.26) 42%,
+      rgba(0,0,0,0) 68%
+    ),
+    linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,0) 42%);
+}
+
+/* RIGHT copy */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"][data-text-tone="light"] .rv-v1-hero__scrim::after{
+  background:
+    linear-gradient(
+      270deg,
+      rgba(0,0,0,.82) 0%,
+      rgba(0,0,0,.56) 23%,
+      rgba(0,0,0,.26) 42%,
+      rgba(0,0,0,0) 68%
+    ),
+    linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,0) 42%);
+}
+
+/* CENTER copy */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"][data-text-tone="light"] .rv-v1-hero__scrim::after{
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,0) 10%,
+      rgba(0,0,0,.44) 34%,
+      rgba(0,0,0,.58) 50%,
+      rgba(0,0,0,.44) 66%,
+      rgba(0,0,0,0) 90%
+    );
+}
+
+/* If Custom mode is deliberately set to black text, soften the
+   relevant image side instead of darkening it. */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="left"][data-text-tone="dark"] .rv-v1-hero__scrim::after{
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,.88) 0%,
+    rgba(255,255,255,.64) 24%,
+    rgba(255,255,255,.25) 44%,
+    rgba(255,255,255,0) 68%
+  );
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"][data-text-tone="dark"] .rv-v1-hero__scrim::after{
+  background:linear-gradient(
+    270deg,
+    rgba(255,255,255,.88) 0%,
+    rgba(255,255,255,.64) 24%,
+    rgba(255,255,255,.25) 44%,
+    rgba(255,255,255,0) 68%
+  );
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"][data-text-tone="dark"] .rv-v1-hero__scrim::after{
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 10%,
+    rgba(255,255,255,.50) 34%,
+    rgba(255,255,255,.68) 50%,
+    rgba(255,255,255,.50) 66%,
+    rgba(255,255,255,0) 90%
+  );
+}
+
+/* Same outer grid as the rest of the site, with a premium safe inset */
+#shopify-section-{{ section.id }} .rv-v1-hero__copy{
+  position:absolute;
+  z-index:3;
+  left:50%;
+
+  /* Editorial content rail: still aligned with the site, but visually calmer */
+  width:min(1520px,calc(100vw - 96px));
+  max-width:min(1520px,calc(100vw - 96px));
+
+  padding-left:0;
+  padding-right:0;
+
+  transform:translateX(-50%);
+  box-sizing:border-box;
+  pointer-events:none;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__copy > *{
+  pointer-events:auto;
+}
+
+/* One coherent editorial column for kicker, heading, body and CTA */
+#shopify-section-{{ section.id }} .rv-v1-hero__copy-inner{
+  width:min(100%,560px);
+  max-width:560px;
+  pointer-events:auto;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__copy h1{
+  width:100%;
+  max-width:100%;
+  margin:0;
+
+  font-size:clamp(40px,3.75vw,58px);
+  font-weight:500;
+  line-height:.98;
+  letter-spacing:-.035em;
+
+  text-wrap:balance;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__copy p{
+  width:100%;
+  max-width:39ch;
+
+  margin:16px 0 24px;
+
+  font-size:14px;
+  font-weight:400;
+  line-height:1.58;
+
+  text-wrap:pretty;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__kicker{
+  display:block;
+  width:100%;
+
+  margin:0 0 13px;
+
+  font-size:9px;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+
+/* White copy gets crisp, controlled contrast without looking glowy */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="light"] .rv-v1-hero__kicker{
+  color:rgba(255,255,255,.92);
+  text-shadow:0 1px 2px rgba(0,0,0,.32);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="light"] .rv-v1-hero__copy h1{
+  color:#fff;
+  text-shadow:
+    0 1px 2px rgba(0,0,0,.36),
+    0 4px 18px rgba(0,0,0,.20);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="light"] .rv-v1-hero__copy p{
+  color:rgba(255,255,255,.94);
+  text-shadow:0 1px 2px rgba(0,0,0,.30);
+}
+
+/* Custom black copy */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="dark"] .rv-v1-hero__kicker{
+  color:rgba(20,20,20,.70);
+  text-shadow:none;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="dark"] .rv-v1-hero__copy h1{
+  color:#141414;
+  text-shadow:none;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="dark"] .rv-v1-hero__copy p{
+  color:rgba(20,20,20,.82);
+  text-shadow:none;
+}
+
+/* Horizontal composition */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="left"] .rv-v1-hero__copy{
+  text-align:left;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"] .rv-v1-hero__copy{
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"] .rv-v1-hero__copy{
+  text-align:right;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="left"] .rv-v1-hero__copy-inner{
+  margin-left:0;
+  margin-right:auto;
+  text-align:left;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"] .rv-v1-hero__copy-inner{
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"] .rv-v1-hero__copy p{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"] .rv-v1-hero__copy-inner{
+  margin-left:auto;
+  margin-right:0;
+  text-align:right;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"] .rv-v1-hero__copy p{
+  margin-left:auto;
+  margin-right:0;
+}
+
+/* Vertical composition — deliberately avoids sitting against the image edge */
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="top"] .rv-v1-hero__copy{
+  top:clamp(132px,15vh,176px);
+  bottom:auto;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="middle"] .rv-v1-hero__copy{
+  top:50%;
+  bottom:auto;
+  transform:translate(-50%,-50%);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="bottom"] .rv-v1-hero__copy{
+  top:auto;
+  bottom:clamp(72px,9vh,112px);
+}
+
+/* CTA automatically follows light/dark copy tone */
+#shopify-section-{{ section.id }} .rv-v1-hero__cta{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:46px;
+  padding:0 22px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  overflow:hidden;
+  transition:transform .28s ease,background .28s ease,color .28s ease;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="light"] .rv-v1-hero__cta{
+  background:#fff;
+  color:#141414;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-tone="dark"] .rv-v1-hero__cta{
+  background:#141414;
+  color:#fff;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__cta span,
+#shopify-section-{{ section.id }} .rv-v1-hero__cta i{
+  position:relative;
+  z-index:1;
+  font-style:normal;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__cta:hover{
+  transform:translateY(-2px);
+}
+
+/* Bottom-right navigation */
+#shopify-section-{{ section.id }} .rv-v1-hero__arrows{
+  position:absolute;
+  z-index:5;
+  right:30px;
+  bottom:28px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__arrows button{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  margin:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.72);
+  background:rgba(20,20,20,.18);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  cursor:pointer;
+  line-height:0;
+  box-sizing:border-box;
+  appearance:none;
+  -webkit-appearance:none;
+  transition:background .25s ease,color .25s ease,transform .25s ease,border-color .25s ease;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__arrows button svg{
+  display:block;
+  width:17px;
+  height:17px;
+  margin:0;
+  padding:0;
+  pointer-events:none;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__arrows button svg path{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__arrows button:hover{
+  background:#fff;
+  border-color:#fff;
+  color:#141414;
+  transform:translateY(-2px);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__counter{
+  position:absolute;
+  z-index:5;
+  right:140px;
+  bottom:43px;
+  display:flex;
+  gap:7px;
+  align-items:center;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:rgba(255,255,255,.88);
+  text-shadow:0 1px 3px rgba(0,0,0,.32);
+}
+
+#shopify-section-{{ section.id }} .rv-v1-hero__counter b{
+  font-weight:400;
+  opacity:.55;
+}
+
+
+@media(max-width:1100px) and (min-width:641px){
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy{
+    width:calc(100vw - 64px);
+    max-width:calc(100vw - 64px);
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy-inner{
+    width:min(100%,520px);
+    max-width:520px;
+  }
+}
+
+@media(max-width:640px){
+  #shopify-section-{{ section.id }} .rv-v1-hero{
+    padding:var(--rv-hero-gutter-mobile);
+    padding-bottom:26px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__stage{
+    height:{{ section.settings.height_mobile }}svh!important;
+    min-height:{{ section.settings.min_height_mobile }}px!important;
+    border-radius:var(--rv-hero-radius-mobile);
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__image{
+    object-position:var(--rv-focus-x-mobile,50%) var(--rv-focus-y-mobile,50%)!important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__scrim::before{
+    background:
+      linear-gradient(
+        180deg,
+        rgba(0,0,0,.84) 0%,
+        rgba(0,0,0,.52) 10%,
+        rgba(0,0,0,.22) 22%,
+        rgba(0,0,0,0) 38%
+      );
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy{
+    left:50%;
+    right:auto;
+
+    width:calc(100vw - 40px);
+    max-width:calc(100vw - 40px);
+
+    padding-left:0;
+    padding-right:0;
+
+    transform:translateX(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="top"] .rv-v1-hero__copy{
+    top:104px;
+    bottom:auto;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="middle"] .rv-v1-hero__copy{
+    top:50%;
+    bottom:auto;
+    transform:translate(-50%,-50%);
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-vertical="bottom"] .rv-v1-hero__copy{
+    top:auto;
+    bottom:82px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__kicker{
+    margin-bottom:9px;
+    font-size:9px;
+    letter-spacing:.13em;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy-inner{
+    width:min(100%,390px);
+    max-width:390px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy h1{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(33px,9.6vw,43px);
+    line-height:.98;
+    letter-spacing:-.03em;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__copy p{
+    width:100%;
+    max-width:34ch;
+    margin-top:13px;
+    margin-bottom:20px;
+    font-size:13px;
+    line-height:1.55;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__cta{
+    min-height:43px;
+    padding:0 19px;
+    font-size:9px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="right"] .rv-v1-hero__copy p{
+    margin-left:auto;
+    margin-right:0;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__slide[data-text-horizontal="center"] .rv-v1-hero__copy p{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__arrows{
+    right:14px;
+    bottom:14px;
+    gap:7px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__arrows button{
+    width:40px;
+    height:40px;
+    min-width:40px;
+    min-height:40px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__arrows button svg{
+    width:16px;
+    height:16px;
+  }
+
+  #shopify-section-{{ section.id }} .rv-v1-hero__counter{
+    left:20px;
+    right:auto;
+    bottom:29px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name":"RIVARIE hero carousel",
+  "max_blocks":3,
+  "settings":[
+    {"type":"text","id":"anchor_id","label":"Section anchor","default":"top"},
+    {"type":"image_picker","id":"image","label":"Fallback desktop image"},
+    {"type":"image_picker","id":"image_mobile","label":"Fallback mobile image"},
+    {"type":"text","id":"image_alt","label":"Fallback image alt text"},
+    {"type":"text","id":"kicker","label":"Fallback kicker","default":"NEW SEASON / 01"},
+    {"type":"html","id":"heading","label":"Fallback heading","default":"Softness in strength."},
+    {"type":"text","id":"text","label":"Fallback text","default":"Activewear inspired by nature’s balance. Soft where you want softness. Strong where you need strength."},
+    {"type":"text","id":"primary_label","label":"CTA label","default":"Shop new arrivals"},
+    {"type":"url","id":"primary_link","label":"CTA link"},
+    {"type":"checkbox","id":"autoplay","label":"Autoplay slides","default":true},
+    {"type":"range","id":"autoplay_seconds","min":4,"max":10,"step":1,"unit":"s","label":"Autoplay interval","default":6},
+    {"type":"checkbox","id":"show_arrows","label":"Show arrows","default":true},
+    {"type":"header","content":"Readability & transparent header"},
+    {"type":"range","id":"header_overlay_strength","min":0,"max":80,"step":5,"unit":"%","label":"Top header overlay strength","default":45,"info":"Darkens only the upper part of the photography so a transparent header remains readable."},
+    {"type":"range","id":"copy_overlay_strength","min":0,"max":80,"step":5,"unit":"%","label":"Copy contrast overlay strength","default":55,"info":"Adds a broad directional image gradient behind the text. It does not create a box or oval."},
+    {"type":"range","id":"height_desktop","min":70,"max":100,"step":1,"unit":"vh","label":"Desktop height","default":92},
+    {"type":"range","id":"height_mobile","min":70,"max":100,"step":1,"unit":"vh","label":"Mobile height","default":86},
+    {"type":"range","id":"min_height","min":560,"max":900,"step":10,"unit":"px","label":"Desktop minimum height","default":690},
+    {"type":"range","id":"min_height_mobile","min":520,"max":760,"step":10,"unit":"px","label":"Mobile minimum height","default":620},
+    {"type":"range","id":"radius","min":0,"max":42,"step":1,"unit":"px","label":"Desktop radius","default":34},
+    {"type":"range","id":"radius_mobile","min":0,"max":32,"step":1,"unit":"px","label":"Mobile radius","default":24},
+    {"type":"range","id":"outer_gutter","min":0,"max":24,"step":1,"unit":"px","label":"Desktop outer gutter","default":12},
+    {"type":"range","id":"outer_gutter_mobile","min":0,"max":20,"step":1,"unit":"px","label":"Mobile outer gutter","default":8},
+    {"type":"header","content":"Legacy settings (kept for compatibility)"},
+    {"type":"select","id":"media_type","label":"Legacy media type","options":[{"value":"image","label":"Image"},{"value":"video","label":"Video"}],"default":"image"},
+    {"type":"video","id":"video","label":"Legacy video"},
+    {"type":"image_picker","id":"poster","label":"Legacy poster"},
+    {"type":"range","id":"image_position","min":0,"max":100,"step":1,"unit":"%","label":"Legacy image position","default":50},
+    {"type":"range","id":"image_position_mobile","min":0,"max":100,"step":1,"unit":"%","label":"Legacy mobile position","default":50},
+    {"type":"range","id":"heading_text_spacing","min":0,"max":80,"step":1,"unit":"px","label":"Legacy heading spacing","default":18},
+    {"type":"range","id":"heading_text_spacing_mobile","min":0,"max":60,"step":1,"unit":"px","label":"Legacy mobile heading spacing","default":12},
+    {"type":"text","id":"secondary_label","label":"Legacy secondary label"},
+    {"type":"url","id":"secondary_link","label":"Legacy secondary link"},
+    {"type":"textarea","id":"sidecopy","label":"Legacy side note"},
+    {"type":"checkbox","id":"show_orbit","label":"Legacy orbit","default":false},
+    {"type":"text","id":"orbit_label","label":"Legacy orbit label"},
+    {"type":"text","id":"orbit_small","label":"Legacy orbit small"},
+    {"type":"text","id":"orbit_aria","label":"Legacy orbit aria"},
+    {"type":"range","id":"overlay_opacity","min":0,"max":100,"step":5,"unit":"%","label":"Legacy overlay","default":100},
+    {"type":"range","id":"padding_bottom","min":0,"max":100,"step":2,"unit":"px","label":"Legacy bottom spacing","default":64},
+    {"type":"range","id":"padding_bottom_mobile","min":0,"max":80,"step":2,"unit":"px","label":"Legacy mobile bottom spacing","default":30}
+  ],
+  "blocks":[
+    {"type":"slide","name":"Hero slide","settings":[
+      {"type":"image_picker","id":"image","label":"Desktop image"},
+      {"type":"image_picker","id":"image_mobile","label":"Mobile image"},
+      {"type":"text","id":"image_alt","label":"Image alt text"},
+
+      {"type":"header","content":"Professional layout"},
+      {"type":"select","id":"layout_mode","label":"Text layout","options":[
+        {"value":"auto","label":"Auto / Recommended"},
+        {"value":"custom","label":"Custom"}
+      ],"default":"auto","info":"Auto is tuned for the 3 RIVARIE campaign images in order: forest, ladder, blue studio."},
+
+      {"type":"select","id":"text_horizontal","label":"Custom horizontal position","options":[
+        {"value":"left","label":"Left"},
+        {"value":"center","label":"Center"},
+        {"value":"right","label":"Right"}
+      ],"default":"left"},
+
+      {"type":"select","id":"text_vertical","label":"Custom vertical position","options":[
+        {"value":"top","label":"Top"},
+        {"value":"middle","label":"Middle"},
+        {"value":"bottom","label":"Bottom"}
+      ],"default":"middle"},
+
+      {"type":"select","id":"text_tone","label":"Custom text color (Custom layout only)","options":[
+        {"value":"light","label":"White"},
+        {"value":"dark","label":"Black"}
+      ],"default":"light"},
+
+      {"type":"header","content":"Image focal point"},
+      {"type":"range","id":"image_focus_x","min":0,"max":100,"step":1,"unit":"%","label":"Desktop horizontal focus","default":50},
+      {"type":"range","id":"image_focus_y","min":0,"max":100,"step":1,"unit":"%","label":"Desktop vertical focus","default":50},
+      {"type":"range","id":"image_focus_x_mobile","min":0,"max":100,"step":1,"unit":"%","label":"Mobile horizontal focus","default":50},
+      {"type":"range","id":"image_focus_y_mobile","min":0,"max":100,"step":1,"unit":"%","label":"Mobile vertical focus","default":50},
+
+      {"type":"header","content":"Copy"},
+      {"type":"text","id":"kicker","label":"Kicker","default":"NEW SEASON / 01"},
+      {"type":"text","id":"heading","label":"Heading","default":"Softness in strength."},
+      {"type":"textarea","id":"text","label":"Text","default":"Activewear inspired by nature’s balance."}
+    ]}
+  ],
+  "presets":[{
+    "name":"RIVARIE hero carousel",
+    "blocks":[
+      {"type":"slide","settings":{"layout_mode":"auto"}},
+      {"type":"slide","settings":{"layout_mode":"auto"}},
+      {"type":"slide","settings":{"layout_mode":"auto"}}
+    ]
+  }]
+}
+{% endschema %}

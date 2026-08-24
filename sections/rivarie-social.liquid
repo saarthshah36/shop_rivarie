@@ -1,0 +1,1374 @@
+{% liquid
+  assign follow_link = section.settings.follow_link
+  if follow_link == blank
+    assign follow_link = '#'
+  endif
+%}
+
+<section
+  class="lux-social"
+  id="{{ section.settings.anchor_id | default: 'instagram' }}"
+  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background:{{ section.settings.background }};"
+>
+  <div class="lux-social-head shell">
+    <div class="lux-social-title-block">
+      {% if section.settings.kicker != blank %}
+        <span class="lux-kicker">{{ section.settings.kicker | escape }}</span>
+      {% endif %}
+
+      <h2>{{ section.settings.heading | escape }}</h2>
+
+      <div class="lux-social-intro lux-social-intro--copy">
+        {% if section.settings.intro != blank %}
+          <p>{{ section.settings.intro | escape }}</p>
+        {% endif %}
+
+        {% if section.settings.follow_label != blank %}
+          <a href="{{ follow_link }}">
+            {{ section.settings.follow_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="lux-social-controls lux-social-controls--head" aria-label="Seen in motion carousel controls">
+      <button type="button" data-rv-social-prev aria-label="Previous">←</button>
+      <button type="button" data-rv-social-next aria-label="Next">→</button>
+    </div>
+  </div>
+
+
+  <div class="lux-social-rail" data-rv-social-rail>
+
+    {% for block in section.blocks %}
+
+      {% liquid
+        assign card_class = ''
+
+        case block.settings.card_style
+          when 'lead'
+            assign card_class = ' lux-social-card--lead'
+          when 'high'
+            assign card_class = ' lux-social-card--high'
+          when 'low'
+            assign card_class = ' lux-social-card--low'
+        endcase
+
+        assign card_product = block.settings.product
+        assign pin_title = block.settings.product_title
+
+        if card_product != blank
+          assign pin_title = card_product.title
+        endif
+
+        assign pin_link = block.settings.product_link
+
+        if card_product != blank
+          assign pin_link = card_product.url
+        endif
+
+        if pin_link == blank
+          assign pin_link = '#new'
+        endif
+      %}
+
+      <article
+        class="lux-social-card{{ card_class }}"
+        {{ block.shopify_attributes }}
+      >
+
+        {% if block.settings.image != blank %}
+
+          {{
+            block.settings.image
+            | image_url: width: 1800
+            | image_tag:
+              loading: 'lazy',
+              widths: '320,420,640,800,1000,1200,1500,1800',
+              sizes: '(max-width: 640px) 48vw, (max-width: 980px) 52vw, 32vw',
+              alt: block.settings.alt_text
+          }}
+
+        {% elsif forloop.index <= 4 %}
+
+          {% assign social_fallback = 'rivarie-social-' | append: forloop.index | append: '.webp' %}
+
+          <img
+            alt="{{ block.settings.alt_text | escape }}"
+            src="{{ social_fallback | asset_url }}"
+            loading="lazy"
+          >
+
+        {% else %}
+
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+
+        {% endif %}
+
+
+        <div class="lux-social-label">
+          <span>{{ block.settings.number | escape }}</span>
+          <span>{{ block.settings.location | escape }}</span>
+        </div>
+
+
+        {% if block.settings.show_pin %}
+
+          <div
+            class="lux-shopspot lux-shopspot--{{ block.settings.pop_side }}"
+            style="--x:{{ block.settings.pin_x }}%;--y:{{ block.settings.pin_y }}%"
+          >
+
+            <button
+              aria-expanded="false"
+              class="lux-pin"
+              data-detail="{{ block.settings.product_detail | escape }}"
+              data-product="{{ pin_title | escape }}"
+              type="button"
+            >
+              +
+            </button>
+
+            <div
+              aria-label="{{ pin_title | escape }} product preview"
+              class="lux-pin-pop"
+              role="dialog"
+            >
+
+              <div class="lux-pin-product">
+
+                <div class="lux-pin-thumb">
+
+                  {% if block.settings.product_image != blank %}
+
+                    {{
+                      block.settings.product_image
+                      | image_url: width: 400
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: pin_title
+                    }}
+
+                  {% elsif card_product != blank and card_product.featured_image != blank %}
+
+                    {{
+                      card_product.featured_image
+                      | image_url: width: 400
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: pin_title
+                    }}
+
+                  {% else %}
+
+                    {% case block.settings.fallback_thumb %}
+
+                      {% when '1' %}
+                        <img
+                          alt="{{ pin_title | escape }}"
+                          src="{{ 'rivarie-product-1-primary.webp' | asset_url }}"
+                          loading="lazy"
+                        >
+
+                      {% when '2' %}
+                        <img
+                          alt="{{ pin_title | escape }}"
+                          src="{{ 'rivarie-product-2-primary.webp' | asset_url }}"
+                          loading="lazy"
+                        >
+
+                      {% when '3' %}
+                        <img
+                          alt="{{ pin_title | escape }}"
+                          src="{{ 'rivarie-product-3-primary.webp' | asset_url }}"
+                          loading="lazy"
+                        >
+
+                      {% when '4' %}
+                        <img
+                          alt="{{ pin_title | escape }}"
+                          src="{{ 'rivarie-product-4-primary.webp' | asset_url }}"
+                          loading="lazy"
+                        >
+
+                      {% else %}
+                        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+
+                    {% endcase %}
+
+                  {% endif %}
+
+                </div>
+
+                <div class="lux-pin-body">
+
+                  <small>
+                    {{ section.settings.pin_kicker | escape }}
+                  </small>
+
+                  <strong>
+                    {{ pin_title | escape }}
+                  </strong>
+
+                  <span>
+                    {{ block.settings.product_detail | escape }}
+                  </span>
+
+                  <a href="{{ pin_link }}">
+                    {{ section.settings.pin_link_label | escape }}
+                    <i>↗</i>
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        {% endif %}
+
+        {% if card_product != blank %}
+          {% assign quick_variant = card_product.selected_or_first_available_variant %}
+          <button
+            class="lux-social-quick-add"
+            type="button"
+            data-rv-card-quick-add
+            data-variant-id="{{ quick_variant.id }}"
+            data-product-url="{{ card_product.url }}"
+            {% unless quick_variant.available %}disabled{% endunless %}
+            aria-label="{% if quick_variant.available %}Quick add {{ card_product.title | escape }}{% else %}{{ card_product.title | escape }} is sold out{% endif %}"
+          >
+            <span>{% if quick_variant.available %}Quick add{% else %}Sold out{% endif %}</span>
+            <i aria-hidden="true">{% if quick_variant.available %}+{% else %}–{% endif %}</i>
+          </button>
+        {% endif %}
+
+      </article>
+
+    {% endfor %}
+
+  </div>
+
+
+  <div class="lux-social-foot shell">
+    <span>{{ section.settings.foot_left | escape }}</span>
+    <span>{{ section.settings.foot_right | escape }}</span>
+  </div>
+
+</section>
+
+
+<style>
+
+
+
+  /* =====================================
+     PHOTO SIZE — DESKTOP
+     Slightly smaller by default
+     ===================================== */
+
+  @media(min-width:641px){
+
+    /* REAL DESKTOP SPACE BETWEEN COMPLETE CARDS */
+    #shopify-section-{{ section.id }} .lux-social-rail{
+      display:flex !important;
+      flex-wrap:nowrap !important;
+      gap:{{ section.settings.desktop_photo_gap }}px !important;
+      column-gap:{{ section.settings.desktop_photo_gap }}px !important;
+      row-gap:0 !important;
+      overflow-x:auto !important;
+      overflow-y:hidden !important;
+      scroll-snap-type:x mandatory !important;
+      scroll-behavior:smooth !important;
+      scrollbar-width:none !important;
+      overscroll-behavior-inline:contain !important;
+      padding:0 max(24px,calc((100vw - 1440px)/2)) 12px !important;
+    }
+    #shopify-section-{{ section.id }} .lux-social-rail::-webkit-scrollbar{display:none !important;}
+
+    #shopify-section-{{ section.id }} .lux-social-card,
+    #shopify-section-{{ section.id }} .lux-social-card--lead,
+    #shopify-section-{{ section.id }} .lux-social-card--high,
+    #shopify-section-{{ section.id }} .lux-social-card--low{
+      flex:0 0 {{ section.settings.desktop_photo_width }}vw !important;
+
+      width:{{ section.settings.desktop_photo_width }}vw !important;
+      min-width:{{ section.settings.desktop_photo_width }}vw !important;
+      max-width:{{ section.settings.desktop_photo_width }}vw !important;
+
+      margin-left:0 !important;
+      margin-right:0 !important;
+
+      box-sizing:border-box !important;
+      scroll-snap-align:start !important;
+    }
+
+  }
+
+  @media(max-width:640px){
+
+    #shopify-section-{{ section.id }} .lux-social{
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      overflow:visible !important;
+    }
+
+
+    /* =====================================
+       HEADER — ALIGN WITH PHOTO GRID
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-head.shell{
+      display:block !important;
+
+      width:100% !important;
+      max-width:none !important;
+
+      margin-left:0 !important;
+      margin-right:0 !important;
+      margin-bottom:24px !important;
+
+      padding-left:24px !important;
+      padding-right:24px !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-head h2{
+      margin-left:0 !important;
+      margin-right:0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-intro{
+      margin-top:12px !important;
+      margin-left:0 !important;
+      margin-right:0 !important;
+
+      max-width:100% !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-intro p{
+      margin:0 0 10px !important;
+
+      max-width:100% !important;
+
+      font-size:13px !important;
+      line-height:1.45 !important;
+    }
+
+
+    /* =====================================
+       2 PHOTOS PER ROW
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-rail{
+      display:grid !important;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr)) !important;
+
+      grid-auto-flow:row !important;
+      grid-auto-columns:auto !important;
+
+      gap:
+        {{ section.settings.mobile_row_gap }}px
+        {{ section.settings.mobile_column_gap }}px
+        !important;
+
+      width:100% !important;
+
+      padding-left:24px !important;
+      padding-right:24px !important;
+
+      margin:0 !important;
+
+      box-sizing:border-box !important;
+
+      overflow:visible !important;
+      scroll-snap-type:none !important;
+    }
+
+
+    /* =====================================
+       REMOVE DESKTOP CARD STYLES
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-card,
+    #shopify-section-{{ section.id }} .lux-social-card--lead,
+    #shopify-section-{{ section.id }} .lux-social-card--high,
+    #shopify-section-{{ section.id }} .lux-social-card--low{
+
+      position:relative !important;
+
+      display:block !important;
+
+      width:100% !important;
+      min-width:0 !important;
+      max-width:none !important;
+
+      justify-self:stretch !important;
+
+      height:auto !important;
+      min-height:0 !important;
+      max-height:none !important;
+
+      aspect-ratio:auto !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      transform:none !important;
+      translate:none !important;
+
+      background:transparent !important;
+      background-image:none !important;
+
+      border-radius:0 !important;
+
+      overflow:visible !important;
+
+      flex:none !important;
+
+      scroll-snap-align:none !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-card::before,
+    #shopify-section-{{ section.id }} .lux-social-card::after{
+      display:none !important;
+      content:none !important;
+    }
+
+
+    /* =====================================
+       MOBILE IMAGE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-card > img,
+    #shopify-section-{{ section.id }} .lux-social-card > svg{
+
+      position:relative !important;
+      inset:auto !important;
+
+      display:block !important;
+
+      width:100% !important;
+
+      height:auto !important;
+
+      min-height:0 !important;
+      max-height:none !important;
+
+      aspect-ratio:4 / 5 !important;
+
+      object-fit:cover !important;
+      object-position:center !important;
+
+      border-radius:22px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+    }
+
+
+    /* =====================================
+       IMAGE CAPTION
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-label{
+
+      position:static !important;
+
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:space-between !important;
+
+      width:100% !important;
+
+      margin:7px 0 0 !important;
+      padding:0 2px !important;
+
+      gap:5px !important;
+
+      color:inherit !important;
+
+      font-size:8px !important;
+      line-height:1.2 !important;
+
+      letter-spacing:.04em !important;
+
+      transform:none !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-label span:first-child{
+      flex:0 0 auto;
+      opacity:.5;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-label span:last-child{
+      flex:1;
+
+      min-width:0;
+
+      overflow:hidden;
+
+      white-space:nowrap;
+      text-overflow:ellipsis;
+
+      text-align:right;
+    }
+
+
+    /* =====================================
+       SHOP PIN
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-shopspot{
+      position:absolute !important;
+
+      left:var(--x) !important;
+      top:var(--y) !important;
+
+      transform:translate(-50%,-50%) !important;
+
+      z-index:5 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-pin{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:30px !important;
+      height:30px !important;
+
+      min-width:30px !important;
+      min-height:30px !important;
+
+      padding:0 !important;
+
+      font-size:17px !important;
+      line-height:1 !important;
+    }
+
+
+    /* =====================================
+       PRODUCT POPOVER
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-pin-pop{
+      width:210px !important;
+      max-width:calc(100vw - 24px) !important;
+
+      box-sizing:border-box !important;
+
+      overflow:visible !important;
+
+      translate:var(--rv-mobile-pop-shift, 0px) 0 !important;
+
+      z-index:100 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-shopspot{
+      overflow:visible !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-pin-product{
+      width:100% !important;
+      max-width:100% !important;
+      min-width:0 !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-pin-thumb{
+      flex:0 0 58px !important;
+
+      width:58px !important;
+      min-width:58px !important;
+      max-width:58px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-pin-body{
+      min-width:0 !important;
+
+      overflow:visible !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-pin-body strong,
+    #shopify-section-{{ section.id }} .lux-pin-body span,
+    #shopify-section-{{ section.id }} .lux-pin-body small,
+    #shopify-section-{{ section.id }} .lux-pin-body a{
+      max-width:100% !important;
+
+      white-space:normal !important;
+
+      overflow:visible !important;
+
+      text-overflow:clip !important;
+
+      overflow-wrap:anywhere !important;
+      word-break:normal !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .lux-social-card.rv-pin-open{
+      z-index:50 !important;
+    }
+
+
+    /* =====================================
+       HIDE DESKTOP DRAG NOTE
+       ===================================== */
+
+    #shopify-section-{{ section.id }} .lux-social-foot{
+      display:none !important;
+    }
+
+  }
+
+
+
+  /* Seen in motion controls + right-side quick add */
+  #shopify-section-{{ section.id }} .lux-social-intro{display:flex;flex-direction:column;align-items:flex-start}
+  #shopify-section-{{ section.id }} .lux-social-controls{display:flex;gap:8px;margin-top:18px;margin-left:auto}
+  #shopify-section-{{ section.id }} .lux-social-controls button{width:44px;height:44px;border:1px solid rgba(20,20,20,.16);border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;font-size:18px;line-height:1;transition:background .22s ease,color .22s ease,transform .22s ease}
+  #shopify-section-{{ section.id }} .lux-social-controls button:hover{background:#141414;color:#fff;transform:translateY(-1px)}
+  #shopify-section-{{ section.id }} .lux-social-rail{scroll-behavior:smooth!important}
+  #shopify-section-{{ section.id }} .lux-social-quick-add{position:absolute;z-index:7;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 13px 0 15px;border:0;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:#141414;box-shadow:0 7px 24px rgba(20,20,20,.11);font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:transform .24s ease,background .24s ease,color .24s ease}
+  #shopify-section-{{ section.id }} .lux-social-quick-add i{font-style:normal;font-size:18px;line-height:1;font-weight:300}
+  #shopify-section-{{ section.id }} .lux-social-quick-add:hover{background:#141414;color:#fff;transform:translateY(-2px)}
+  #shopify-section-{{ section.id }} .lux-social-quick-add:disabled{opacity:.58;cursor:not-allowed}
+  #shopify-section-{{ section.id }} .lux-social-card:has(.lux-social-quick-add) .lux-social-label{padding-right:100px}
+  @media(max-width:640px){#shopify-section-{{ section.id }} .lux-social-controls{display:none!important}#shopify-section-{{ section.id }} .lux-social-quick-add{right:8px;bottom:28px;min-height:36px;padding:0 10px 0 12px;font-size:8px}#shopify-section-{{ section.id }} .lux-social-card:has(.lux-social-quick-add) .lux-social-label{padding-right:0}}
+
+  /* V1 shoppable marker: product preview is visible on hover/focus and remains tappable on touch. */
+  #shopify-section-{{ section.id }} .lux-pin-pop{
+    opacity:0 !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    transform:translateY(6px) scale(.985) !important;
+    transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s !important;
+  }
+  #shopify-section-{{ section.id }} .lux-shopspot:hover .lux-pin-pop,
+  #shopify-section-{{ section.id }} .lux-shopspot:focus-within .lux-pin-pop,
+  #shopify-section-{{ section.id }} .lux-shopspot.is-open .lux-pin-pop{
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:translateY(0) scale(1) !important;
+    transition-delay:0s !important;
+  }
+  #shopify-section-{{ section.id }} .lux-shopspot:hover .lux-pin,
+  #shopify-section-{{ section.id }} .lux-shopspot:focus-within .lux-pin,
+  #shopify-section-{{ section.id }} .lux-shopspot.is-open .lux-pin{
+    transform:scale(1.08) !important;
+  }
+
+</style>
+
+
+
+<script>
+  (function(){
+
+    var section = document.getElementById('shopify-section-{{ section.id }}');
+
+    if (!section){
+      return;
+    }
+
+
+    var pins = section.querySelectorAll('.lux-pin');
+
+
+    function fitPopover(pin){
+
+      if (window.innerWidth > 640){
+        return;
+      }
+
+
+      var spot = pin.closest('.lux-shopspot');
+
+      if (!spot){
+        return;
+      }
+
+
+      var popover = spot.querySelector('.lux-pin-pop');
+      var card = pin.closest('.lux-social-card');
+
+      if (!popover){
+        return;
+      }
+
+
+      if (card){
+        card.classList.toggle(
+          'rv-pin-open',
+          pin.getAttribute('aria-expanded') === 'true'
+        );
+      }
+
+
+      popover.style.setProperty(
+        '--rv-mobile-pop-shift',
+        '0px'
+      );
+
+
+      requestAnimationFrame(function(){
+
+        requestAnimationFrame(function(){
+
+          var rect = popover.getBoundingClientRect();
+
+          if (!rect.width){
+            return;
+          }
+
+
+          var gutter = 12;
+          var shift = 0;
+
+
+          if (rect.left < gutter){
+            shift += gutter - rect.left;
+          }
+
+
+          if ((rect.right + shift) > (window.innerWidth - gutter)){
+            shift -=
+              (rect.right + shift) -
+              (window.innerWidth - gutter);
+          }
+
+
+          popover.style.setProperty(
+            '--rv-mobile-pop-shift',
+            shift + 'px'
+          );
+
+        });
+
+      });
+
+    }
+
+
+    pins.forEach(function(pin){
+
+      pin.addEventListener('click', function(){
+
+        window.setTimeout(function(){
+
+          pins.forEach(function(otherPin){
+
+            var otherCard =
+              otherPin.closest('.lux-social-card');
+
+            if (otherCard && otherPin !== pin){
+              otherCard.classList.remove('rv-pin-open');
+            }
+
+          });
+
+
+          fitPopover(pin);
+
+        }, 0);
+
+      });
+
+
+      var observer = new MutationObserver(function(){
+
+        fitPopover(pin);
+
+      });
+
+
+      observer.observe(
+        pin,
+        {
+          attributes:true,
+          attributeFilter:['aria-expanded']
+        }
+      );
+
+    });
+
+
+    window.addEventListener(
+      'resize',
+      function(){
+
+        pins.forEach(function(pin){
+
+          if (
+            pin.getAttribute('aria-expanded') === 'true'
+          ){
+            fitPopover(pin);
+          }
+
+        });
+
+      },
+      {
+        passive:true
+      }
+    );
+
+    var rail = section.querySelector('[data-rv-social-rail]');
+    var prev = section.querySelector('[data-rv-social-prev]');
+    var next = section.querySelector('[data-rv-social-next]');
+    function scrollRail(direction){
+      if (!rail) return;
+      var cards = rail.querySelectorAll('.lux-social-card');
+      if (!cards.length) return;
+      var current = rail.scrollLeft;
+      var targetCard = null;
+      if (direction > 0){
+        for (var i=0;i<cards.length;i++){
+          if (cards[i].offsetLeft > current + 8){ targetCard = cards[i]; break; }
+        }
+        if (!targetCard) targetCard = cards[0];
+      } else {
+        for (var j=cards.length-1;j>=0;j--){
+          if (cards[j].offsetLeft < current - 8){ targetCard = cards[j]; break; }
+        }
+        if (!targetCard) targetCard = cards[cards.length-1];
+      }
+      var left = Math.max(0,targetCard.offsetLeft - parseFloat(window.getComputedStyle(rail).paddingLeft || 0));
+      if (typeof rail.scrollTo === 'function') rail.scrollTo({left:left,behavior:'smooth'});
+      else rail.scrollLeft = left;
+    }
+    if (prev) prev.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();scrollRail(-1)});
+    if (next) next.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();scrollRail(1)});
+
+  })();
+</script>
+
+
+
+<style id="rv-social-carousel-final">
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .lux-social-rail{
+      display:flex!important;
+      flex-wrap:nowrap!important;
+      overflow-x:auto!important;
+      overflow-y:hidden!important;
+      scroll-snap-type:x mandatory!important;
+      scrollbar-width:none!important;
+      touch-action:pan-x!important;
+    }
+    #shopify-section-{{ section.id }} .lux-social-card,
+    #shopify-section-{{ section.id }} .lux-social-card--lead,
+    #shopify-section-{{ section.id }} .lux-social-card--high,
+    #shopify-section-{{ section.id }} .lux-social-card--low{
+      flex:0 0 clamp(340px,32vw,520px)!important;
+      width:clamp(340px,32vw,520px)!important;
+      min-width:clamp(340px,32vw,520px)!important;
+      max-width:clamp(340px,32vw,520px)!important;
+      scroll-snap-align:start!important;
+    }
+  }
+</style>
+
+
+<style id="rv-social-heading-layout-refine">
+  /* =========================================================
+     SEEN IN MOTION — HEADER LAYOUT
+     Copy stays below the title; right side is reserved for arrows.
+     ========================================================= */
+
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .lux-social-head.shell{
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) auto !important;
+      align-items:end !important;
+      gap:clamp(48px,7vw,120px) !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-title-block{
+      min-width:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-title-block h2{
+      margin-bottom:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-intro--copy{
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:flex-start !important;
+
+      width:min(100%,560px) !important;
+      max-width:560px !important;
+
+      margin-top:24px !important;
+      margin-left:0 !important;
+      margin-right:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-intro--copy p{
+      width:100% !important;
+      max-width:46ch !important;
+
+      margin:0 0 18px !important;
+
+      font-size:14px !important;
+      line-height:1.55 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-intro--copy a{
+      display:inline-flex !important;
+      width:max-content !important;
+      max-width:100% !important;
+      margin:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-controls--head{
+      align-self:end !important;
+
+      display:flex !important;
+      align-items:center !important;
+      justify-content:flex-end !important;
+
+      gap:8px !important;
+
+      margin:0 0 2px auto !important;
+    }
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .lux-social-title-block{
+      width:100% !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-intro--copy{
+      margin-top:14px !important;
+      margin-left:0 !important;
+      margin-right:0 !important;
+      max-width:100% !important;
+    }
+
+    #shopify-section-{{ section.id }} .lux-social-intro--copy p{
+      margin:0 0 12px !important;
+      max-width:100% !important;
+    }
+
+    /* Existing mobile behavior keeps carousel arrows hidden. */
+    #shopify-section-{{ section.id }} .lux-social-controls--head{
+      display:none !important;
+    }
+  }
+</style>
+
+
+
+<style id="rv-social-title-size-refine">
+  #shopify-section-{{ section.id }} .lux-social-head h2,
+  #shopify-section-{{ section.id }} .lux-social-title-block h2{
+    font-size:clamp(31px,3.2vw,50px) !important;
+    line-height:.98 !important;
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .lux-social-head h2,
+    #shopify-section-{{ section.id }} .lux-social-title-block h2{
+      font-size:31px !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE social",
+
+  "settings": [
+
+    {
+      "type":"text",
+      "id":"anchor_id",
+      "label":"Section anchor",
+      "default":"instagram"
+    },
+
+    {
+      "type":"text",
+      "id":"kicker",
+      "label":"Kicker",
+      "default":"@RIVARIEACTIVE / COMMUNITY"
+    },
+
+    {
+      "type":"text",
+      "id":"heading",
+      "label":"Heading",
+      "default":"Seen in motion."
+    },
+
+    {
+      "type":"textarea",
+      "id":"intro",
+      "label":"Intro",
+      "default":"Campaign moments, studio rituals and everyday uniforms. Hover or tap a marker to shop what is worn."
+    },
+
+    {
+      "type":"text",
+      "id":"follow_label",
+      "label":"Follow link label",
+      "default":"Follow @rivarieactive ↗"
+    },
+
+    {
+      "type":"url",
+      "id":"follow_link",
+      "label":"Follow link"
+    },
+
+    {
+      "type":"text",
+      "id":"pin_kicker",
+      "label":"Product popover kicker",
+      "default":"SHOP THE LOOK"
+    },
+
+    {
+      "type":"text",
+      "id":"pin_link_label",
+      "label":"Product popover link",
+      "default":"View product"
+    },
+
+    {
+      "type":"text",
+      "id":"foot_left",
+      "label":"Footer note left",
+      "default":"Drag to explore"
+    },
+
+    {
+      "type":"text",
+      "id":"foot_right",
+      "label":"Footer note right",
+      "default":"Hover or tap + to preview the product."
+    },
+
+    {
+      "type":"header",
+      "content":"Photo sizing"
+    },
+
+    {
+      "type":"range",
+      "id":"desktop_photo_width",
+      "min":22,
+      "max":38,
+      "step":1,
+      "unit":"vw",
+      "label":"Desktop photo width",
+      "default":29,
+      "info":"29vw is slightly smaller than the original layout."
+    },
+
+
+    {
+      "type":"range",
+      "id":"desktop_photo_gap",
+      "min":4,
+      "max":60,
+      "step":1,
+      "unit":"px",
+      "label":"Desktop space between cards",
+      "default":24
+    },
+
+    {
+      "type":"range",
+      "id":"mobile_column_gap",
+      "min":4,
+      "max":30,
+      "step":1,
+      "unit":"px",
+      "label":"Mobile horizontal space between cards",
+      "default":16
+    },
+
+    {
+      "type":"range",
+      "id":"mobile_row_gap",
+      "min":8,
+      "max":40,
+      "step":1,
+      "unit":"px",
+      "label":"Mobile vertical space between cards",
+      "default":24
+    },
+
+    {
+      "type":"color",
+      "id":"background",
+      "label":"Background",
+      "default":"#FFFFFF"
+    },
+
+    {
+      "type":"range",
+      "id":"padding_top",
+      "min":30,
+      "max":150,
+      "step":2,
+      "unit":"px",
+      "label":"Desktop top",
+      "default":100
+    },
+
+    {
+      "type":"range",
+      "id":"padding_bottom",
+      "min":30,
+      "max":130,
+      "step":2,
+      "unit":"px",
+      "label":"Desktop bottom",
+      "default":84
+    },
+
+    {
+      "type":"range",
+      "id":"padding_top_mobile",
+      "min":20,
+      "max":100,
+      "step":2,
+      "unit":"px",
+      "label":"Mobile top",
+      "default":50
+    },
+
+    {
+      "type":"range",
+      "id":"padding_bottom_mobile",
+      "min":20,
+      "max":90,
+      "step":2,
+      "unit":"px",
+      "label":"Mobile bottom",
+      "default":42
+    }
+
+  ],
+
+  "blocks":[
+
+    {
+      "type":"card",
+      "name":"Social card",
+
+      "settings":[
+
+        {
+          "type":"image_picker",
+          "id":"image",
+          "label":"Image"
+        },
+
+        {
+          "type":"text",
+          "id":"alt_text",
+          "label":"Image alt text",
+          "default":"RIVARIE community movement"
+        },
+
+        {
+          "type":"select",
+          "id":"card_style",
+          "label":"Card position",
+          "default":"default",
+          "options":[
+            {
+              "value":"default",
+              "label":"Standard"
+            },
+            {
+              "value":"lead",
+              "label":"Lead"
+            },
+            {
+              "value":"high",
+              "label":"High"
+            },
+            {
+              "value":"low",
+              "label":"Low"
+            }
+          ]
+        },
+
+        {
+          "type":"text",
+          "id":"number",
+          "label":"Number",
+          "default":"01"
+        },
+
+        {
+          "type":"text",
+          "id":"location",
+          "label":"Caption",
+          "default":"GOLDEN HOUR / HOBOKEN"
+        },
+
+        {
+          "type":"checkbox",
+          "id":"show_pin",
+          "label":"Show shoppable pin",
+          "default":false
+        },
+
+        {
+          "type":"range",
+          "id":"pin_x",
+          "min":5,
+          "max":95,
+          "step":1,
+          "unit":"%",
+          "label":"Pin horizontal position",
+          "default":50
+        },
+
+        {
+          "type":"range",
+          "id":"pin_y",
+          "min":5,
+          "max":95,
+          "step":1,
+          "unit":"%",
+          "label":"Pin vertical position",
+          "default":50
+        },
+
+        {
+          "type":"select",
+          "id":"pop_side",
+          "label":"Popover preference",
+          "default":"right",
+          "options":[
+            {
+              "value":"right",
+              "label":"Right"
+            },
+            {
+              "value":"left",
+              "label":"Left"
+            }
+          ]
+        },
+
+        {
+          "type":"product",
+          "id":"product",
+          "label":"Shopify product"
+        },
+
+        {
+          "type":"image_picker",
+          "id":"product_image",
+          "label":"Popover image override"
+        },
+
+        {
+          "type":"text",
+          "id":"product_title",
+          "label":"Fallback product title",
+          "default":"RIVARIE piece"
+        },
+
+        {
+          "type":"text",
+          "id":"product_detail",
+          "label":"Product detail",
+          "default":"XS–XL"
+        },
+
+        {
+          "type":"url",
+          "id":"product_link",
+          "label":"Fallback product link"
+        },
+
+        {
+          "type":"select",
+          "id":"fallback_thumb",
+          "label":"Preview fallback product image",
+          "default":"1",
+          "options":[
+            {
+              "value":"1",
+              "label":"Product image 1"
+            },
+            {
+              "value":"2",
+              "label":"Product image 2"
+            },
+            {
+              "value":"3",
+              "label":"Product image 3"
+            },
+            {
+              "value":"4",
+              "label":"Product image 4"
+            },
+            {
+              "value":"none",
+              "label":"Placeholder"
+            }
+          ]
+        }
+
+      ]
+    }
+
+  ],
+
+  "max_blocks":8,
+
+  "presets":[
+    {
+      "name":"RIVARIE social",
+      "blocks":[
+        {
+          "type":"card"
+        },
+        {
+          "type":"card"
+        },
+        {
+          "type":"card"
+        },
+        {
+          "type":"card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

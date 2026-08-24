@@ -1,0 +1,390 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_7UtdH6": {
+      "type": "custom-liquid",
+      "name": "Custom liquid",
+      "settings": {
+        "custom_liquid": "<br>",
+        "custom_class": ""
+      }
+    },
+    "rv_hero": {
+      "type": "rivarie-hero",
+      "blocks": {
+        "natural": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/result-3_d78a76de-5e71-4bb3-bc00-6f4fd2a60113.png",
+            "image_mobile": "shopify://shop_images/White_High-Waist_Athletic_Shorts_Jungle_Retreat_Flow_copy.jpg",
+            "image_alt": "RIVARIE activewear in a natural landscape",
+            "layout_mode": "custom",
+            "text_horizontal": "left",
+            "text_vertical": "middle",
+            "text_tone": "light",
+            "image_focus_x": 0,
+            "image_focus_y": 55,
+            "image_focus_x_mobile": 28,
+            "image_focus_y_mobile": 50,
+            "kicker": "",
+            "heading": "Strength in<br> softness.",
+            "text": "Rivarie is activewear inspired by nature’s balance."
+          }
+        },
+        "performance": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Horizontal_20_43a6914e-6cf3-446e-bced-6433990877b0.png",
+            "image_mobile": "shopify://shop_images/result-2_copy_2.png",
+            "image_alt": "RIVARIE performance activewear in motion",
+            "layout_mode": "custom",
+            "text_horizontal": "left",
+            "text_vertical": "middle",
+            "text_tone": "light",
+            "image_focus_x": 26,
+            "image_focus_y": 50,
+            "image_focus_x_mobile": 47,
+            "image_focus_y_mobile": 100,
+            "kicker": "",
+            "heading": "Built for how you move.",
+            "text": "Feather-light, sculpting pieces that bring calm, balance and effortless performance to modern life."
+          }
+        },
+        "street": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Horizontal_1.png",
+            "image_alt": "RIVARIE studio-to-street activewear",
+            "layout_mode": "auto",
+            "text_horizontal": "left",
+            "text_vertical": "middle",
+            "text_tone": "light",
+            "image_focus_x": 50,
+            "image_focus_y": 50,
+            "image_focus_x_mobile": 42,
+            "image_focus_y_mobile": 50,
+            "kicker": "",
+            "heading": "Rooted in intention. Made to move.",
+            "text": "Made for the studio, the street and every version of movement in between."
+          }
+        }
+      },
+      "block_order": [
+        "natural",
+        "performance",
+        "street"
+      ],
+      "settings": {
+        "anchor_id": "top",
+        "image": "shopify://shop_images/xcsdvr.png",
+        "image_mobile": "shopify://shop_images/f208d708c3fb10e48e7cb245d4153185.png",
+        "image_alt": "",
+        "kicker": "NEW SEASON",
+        "heading": "Softness in strength.",
+        "text": "Rivarie is activewear inspired by nature’s balance. Soft where you want softness. Strong where you need strength.",
+        "primary_label": "Shop new arrivals",
+        "primary_link": "shopify://collections/shop",
+        "autoplay": true,
+        "autoplay_seconds": 6,
+        "show_arrows": true,
+        "header_overlay_strength": 45,
+        "copy_overlay_strength": 55,
+        "height_desktop": 92,
+        "height_mobile": 86,
+        "min_height": 690,
+        "min_height_mobile": 620,
+        "radius": 34,
+        "radius_mobile": 24,
+        "outer_gutter": 12,
+        "outer_gutter_mobile": 8,
+        "media_type": "image",
+        "image_position": 47,
+        "image_position_mobile": 50,
+        "heading_text_spacing": 12,
+        "heading_text_spacing_mobile": 2,
+        "secondary_label": "",
+        "secondary_link": "",
+        "sidecopy": "",
+        "show_orbit": true,
+        "orbit_label": "EXPLORE",
+        "orbit_small": "SS26",
+        "orbit_aria": "Explore the RIVARIE campaign",
+        "overlay_opacity": 100,
+        "padding_bottom": 38,
+        "padding_bottom_mobile": 32
+      }
+    },
+    "rv_launch": {
+      "type": "rivarie-launch-edit",
+      "settings": {
+        "anchor_id": "new",
+        "kicker": "",
+        "heading": "The launch edit.",
+        "intro": "",
+        "shop_all_label": "",
+        "shop_all_link": "shopify://collections/shop",
+        "show_filters": false,
+        "filter_1_label": "Shop",
+        "collection_1": "shop",
+        "filter_2_label": "Leggings",
+        "collection_2": "",
+        "filter_3_label": "Pants",
+        "collection_3": "",
+        "filter_4_label": "Tops & Tanks",
+        "collection_4": "",
+        "filter_5_label": "",
+        "collection_5": "",
+        "products_to_show": 5,
+        "show_collection_link": false,
+        "collection_link_label": "View full collection",
+        "empty_collection_text": "No products available in this collection yet.",
+        "available_sizes_label": "Available sizes",
+        "quick_add_label": "Quick add",
+        "sold_out_label": "Out of stock",
+        "from_label": "From",
+        "show_size_tray": true,
+        "show_collection_swatches": true,
+        "show_product_type": false,
+        "columns": 4,
+        "padding_top": 42,
+        "padding_bottom": 52,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 30
+      }
+    },
+    "rv_bw_film": {
+      "type": "rivarie-bw-film",
+      "settings": {
+        "anchor_id": "story",
+        "video": "shopify://files/videos/Rivarie_BTS_10s_BW.mp4",
+        "kicker": "BEHIND THE MOVEMENT",
+        "heading": "Designed for movement.",
+        "text": "Grounded in the fluid strength of water, wind, and stone, our designs move with your body not against it.",
+        "cta_label": "DISCOVER RIVARIE",
+        "cta_link": "shopify://collections/shop",
+        "background": "#ede6e0",
+        "card_background": "#f2f1ec"
+      }
+    },
+    "rv_system": {
+      "type": "rivarie-system",
+      "blocks": {
+        "studio": {
+          "type": "mode",
+          "settings": {
+            "tab_label": "Studio / Pilates",
+            "eyebrow": "Studio + Pilates",
+            "heading": "Soft control.",
+            "text": "Feather-touch layers for Pilates, yoga and low-impact studio movement.",
+            "link_label": "Shop studio",
+            "link": "shopify://collections/yoga",
+            "image": "shopify://shop_images/studio.png",
+            "image_mobile": "shopify://shop_images/result-3_copy.png"
+          }
+        },
+        "train": {
+          "type": "mode",
+          "settings": {
+            "tab_label": "Train",
+            "eyebrow": "Train",
+            "heading": "Quiet strength.",
+            "text": "Supportive stretch and clean lines that stay out of the way when the pace picks up.",
+            "link_label": "Shop train",
+            "link": "shopify://collections/gym-training",
+            "image": "shopify://shop_images/newbanner-top.png",
+            "image_mobile": "shopify://shop_images/result-2_2.png"
+          }
+        },
+        "everyday": {
+          "type": "mode",
+          "settings": {
+            "tab_label": "Everyday",
+            "eyebrow": "Everyday",
+            "heading": "After the movement.",
+            "text": "Refined silhouettes designed to transition from workout to the rest of the day.",
+            "link_label": "Shop everyday",
+            "link": "shopify://collections/elevated-everyday",
+            "image": "shopify://shop_images/sdxdf.png",
+            "image_mobile": "shopify://shop_images/Generated_with_Kive.ai_-_Use_Image_1_only_as_the_shape_reference_for_the_camisole_neckline._Edit_only_the_woman_s_white_top_in_the_walking_scene._Replace_the_current_rounded_scoop_U_n.png"
+          }
+        }
+      },
+      "block_order": [
+        "studio",
+        "train",
+        "everyday"
+      ],
+      "settings": {
+        "anchor_id": "shop",
+        "kicker": "MADE FOR EVERY VERSION OF MOVEMENT",
+        "heading": "Shop by activity",
+        "intro": "Studio focus, high-energy movement and everyday wear —\n one considered system, designed to move with you.",
+        "overlay_opacity": 100,
+        "stage_height": 78,
+        "stage_height_mobile": 76,
+        "min_height": 620,
+        "min_height_mobile": 600,
+        "radius": 28,
+        "radius_mobile": 22,
+        "padding_top": 54,
+        "padding_bottom": 0,
+        "padding_top_mobile": 26,
+        "padding_bottom_mobile": 0,
+        "mobile_heading_intro_spacing": 14,
+        "mobile_title_text_spacing": 8
+      }
+    },
+    "rv_social": {
+      "type": "rivarie-social",
+      "blocks": {
+        "s1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/02_IMG_5090.jpg",
+            "alt_text": "RIVARIE community look in tonal activewear",
+            "card_style": "lead",
+            "number": "",
+            "location": "",
+            "show_pin": true,
+            "pin_x": 52,
+            "pin_y": 46,
+            "pop_side": "right",
+            "product": "halo-strappy-bralette",
+            "product_title": "Halo Strappy Bralette",
+            "product_detail": "Wild Indigo- XS–XL",
+            "product_link": "",
+            "fallback_thumb": "1"
+          }
+        },
+        "s2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/01_PRIMARY_LIFESTYLE_IMG_5299.jpg",
+            "alt_text": "RIVARIE movement in wildflowers",
+            "card_style": "high",
+            "number": "",
+            "location": "",
+            "show_pin": true,
+            "pin_x": 54,
+            "pin_y": 58,
+            "pop_side": "left",
+            "product": "glide-zipper-jumpsuit",
+            "product_title": "Glide Zipper Jumpsuit",
+            "product_detail": "Alpine Lake · XS–L",
+            "product_link": "",
+            "fallback_thumb": "3"
+          }
+        },
+        "s3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5030_copy_a10f2687-6bef-4681-bbe4-48cc01e79ccd.png",
+            "alt_text": "RIVARIE ivory activewear on sunlit stone",
+            "card_style": "default",
+            "number": "",
+            "location": "",
+            "show_pin": true,
+            "pin_x": 47,
+            "pin_y": 58,
+            "pop_side": "right",
+            "product": "glide-crossover-flare-pant",
+            "product_title": "Halo Halter Tank",
+            "product_detail": "Cedar Bark, XS–XL",
+            "product_link": "",
+            "fallback_thumb": "1"
+          }
+        },
+        "s4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5618.jpg",
+            "alt_text": "RIVARIE studio movement",
+            "card_style": "low",
+            "number": "",
+            "location": "",
+            "show_pin": true,
+            "pin_x": 72,
+            "pin_y": 56,
+            "pop_side": "left",
+            "product": "eclipse-wrap-top",
+            "product_title": "Studio Bra",
+            "product_detail": "Blush Clay · XS–L",
+            "product_link": "",
+            "fallback_thumb": "2"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "anchor_id": "instagram",
+        "kicker": "@RIVARIEACTIVE / COMMUNITY",
+        "heading": "Seen in motion.",
+        "intro": "Real movement, real styling and community moments. Hover or tap a marker to shop the exact piece.",
+        "follow_label": "Follow @rivarieactive ↗",
+        "follow_link": "https://www.instagram.com/rivarieactive/",
+        "pin_kicker": "SHOP THE LOOK",
+        "pin_link_label": "View product",
+        "foot_left": "",
+        "foot_right": "Hover or tap + to preview the product.",
+        "desktop_photo_width": 26,
+        "desktop_photo_gap": 11,
+        "mobile_column_gap": 10,
+        "mobile_row_gap": 10,
+        "background": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 54,
+        "padding_top_mobile": 36,
+        "padding_bottom_mobile": 24
+      }
+    },
+    "rv_newsletter": {
+      "type": "rivarie-newsletter",
+      "settings": {
+        "anchor_id": "journal",
+        "kicker": "PRIVATE NOTES",
+        "heading": "The quiet list.",
+        "text": "First access to new colour stories, limited drops, studio notes and the pieces we keep reaching for.",
+        "placeholder": "Email address",
+        "button_aria": "Join RIVARIE notes",
+        "success_text": "You're on the list.",
+        "benefit_1": "EARLY ACCESS",
+        "benefit_2": "COLOUR DROPS",
+        "benefit_3": "STUDIO NOTES",
+        "note": "Considered updates only. Unsubscribe any time.",
+        "image": "shopify://shop_images/IMG_5473.jpg",
+        "image_alt": "RIVARIE women in tonal activewear",
+        "show_wordmark": true,
+        "caption_left": "Strength in softness.",
+        "caption_right": "RIVARIE",
+        "background": "#f2f1ec",
+        "card_background": "#141414",
+        "padding_top": 42,
+        "padding_bottom": 72,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 54
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_7UtdH6",
+    "rv_hero",
+    "rv_launch",
+    "rv_bw_film",
+    "rv_system",
+    "rv_social",
+    "rv_newsletter"
+  ]
+}

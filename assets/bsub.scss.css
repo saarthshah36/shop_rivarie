@@ -1,0 +1,1 @@
+/* Legacy Bold Subscriptions compatibility placeholder. */

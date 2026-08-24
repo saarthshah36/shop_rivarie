@@ -1,0 +1,3818 @@
+{% liquid
+  assign desktop_menu = section.settings.menu
+  assign mobile_menu = section.settings.mobile_menu
+  assign shop_by_color_menu = section.settings.shop_by_color_menu
+
+  assign rv_header_transparent = false
+  if section.settings.enable_transparent_header and template.name == 'index'
+    assign rv_header_transparent = true
+  endif
+  if mobile_menu == blank
+    assign mobile_menu = desktop_menu
+  endif
+  assign rv_shop_link = blank
+  assign rv_about_link = blank
+  for menu_link in desktop_menu.links
+    assign nav_key = menu_link.title | strip | downcase
+    if nav_key == 'shop'
+      assign rv_shop_link = menu_link
+    endif
+    if nav_key == 'about' or nav_key == 'about us' or nav_key == 'story' or nav_key == 'our story'
+      assign rv_about_link = menu_link
+    endif
+  endfor
+
+  assign rv_leggings_url = '/collections/leggings'
+  assign rv_tops_url = '/collections/tops-tanks'
+  assign rv_pants_url = '/collections/pants'
+  assign rv_jumpsuit_url = '/collections/jumpsuit'
+  assign rv_capris_url = '/collections/capris'
+  assign rv_shorts_url = '/collections/shorts'
+  assign rv_accessories_url = '/collections/accessories'
+  if rv_shop_link != blank and rv_shop_link.links != blank
+    for child in rv_shop_link.links
+      assign child_key = child.title | strip | downcase
+      if child_key contains 'legging'
+        assign rv_leggings_url = child.url
+      elsif child_key contains 'top' or child_key contains 'tank' or child_key contains 'bra' or child_key contains 'crop'
+        assign rv_tops_url = child.url
+      elsif child_key contains 'pant' or child_key contains 'trouser'
+        assign rv_pants_url = child.url
+      elsif child_key contains 'jumpsuit' or child_key contains 'one piece'
+        assign rv_jumpsuit_url = child.url
+      elsif child_key contains 'capri'
+        assign rv_capris_url = child.url
+      elsif child_key contains 'short'
+        assign rv_shorts_url = child.url
+      elsif child_key contains 'accessor' or child_key contains 'headband'
+        assign rv_accessories_url = child.url
+      endif
+    endfor
+  endif
+%}
+
+<style>
+  :root{
+    --rv-announcement-h:{% if section.settings.show_announcement and section.settings.announcement_text != blank %}{{ section.settings.announcement_height | plus: 4 }}px{% else %}0px{% endif %};
+  }
+</style>
+
+
+{% if section.settings.show_loader %}
+  <div class="loader rv-loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+
+      <div class="loader-logo">
+        {% if section.settings.logo != blank %}
+          {{
+            section.settings.logo
+            | image_url: width: 700
+            | image_tag:
+              loading: 'eager',
+              alt: shop.name
+          }}
+        {% else %}
+          {% render 'rivarie-logo' %}
+        {% endif %}
+      </div>
+
+      <div class="loader-row">
+        <span>{{ section.settings.loader_label | escape }}</span>
+        <span id="count">00</span>
+      </div>
+
+      <div class="loader-line">
+        <div class="loader-bar" id="bar"></div>
+      </div>
+
+    </div>
+  </div>
+{% endif %}
+
+
+{% if section.settings.show_announcement and section.settings.announcement_text != blank %}
+
+  <div
+    class="rv-announcement"
+    style="
+      height:{{ section.settings.announcement_height | plus: 4 }}px;
+      background:{{ section.settings.announcement_bg }};
+      color:{{ section.settings.announcement_text_color }};
+    "
+  >
+
+    {% if section.settings.announcement_link != blank %}
+
+      <a href="{{ section.settings.announcement_link }}">
+        {{ section.settings.announcement_text | escape }}
+      </a>
+
+    {% else %}
+
+      <span>
+        {{ section.settings.announcement_text | escape }}
+      </span>
+
+    {% endif %}
+
+  </div>
+
+{% endif %}
+
+
+<header
+  class="header rv-site-header{% unless rv_header_transparent %} rv-header-solid{% endunless %}"
+  id="header"
+  data-transparent-enabled="{% if rv_header_transparent %}true{% else %}false{% endif %}"
+  style="
+    --rv-config-header-height:{{ section.settings.header_height }}px;
+    --rv-header-bg:{{ section.settings.solid_background }};
+    --rv-header-text:{{ section.settings.solid_text }};
+    --rv-header-transparent-text:{{ section.settings.transparent_text }};
+  "
+>
+
+  <div class="shell header-in">
+
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="nav rv-desktop-nav" aria-label="Primary navigation">
+
+      {% for menu_link in desktop_menu.links %}
+        {% assign rv_nav_key = menu_link.title | strip | downcase %}
+
+        {% if rv_nav_key == 'shop' and section.settings.mega_menu %}
+
+          <div class="rv-nav-item{% if menu_link.links != blank %} has-children{% endif %}">
+            <a href="{{ menu_link.url }}">{{ menu_link.title | escape }}</a>
+
+            {% if menu_link.links != blank %}
+              <div class="rv-nav-dropdown rv-nav-dropdown--mega rv-v1-shop-menu" role="menu" aria-label="{{ menu_link.title | escape }} menu">
+                <div class="rv-v1-shop-menu__inner">
+
+                  <!-- FULL SELECTED SHOP MENU -->
+                  <div class="rv-v1-shop-menu__column rv-v1-shop-menu__column--shop">
+                    <span class="rv-v1-shop-menu__heading">{{ menu_link.title | escape }}</span>
+
+                    <div class="rv-v1-shop-menu__links">
+                      {% for child in menu_link.links %}
+                        <div class="rv-v1-shop-menu__group">
+                          <a
+                            class="rv-v1-shop-menu__link"
+                            href="{{ child.url }}"
+                            role="menuitem"
+                          >
+                            {{ child.title | escape }}
+                          </a>
+
+                          {% if child.links != blank %}
+                            <div class="rv-v1-shop-menu__sublist">
+                              {% for grandchild in child.links %}
+                                <a
+                                  class="rv-v1-shop-menu__sub"
+                                  href="{{ grandchild.url }}"
+                                  role="menuitem"
+                                >
+                                  {{ grandchild.title | escape }}
+                                </a>
+                              {% endfor %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+
+                  <!-- CUSTOMIZABLE SHOP BY COLOR -->
+                  {% if section.settings.show_shop_by_color %}
+                    <div class="rv-v1-shop-menu__column">
+                      <span class="rv-v1-shop-menu__heading">
+                        {{ section.settings.shop_by_color_heading | escape }}
+                      </span>
+
+                      <div class="rv-v1-shop-menu__colors">
+
+                        {% if shop_by_color_menu != blank and shop_by_color_menu.links != blank %}
+
+                          {% for color_link in shop_by_color_menu.links %}
+                            {% liquid
+                              assign rv_color_key = color_link.title | strip | downcase
+                              assign rv_hide_empty_color = false
+
+                              # Hide colors that currently have no products.
+                              if rv_color_key == 'white'
+                                assign rv_hide_empty_color = true
+                              elsif rv_color_key == 'navy blue' or rv_color_key == 'navy'
+                                assign rv_hide_empty_color = true
+                              elsif rv_color_key == 'brown'
+                                assign rv_hide_empty_color = true
+                              elsif rv_color_key == 'burgundy' or rv_color_key == 'burgandy'
+                                assign rv_hide_empty_color = true
+                              elsif rv_color_key == 'twilight fig'
+                                assign rv_hide_empty_color = true
+                              endif
+
+                              assign rv_color_hex = '#D8D8D8'
+                              assign rv_color_filter_value = color_link.title | strip
+                              assign rv_color_display_label = color_link.title | strip
+
+                              # RIVARIE uses Carbon rather than Black.
+                              if rv_color_key == 'black' or rv_color_key == 'carbon'
+                                assign rv_color_filter_value = 'Carbon'
+                                assign rv_color_display_label = 'Carbon'
+                                assign rv_color_hex = '#141414'
+                              elsif rv_color_key == 'white'
+                                assign rv_color_hex = '#FFFFFF'
+                              elsif rv_color_key contains 'driftwood'
+                                assign rv_color_hex = '#4A3B40'
+                              elsif rv_color_key contains 'midnight tide'
+                                assign rv_color_hex = '#1B2A4A'
+                              elsif rv_color_key contains 'river stone'
+                                assign rv_color_hex = '#8D8B86'
+                              elsif rv_color_key contains 'magnolia'
+                                assign rv_color_hex = '#F1EDE4'
+                              elsif rv_color_key contains 'coastal fog'
+                                assign rv_color_hex = '#8CA0B3'
+                              elsif rv_color_key contains 'pink' or rv_color_key contains 'blush clay'
+                                assign rv_color_hex = '#F0C9CE'
+                              elsif rv_color_key contains 'sand dune'
+                                assign rv_color_hex = '#CBB89B'
+                              elsif rv_color_key contains 'wild elderberry'
+                                assign rv_color_hex = '#5D354E'
+                              elsif rv_color_key contains 'sage meadow'
+                                assign rv_color_hex = '#8D9A7C'
+                              elsif rv_color_key contains 'twilight fig'
+                                assign rv_color_hex = '#594052'
+                              elsif rv_color_key contains 'cedar bark' or rv_color_key == 'cedar'
+                                assign rv_color_hex = '#735447'
+                              elsif rv_color_key contains 'wild indigo'
+                                assign rv_color_hex = '#414A69'
+                              elsif rv_color_key contains 'evening mist' or rv_color_key == 'grey' or rv_color_key == 'gray'
+                                assign rv_color_hex = '#57585B'
+                              elsif rv_color_key contains 'alpine lake' or rv_color_key contains 'slate blue'
+                                assign rv_color_hex = '#4F5B6B'
+                              elsif rv_color_key contains 'sandstone'
+                                assign rv_color_hex = '#C3A88B'
+                              elsif rv_color_key contains 'desert bloom'
+                                assign rv_color_hex = '#C7857B'
+                              elsif rv_color_key contains 'alpine mist'
+                                assign rv_color_hex = '#AFBDB8'
+                              elsif rv_color_key contains 'burgundy'
+                                assign rv_color_hex = '#6B1F33'
+                              elsif rv_color_key contains 'navy'
+                                assign rv_color_hex = '#33415E'
+                              elsif rv_color_key contains 'brown'
+                                assign rv_color_hex = '#654A42'
+                              endif
+                            %}
+
+                            {% unless rv_hide_empty_color %}
+                              <a href="{{ routes.all_products_collection_url }}?filter.v.option.color={{ rv_color_filter_value | url_encode }}">
+                                <i style="--rv-color:{{ rv_color_hex }}"></i>
+                                <span>{{ rv_color_display_label | escape }}</span>
+                              </a>
+                            {% endunless %}
+                          {% endfor %}
+
+                        {% else %}
+
+                          <!-- Fallback until a Shop by Color menu is selected -->
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Carbon"><i style="--rv-color:#141414"></i><span>Carbon</span></a>
+
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Driftwood"><i style="--rv-color:#4A3B40"></i><span>Driftwood</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Midnight%20Tide"><i style="--rv-color:#1B2A4A"></i><span>Midnight Tide</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=River%20Stone"><i style="--rv-color:#8D8B86"></i><span>River Stone</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Magnolia"><i style="--rv-color:#F1EDE4"></i><span>Magnolia</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Coastal%20Fog"><i style="--rv-color:#8CA0B3"></i><span>Coastal Fog</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Blush%20Clay"><i style="--rv-color:#F0C9CE"></i><span>Blush Clay</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sand%20Dune"><i style="--rv-color:#CBB89B"></i><span>Sand Dune</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Wild%20Elderberry"><i style="--rv-color:#5D354E"></i><span>Wild Elderberry</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sage%20Meadow"><i style="--rv-color:#8D9A7C"></i><span>Sage Meadow</span></a>
+
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Cedar%20Bark"><i style="--rv-color:#735447"></i><span>Cedar Bark</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Wild%20Indigo"><i style="--rv-color:#414A69"></i><span>Wild Indigo</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Evening%20Mist"><i style="--rv-color:#57585B"></i><span>Evening Mist</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Alpine%20Lake"><i style="--rv-color:#4F5B6B"></i><span>Alpine Lake</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sandstone"><i style="--rv-color:#C3A88B"></i><span>Sandstone</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Desert%20Bloom"><i style="--rv-color:#C7857B"></i><span>Desert Bloom</span></a>
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Alpine%20Mist"><i style="--rv-color:#AFBDB8"></i><span>Alpine Mist</span></a>
+
+                        {% endif %}
+
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  <div class="rv-v1-shop-menu__column rv-v1-shop-menu__column--cta rv-v1-shop-menu__column--image">
+                    {% assign rv_mega_image_link = section.settings.mega_menu_image_link %}
+                    {% if rv_mega_image_link == blank %}
+                      {% assign rv_mega_image_link = menu_link.url %}
+                    {% endif %}
+
+                    <a
+                      class="rv-mega-menu-promo"
+                      href="{{ rv_mega_image_link }}"
+                      aria-label="{{ section.settings.mega_menu_image_label | default: 'Shop the collection' | escape }}"
+                    >
+                      <div class="rv-mega-menu-promo__media">
+                        {% if section.settings.mega_menu_image != blank %}
+                          {{
+                            section.settings.mega_menu_image
+                            | image_url: width: 900
+                            | image_tag:
+                              loading: 'lazy',
+                              widths: '260,360,520,700,900',
+                              sizes: '(min-width: 1100px) 280px, 24vw',
+                              alt: section.settings.mega_menu_image_alt
+                          }}
+                        {% else %}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        {% endif %}
+                      </div>
+
+                      {% if section.settings.mega_menu_image_label != blank %}
+                        <span class="rv-mega-menu-promo__label">
+                          <span>{{ section.settings.mega_menu_image_label | escape }}</span>
+                          <i aria-hidden="true">↗</i>
+                        </span>
+                      {% endif %}
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+        {% elsif menu_link.links != blank %}
+
+          <!-- Any other selected top-level menu with children -->
+          <div class="rv-nav-item has-children">
+            <a href="{{ menu_link.url }}">{{ menu_link.title | escape }}</a>
+
+            <div class="rv-nav-dropdown rv-nav-dropdown--mega rv-v1-shop-menu rv-v1-shop-menu--generic" role="menu" aria-label="{{ menu_link.title | escape }} menu">
+              <div class="rv-v1-shop-menu__inner">
+                <div class="rv-v1-shop-menu__column rv-v1-shop-menu__column--generic">
+                  <span class="rv-v1-shop-menu__heading">{{ menu_link.title | escape }}</span>
+
+                  <div class="rv-v1-shop-menu__links">
+                    {% for child in menu_link.links %}
+                      <div class="rv-v1-shop-menu__group">
+                        <a class="rv-v1-shop-menu__link" href="{{ child.url }}" role="menuitem">
+                          {{ child.title | escape }}
+                        </a>
+
+                        {% if child.links != blank %}
+                          <div class="rv-v1-shop-menu__sublist">
+                            {% for grandchild in child.links %}
+                              <a class="rv-v1-shop-menu__sub" href="{{ grandchild.url }}" role="menuitem">
+                                {{ grandchild.title | escape }}
+                              </a>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        {% else %}
+
+          <div class="rv-nav-item">
+            <a href="{{ menu_link.url }}">{{ menu_link.title | escape }}</a>
+          </div>
+
+        {% endif %}
+      {% endfor %}
+
+    </nav>
+
+
+    <!-- LOGO -->
+
+    <a
+      class="logo-wrap"
+      href="{{ routes.root_url }}"
+      aria-label="{{ shop.name }}"
+      style="width:{{ section.settings.logo_width }}px !important;"
+    >
+
+      {% if section.settings.logo != blank %}
+
+        {{
+          section.settings.logo
+          | image_url: width: 700
+          | image_tag:
+            loading: 'eager',
+            alt: shop.name,
+            class: 'rv-uploaded-logo'
+        }}
+
+      {% else %}
+
+        {% render 'rivarie-logo' %}
+
+      {% endif %}
+
+    </a>
+
+
+    <!-- HEADER ACTIONS -->
+
+    <div class="actions">
+
+      {% if section.settings.show_search %}
+
+        <button class="hide-sm rv-header-action rv-search-trigger" type="button" data-rv-search-open aria-controls="RivarieSearchOverlay" aria-expanded="false" aria-label="Search">
+          <span class="rv-search-trigger__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10.75" cy="10.75" r="6.25" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="rv-search-trigger__label">{{ section.settings.search_label | escape }}</span>
+        </button>
+
+      {% endif %}
+
+
+      {% if section.settings.show_account and shop.customer_accounts_enabled %}
+
+        <a
+          class="hide-sm rv-header-action rv-icon-action rv-account-action"
+          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+          data-rv-account-link
+          aria-label="{{ section.settings.account_label | escape }}"
+          title="{{ section.settings.account_label | escape }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M5.75 19.25C6.55 15.95 8.65 14.25 12 14.25C15.35 14.25 17.45 15.95 18.25 19.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+      {% endif %}
+
+
+      {% if section.settings.show_wishlist and section.settings.wishlist_page != blank %}
+
+        <a
+          class="hide-sm rv-header-action rv-icon-action rv-wishlist-action"
+          href="{{ section.settings.wishlist_page.url }}"
+          aria-label="{{ section.settings.wishlist_label | escape }}"
+          title="{{ section.settings.wishlist_label | escape }}"
+        >
+          <svg class="rv-wishlist-heart" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+      {% endif %}
+
+
+      <!-- CART -->
+
+      <a
+        class="bag rv-cart-link"
+        href="{{ routes.cart_url | default: '/cart' }}"
+        aria-label="Cart with {{ cart.item_count }} items"
+        data-rv-cart-open
+      >
+
+        <span class="rv-mobile-cart-icon" aria-hidden="true">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+
+            <path
+              d="M6.75 8.25H17.25L18 20H6L6.75 8.25Z"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M9 9V6.75C9 5.09315 10.3431 3.75 12 3.75C13.6569 3.75 15 5.09315 15 6.75V9"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </span>
+
+
+        <span
+          class="rv-cart-count"
+          data-rv-cart-count
+        >
+          {{ cart.item_count }}
+        </span>
+
+      </a>
+
+
+      <!-- HAMBURGER -->
+
+      <button
+        aria-label="Open menu"
+        class="hamb"
+        id="hamb"
+        type="button"
+        aria-controls="mobileNav"
+        aria-expanded="false"
+      ></button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- MOBILE NAVIGATION -->
+
+<div
+  class="mobile-nav"
+  id="mobileNav"
+  aria-hidden="true"
+>
+
+  <div class="rv-mobile-menu-inner">
+
+
+    <nav aria-label="Mobile navigation" class="rv-mobile-nav-list">
+
+      {% for mobile_link in mobile_menu.links %}
+        {% assign rv_mobile_key = mobile_link.title | strip | downcase %}
+
+        {% if mobile_link.links != blank %}
+
+          <details class="rv-mobile-group">
+            <summary>
+              <span class="rv-mobile-summary-title">{{ mobile_link.title | escape }}</span>
+              <span class="rv-mobile-group-icon" aria-hidden="true">+</span>
+            </summary>
+
+            <div class="rv-mobile-subnav">
+
+              <a class="rv-mobile-view-all" href="{{ mobile_link.url }}">
+                View all {{ mobile_link.title | escape }}
+              </a>
+
+              {% for child in mobile_link.links %}
+
+                {% if child.links != blank %}
+                  <details class="rv-mobile-child-group">
+                    <summary class="rv-mobile-child-link rv-mobile-child-link--summary">
+                      <span>{{ child.title | escape }}</span>
+                      <span class="rv-mobile-child-toggle" aria-hidden="true">+</span>
+                    </summary>
+
+                    <div class="rv-mobile-grandnav">
+                      <a href="{{ child.url }}">View all {{ child.title | escape }}</a>
+
+                      {% for grandchild in child.links %}
+                        <a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>
+                      {% endfor %}
+                    </div>
+                  </details>
+
+                {% else %}
+
+                  <a class="rv-mobile-child-link" href="{{ child.url }}">
+                    {{ child.title | escape }}
+                  </a>
+
+                {% endif %}
+
+              {% endfor %}
+
+              {% if rv_mobile_key == 'shop' and section.settings.show_shop_by_color %}
+                <details class="rv-mobile-color-group">
+                  <summary>
+                    {{ section.settings.shop_by_color_heading | escape }}
+                    <span aria-hidden="true">+</span>
+                  </summary>
+
+                  <div class="rv-mobile-color-links">
+
+                    {% if shop_by_color_menu != blank and shop_by_color_menu.links != blank %}
+
+                      {% for color_link in shop_by_color_menu.links %}
+                        {% liquid
+                          assign rv_mobile_color_key = color_link.title | strip | downcase
+                          assign rv_mobile_hide_empty_color = false
+
+                          # Hide colors that currently have no products.
+                          if rv_mobile_color_key == 'white'
+                            assign rv_mobile_hide_empty_color = true
+                          elsif rv_mobile_color_key == 'navy blue' or rv_mobile_color_key == 'navy'
+                            assign rv_mobile_hide_empty_color = true
+                          elsif rv_mobile_color_key == 'brown'
+                            assign rv_mobile_hide_empty_color = true
+                          elsif rv_mobile_color_key == 'burgundy' or rv_mobile_color_key == 'burgandy'
+                            assign rv_mobile_hide_empty_color = true
+                          elsif rv_mobile_color_key == 'twilight fig'
+                            assign rv_mobile_hide_empty_color = true
+                          endif
+
+                          assign rv_mobile_color_hex = '#D8D8D8'
+                          assign rv_mobile_color_filter_value = color_link.title | strip
+                          assign rv_mobile_color_display_label = color_link.title | strip
+
+                          # RIVARIE uses Carbon rather than Black.
+                          if rv_mobile_color_key == 'black' or rv_mobile_color_key == 'carbon'
+                            assign rv_mobile_color_filter_value = 'Carbon'
+                            assign rv_mobile_color_display_label = 'Carbon'
+                            assign rv_mobile_color_hex = '#141414'
+                          elsif rv_mobile_color_key == 'white'
+                            assign rv_mobile_color_hex = '#FFFFFF'
+                          elsif rv_mobile_color_key contains 'driftwood'
+                            assign rv_mobile_color_hex = '#4A3B40'
+                          elsif rv_mobile_color_key contains 'midnight tide'
+                            assign rv_mobile_color_hex = '#1B2A4A'
+                          elsif rv_mobile_color_key contains 'river stone'
+                            assign rv_mobile_color_hex = '#8D8B86'
+                          elsif rv_mobile_color_key contains 'magnolia'
+                            assign rv_mobile_color_hex = '#F1EDE4'
+                          elsif rv_mobile_color_key contains 'coastal fog'
+                            assign rv_mobile_color_hex = '#8CA0B3'
+                          elsif rv_mobile_color_key contains 'pink' or rv_mobile_color_key contains 'blush clay'
+                            assign rv_mobile_color_hex = '#F0C9CE'
+                          elsif rv_mobile_color_key contains 'sand dune'
+                            assign rv_mobile_color_hex = '#CBB89B'
+                          elsif rv_mobile_color_key contains 'wild elderberry'
+                            assign rv_mobile_color_hex = '#5D354E'
+                          elsif rv_mobile_color_key contains 'sage meadow'
+                            assign rv_mobile_color_hex = '#8D9A7C'
+                          elsif rv_mobile_color_key contains 'twilight fig'
+                            assign rv_mobile_color_hex = '#594052'
+                          elsif rv_mobile_color_key contains 'cedar bark' or rv_mobile_color_key == 'cedar'
+                            assign rv_mobile_color_hex = '#735447'
+                          elsif rv_mobile_color_key contains 'wild indigo'
+                            assign rv_mobile_color_hex = '#414A69'
+                          elsif rv_mobile_color_key contains 'evening mist' or rv_mobile_color_key == 'grey' or rv_mobile_color_key == 'gray'
+                            assign rv_mobile_color_hex = '#57585B'
+                          elsif rv_mobile_color_key contains 'alpine lake' or rv_mobile_color_key contains 'slate blue'
+                            assign rv_mobile_color_hex = '#4F5B6B'
+                          elsif rv_mobile_color_key contains 'sandstone'
+                            assign rv_mobile_color_hex = '#C3A88B'
+                          elsif rv_mobile_color_key contains 'desert bloom'
+                            assign rv_mobile_color_hex = '#C7857B'
+                          elsif rv_mobile_color_key contains 'alpine mist'
+                            assign rv_mobile_color_hex = '#AFBDB8'
+                          elsif rv_mobile_color_key contains 'burgundy'
+                            assign rv_mobile_color_hex = '#6B1F33'
+                          elsif rv_mobile_color_key contains 'navy'
+                            assign rv_mobile_color_hex = '#33415E'
+                          elsif rv_mobile_color_key contains 'brown'
+                            assign rv_mobile_color_hex = '#654A42'
+                          endif
+                        %}
+
+                        {% unless rv_mobile_hide_empty_color %}
+                          <a href="{{ routes.all_products_collection_url }}?filter.v.option.color={{ rv_mobile_color_filter_value | url_encode }}">
+                            <i style="--rv-color:{{ rv_mobile_color_hex }}"></i>
+                            {{ rv_mobile_color_display_label | escape }}
+                          </a>
+                        {% endunless %}
+                      {% endfor %}
+
+                    {% else %}
+
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Carbon"><i style="--rv-color:#141414"></i>Carbon</a>
+
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Driftwood"><i style="--rv-color:#4A3B40"></i>Driftwood</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Midnight%20Tide"><i style="--rv-color:#1B2A4A"></i>Midnight Tide</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=River%20Stone"><i style="--rv-color:#8D8B86"></i>River Stone</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Magnolia"><i style="--rv-color:#F1EDE4"></i>Magnolia</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Coastal%20Fog"><i style="--rv-color:#8CA0B3"></i>Coastal Fog</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Blush%20Clay"><i style="--rv-color:#F0C9CE"></i>Blush Clay</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sand%20Dune"><i style="--rv-color:#CBB89B"></i>Sand Dune</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Wild%20Elderberry"><i style="--rv-color:#5D354E"></i>Wild Elderberry</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sage%20Meadow"><i style="--rv-color:#8D9A7C"></i>Sage Meadow</a>
+
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Cedar%20Bark"><i style="--rv-color:#735447"></i>Cedar Bark</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Wild%20Indigo"><i style="--rv-color:#414A69"></i>Wild Indigo</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Evening%20Mist"><i style="--rv-color:#57585B"></i>Evening Mist</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Alpine%20Lake"><i style="--rv-color:#4F5B6B"></i>Alpine Lake</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Sandstone"><i style="--rv-color:#C3A88B"></i>Sandstone</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Desert%20Bloom"><i style="--rv-color:#C7857B"></i>Desert Bloom</a>
+                      <a href="{{ routes.all_products_collection_url }}?filter.v.option.color=Alpine%20Mist"><i style="--rv-color:#AFBDB8"></i>Alpine Mist</a>
+
+                    {% endif %}
+
+                  </div>
+                </details>
+              {% endif %}
+
+            </div>
+          </details>
+
+        {% else %}
+
+          <a class="rv-mobile-parent" href="{{ mobile_link.url }}">
+            {{ mobile_link.title | escape }}
+          </a>
+
+        {% endif %}
+      {% endfor %}
+
+    </nav>
+
+
+    <!-- MOBILE FOOT -->
+
+    <div class="mobile-nav-foot">
+
+      {% if section.settings.show_search %}
+        <button type="button" class="rv-mobile-search-trigger" data-rv-search-open aria-controls="RivarieSearchOverlay">{{ section.settings.search_label | escape }}</button>
+      {% endif %}
+
+      {% if section.settings.show_account and shop.customer_accounts_enabled %}
+        <a
+          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+          data-rv-account-link
+        >
+          {{ section.settings.account_label | escape }}
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_wishlist and section.settings.wishlist_page != blank %}
+        <a href="{{ section.settings.wishlist_page.url }}">
+          {{ section.settings.wishlist_label | escape }}
+        </a>
+      {% endif %}
+
+      <a
+        href="{{ routes.cart_url | default: '/cart' }}"
+        data-rv-cart-open
+      >
+        Bag
+        (<span data-rv-cart-count>{{ cart.item_count }}</span>)
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="rv-search-overlay" id="RivarieSearchOverlay" data-rv-search-overlay aria-hidden="true">
+  <button class="rv-search-overlay__backdrop" type="button" data-rv-search-close aria-label="Close search"></button>
+  <div class="rv-search-overlay__panel" role="dialog" aria-modal="true" aria-label="Search RIVARIE">
+    <div class="rv-search-overlay__head">
+      <span>SEARCH RIVARIE</span>
+      <button type="button" data-rv-search-close aria-label="Close search">×</button>
+    </div>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="rv-search-overlay__form" data-rv-search-form>
+      <input
+        id="RivarieHeaderSearch"
+        type="search"
+        aria-label="Search products"
+        name="q"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        placeholder="What are you looking for?"
+        data-rv-search-input
+      >
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[unavailable_products]" value="last">
+      <button type="submit" aria-label="View search results">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="10.75" cy="10.75" r="6.25" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+    <div class="rv-search-overlay__foot"><span>Try: leggings, tops, jumpsuit</span><a href="{{ routes.all_products_collection_url }}">Shop all ↗</a></div>
+  </div>
+</div>
+
+{% render 'rivarie-cart-drawer' %}
+
+
+<style>
+
+  /* ======================================================
+     DESKTOP CART ICON
+     ====================================================== */
+
+  #shopify-section-{{ section.id }} .rv-cart-link{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:34px;
+    height:34px;
+    min-width:34px;
+
+    padding:0;
+    margin:0;
+
+    color:inherit;
+    text-decoration:none;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-cart-link::before,
+  #shopify-section-{{ section.id }} .rv-cart-link::after{
+    display:none;
+    content:none;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    width:21px;
+    height:21px;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{
+    display:block;
+
+    width:21px;
+    height:21px;
+  }
+
+
+  #shopify-section-{{ section.id }} .rv-cart-count{
+    position:absolute;
+
+    top:-2px;
+    right:-3px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:15px;
+    height:15px;
+
+    padding:0 3px;
+
+    border-radius:50px;
+
+    background:#141414;
+    color:#FFFFFF;
+
+    font-size:8px;
+    font-weight:500;
+    line-height:1;
+
+    box-sizing:border-box;
+
+    z-index:3;
+  }
+
+
+  /* =========================================================
+     DESKTOP HEADER WIDTH
+     ========================================================= */
+
+  @media (min-width:641px){
+
+    #shopify-section-{{ section.id }} .rv-site-header .header-in{
+      width:calc(100% - 64px) !important;
+      max-width:{{ section.settings.header_content_width }}px !important;
+
+      margin-left:auto !important;
+      margin-right:auto !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    /* ======================================================
+       MEGA MENU IMAGE
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-nav-dropdown--mega.rv-nav-dropdown--has-image{
+      --rv-mega-promo-width:{{ section.settings.mega_menu_image_width }}px;
+
+      min-width:min(
+        {{ section.settings.mega_menu_width }}px,
+        calc(100vw - 48px)
+      ) !important;
+
+      max-width:calc(100vw - 48px) !important;
+
+      grid-template-columns:
+        repeat(3,minmax(130px,1fr))
+        minmax(170px,var(--rv-mega-promo-width))
+        !important;
+
+      gap:{{ section.settings.mega_menu_column_gap }}px !important;
+
+      align-items:start !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo{
+      display:block !important;
+
+      width:100% !important;
+      min-width:0 !important;
+
+      padding:0 !important;
+      margin:0 !important;
+
+      color:inherit !important;
+
+      text-decoration:none !important;
+
+      align-self:stretch !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__media{
+      position:relative !important;
+
+      width:100% !important;
+
+      aspect-ratio:
+        {{ section.settings.mega_menu_image_ratio_width }}
+        /
+        {{ section.settings.mega_menu_image_ratio_height }}
+        !important;
+
+      overflow:hidden !important;
+
+      background:#ECECE7 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__media img{
+      display:block !important;
+
+      width:100% !important;
+      height:100% !important;
+
+      object-fit:cover !important;
+
+      object-position:
+        center
+        {{ section.settings.mega_menu_image_position }}%
+        !important;
+
+      transition:
+        transform .5s cubic-bezier(.22,.61,.36,1)
+        !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__label{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:space-between !important;
+
+      gap:12px !important;
+
+      width:100% !important;
+
+      padding:11px 0 0 !important;
+      margin:0 !important;
+
+      color:var(--rv-ink,#141414) !important;
+
+      font-size:9px !important;
+      font-weight:500 !important;
+      line-height:1.2 !important;
+
+      letter-spacing:.12em !important;
+
+      text-transform:uppercase !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__label i{
+      font-style:normal !important;
+      font-size:12px !important;
+    }
+
+
+    @media(hover:hover){
+
+      #shopify-section-{{ section.id }} .rv-mega-menu-promo:hover
+      .rv-mega-menu-promo__media img{
+        transform:scale(1.025) !important;
+      }
+
+    }
+
+  }
+
+
+  /* =========================================================
+     MOBILE ONLY
+     ========================================================= */
+
+  @media (max-width:640px){
+
+
+    /* ======================================================
+       HEADER HEIGHT
+       FIXES STICKY LOGO CLIPPING
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-site-header{
+      --rv-config-header-height:62px !important;
+
+      height:62px !important;
+      min-height:62px !important;
+      max-height:none !important;
+
+      overflow:visible !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .header-in{
+      position:relative !important;
+
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:100% !important;
+      max-width:none !important;
+
+      height:62px !important;
+      min-height:62px !important;
+
+      padding:0 18px !important;
+
+      margin:0 !important;
+
+      overflow:visible !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    /* ======================================================
+       DESKTOP NAV OFF
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-desktop-nav{
+      display:none !important;
+    }
+
+
+    /* ======================================================
+       LOGO
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .logo-wrap{
+      position:absolute !important;
+
+      top:50% !important;
+      left:50% !important;
+
+      transform:translate(-50%,-50%) !important;
+
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:126px !important;
+      max-width:126px !important;
+
+      height:42px !important;
+      max-height:42px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      overflow:visible !important;
+
+      z-index:2 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .logo-wrap img,
+    #shopify-section-{{ section.id }} .logo-wrap svg{
+      display:block !important;
+
+      width:100% !important;
+      max-width:100% !important;
+
+      height:100% !important;
+      max-height:42px !important;
+
+      object-fit:contain !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      overflow:visible !important;
+    }
+
+
+    /* ======================================================
+       ACTION AREA
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .actions{
+      position:relative !important;
+
+      display:flex !important;
+      align-items:center !important;
+
+      width:100% !important;
+      height:62px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      overflow:visible !important;
+
+      z-index:3 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .actions .hide-sm{
+      display:none !important;
+    }
+
+
+    /* ======================================================
+       HAMBURGER
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .hamb{
+      position:absolute !important;
+
+      left:0 !important;
+      top:50% !important;
+
+      transform:translateY(-50%) !important;
+
+      display:block !important;
+
+      width:38px !important;
+      height:38px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      border:0 !important;
+
+      background:transparent !important;
+      color:inherit !important;
+
+      cursor:pointer !important;
+
+      z-index:5 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .hamb::before,
+    #shopify-section-{{ section.id }} .hamb::after{
+      content:"" !important;
+
+      position:absolute !important;
+
+      left:3px !important;
+
+      width:25px !important;
+      height:1px !important;
+
+      background:currentColor !important;
+
+      transition:
+        top .25s ease,
+        transform .25s ease !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .hamb::before{
+      top:13px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .hamb::after{
+      top:23px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .hamb[aria-expanded="true"]::before{
+      top:18px !important;
+
+      transform:rotate(45deg) !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .hamb[aria-expanded="true"]::after{
+      top:18px !important;
+
+      transform:rotate(-45deg) !important;
+    }
+
+
+    /* ======================================================
+       CART
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-cart-link{
+      position:absolute !important;
+
+      right:0 !important;
+      top:50% !important;
+
+      transform:translateY(-50%) !important;
+
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:32px !important;
+      height:32px !important;
+
+      min-width:32px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      color:inherit !important;
+
+      text-decoration:none !important;
+
+      overflow:visible !important;
+
+      z-index:5 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-cart-link::before,
+    #shopify-section-{{ section.id }} .rv-cart-link::after{
+      display:none !important;
+      content:none !important;
+    }
+
+
+    /* CART ICON */
+
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:19px !important;
+      height:19px !important;
+
+      overflow:visible !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{
+      display:block !important;
+
+      width:19px !important;
+      height:19px !important;
+
+      overflow:visible !important;
+    }
+
+
+    /* CART BADGE */
+
+    #shopify-section-{{ section.id }} .rv-cart-count{
+      position:absolute !important;
+
+      top:1px !important;
+      right:-1px !important;
+
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+
+      min-width:14px !important;
+      height:14px !important;
+
+      padding:0 3px !important;
+
+      border-radius:50px !important;
+
+      background:#141414 !important;
+      color:#FFFFFF !important;
+
+      font-size:7px !important;
+      font-weight:500 !important;
+      line-height:1 !important;
+
+      box-sizing:border-box !important;
+
+      z-index:3 !important;
+    }
+
+
+    /* ======================================================
+       ANNOUNCEMENT
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-announcement{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:center !important;
+
+      padding:0 16px !important;
+
+      text-align:center !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-announcement a,
+    #shopify-section-{{ section.id }} .rv-announcement span{
+      font-size:9px !important;
+      line-height:1.2 !important;
+
+      letter-spacing:.09em !important;
+
+      text-transform:uppercase !important;
+
+      white-space:nowrap !important;
+
+      overflow:hidden !important;
+      text-overflow:ellipsis !important;
+    }
+
+
+    /* ======================================================
+       MOBILE NAV POSITION
+       UPDATED FOR 68PX HEADER
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .mobile-nav{
+      position:fixed !important;
+
+      top:calc(
+        var(--rv-announcement-h, 0px) + 68px
+      ) !important;
+
+      left:0 !important;
+      right:0 !important;
+      bottom:0 !important;
+
+      width:100% !important;
+
+      padding:0 !important;
+      margin:0 !important;
+
+      background:
+        {{ section.settings.solid_background }} !important;
+
+      color:
+        {{ section.settings.solid_text }} !important;
+
+      overflow-y:auto !important;
+      overflow-x:hidden !important;
+
+      overscroll-behavior:contain !important;
+
+      -webkit-overflow-scrolling:touch !important;
+
+      z-index:9990 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .mobile-nav[aria-hidden="true"]{
+      pointer-events:none;
+    }
+
+
+    #shopify-section-{{ section.id }} .mobile-nav[aria-hidden="false"]{
+      pointer-events:auto;
+    }
+
+
+    /* ======================================================
+       MOBILE MENU INNER
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-mobile-menu-inner{
+      display:flex !important;
+      flex-direction:column !important;
+
+      min-height:100% !important;
+
+      padding:
+        24px
+        18px
+        calc(22px + env(safe-area-inset-bottom))
+        !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    /* ======================================================
+       MAIN MOBILE NAV
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-mobile-nav-list{
+      display:flex !important;
+      flex-direction:column !important;
+
+      width:100% !important;
+
+      margin:0 !important;
+      padding:0 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-parent,
+    #shopify-section-{{ section.id }} .rv-mobile-group > summary{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:space-between !important;
+
+      width:100% !important;
+
+      min-height:55px !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      border:0 !important;
+      border-bottom:1px solid rgba(20,20,20,.14) !important;
+
+      color:inherit !important;
+      background:transparent !important;
+
+      font-size:24px !important;
+      font-weight:500 !important;
+      line-height:1 !important;
+
+      letter-spacing:-.035em !important;
+
+      text-decoration:none !important;
+
+      list-style:none !important;
+
+      cursor:pointer !important;
+
+      box-sizing:border-box !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-group > summary::-webkit-details-marker{
+      display:none !important;
+    }
+
+
+    /* PLUS ICON */
+
+    #shopify-section-{{ section.id }} .rv-mobile-group-icon{
+      display:flex !important;
+
+      align-items:center !important;
+      justify-content:center !important;
+
+      width:28px !important;
+      height:28px !important;
+
+      flex:0 0 28px !important;
+
+      font-size:20px !important;
+      font-weight:300 !important;
+
+      transition:transform .25s ease !important;
+    }
+
+
+    #shopify-section-{{ section.id }} details[open] > summary .rv-mobile-group-icon{
+      transform:rotate(45deg) !important;
+    }
+
+
+    /* ======================================================
+       SUBNAV
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .rv-mobile-subnav{
+      display:flex !important;
+      flex-direction:column !important;
+
+      padding:
+        13px
+        0
+        19px
+        14px
+        !important;
+
+      border-bottom:1px solid rgba(20,20,20,.14) !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-view-all{
+      margin-bottom:12px !important;
+
+      color:inherit !important;
+
+      font-size:10px !important;
+
+      letter-spacing:.11em !important;
+
+      text-transform:uppercase !important;
+
+      text-decoration:none !important;
+
+      opacity:.55 !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-link{
+      display:block !important;
+
+      padding:8px 0 !important;
+
+      color:inherit !important;
+
+      font-size:15px !important;
+
+      text-decoration:none !important;
+    }
+
+
+    /* GRANDCHILD LINKS */
+
+    #shopify-section-{{ section.id }} .rv-mobile-grandnav{
+      display:flex !important;
+      flex-direction:column !important;
+
+      gap:5px !important;
+
+      padding:
+        2px
+        0
+        8px
+        14px
+        !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .rv-mobile-grandnav a{
+      color:inherit !important;
+
+      font-size:12px !important;
+
+      text-decoration:none !important;
+
+      opacity:.6 !important;
+    }
+
+
+    /* ======================================================
+       MOBILE UTILITIES
+       ====================================================== */
+
+    #shopify-section-{{ section.id }} .mobile-nav-foot{
+      display:grid !important;
+
+      grid-template-columns:
+        repeat(2,minmax(0,1fr)) !important;
+
+      width:100% !important;
+
+      margin-top:auto !important;
+      padding-top:32px !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .mobile-nav-foot a{
+      display:flex !important;
+
+      align-items:center !important;
+
+      min-height:39px !important;
+
+      color:inherit !important;
+
+      border-top:1px solid rgba(20,20,20,.14) !important;
+
+      font-size:10px !important;
+
+      letter-spacing:.09em !important;
+
+      text-transform:uppercase !important;
+
+      text-decoration:none !important;
+    }
+
+
+    #shopify-section-{{ section.id }} .mobile-nav-foot a:nth-child(even){
+      justify-content:flex-end !important;
+    }
+
+
+    /* ======================================================
+       SAFE AREA
+       ====================================================== */
+
+    @supports (padding-left:env(safe-area-inset-left)){
+
+      #shopify-section-{{ section.id }} .header-in{
+        padding-left:
+          max(18px,env(safe-area-inset-left)) !important;
+
+        padding-right:
+          max(18px,env(safe-area-inset-right)) !important;
+      }
+
+    }
+
+  }
+
+</style>
+
+
+<style id="rv-v1-header-polish">
+  #shopify-section-{{ section.id }} .rv-site-header{height:52px;--rv-config-header-height:52px}
+  #shopify-section-{{ section.id }} .header-in{height:52px}
+  #shopify-section-{{ section.id }} .rv-desktop-nav{gap:30px}
+  #shopify-section-{{ section.id }} .rv-desktop-nav>div>a,
+  #shopify-section-{{ section.id }} .rv-header-action{font-size:12px!important;letter-spacing:.055em!important;font-weight:500!important}
+  #shopify-section-{{ section.id }} .rv-cart-link{width:38px!important;height:38px!important;min-width:38px!important}
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon,
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{width:23px!important;height:23px!important}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu{min-width:300px!important;padding:24px!important;background:#fff!important;color:#141414!important;border:1px solid rgba(20,20,20,.10)!important;box-shadow:0 18px 50px rgba(20,20,20,.08)!important}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__links{display:grid;gap:0}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__link,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub{position:relative;display:block;width:max-content;max-width:100%;padding:8px 0;font-size:12px;line-height:1.25;letter-spacing:0;text-transform:none}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub{padding-left:14px;color:#6d6d69;font-size:11px}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__link:after,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub:after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;background:#141414;transition:right .24s ease}
+  @media(hover:hover){#shopify-section-{{ section.id }} .rv-v1-shop-menu__link:hover:after,#shopify-section-{{ section.id }} .rv-v1-shop-menu__sub:hover:after{right:0}}
+
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__color-group{margin-top:14px;padding-top:14px;border-top:1px solid rgba(20,20,20,.12)}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__color-title{display:block;margin-bottom:10px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#77756f}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a{display:flex!important;align-items:center;gap:8px;width:auto!important;padding:4px 0!important;font-size:11px!important;text-transform:none!important;letter-spacing:0!important}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors i{width:14px;height:14px;border-radius:50%;background:var(--rv-color);border:1px solid rgba(20,20,20,.15);flex:0 0 auto}
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__all{display:flex;justify-content:space-between;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(20,20,20,.12);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .rv-search-overlay{position:fixed;left:0;right:0;top:calc(var(--rv-announcement-h,0px) + 52px);bottom:0;z-index:990;background:rgba(20,20,20,.20);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .rv-search-overlay.is-open{opacity:1;visibility:visible}
+  .rv-search-overlay__backdrop{position:absolute;inset:0;border:0;background:transparent;cursor:default}
+  .rv-search-overlay__panel{position:relative;z-index:2;width:100%;background:#fff;color:#141414;padding:28px clamp(22px,4vw,68px) 26px;transform:translateY(-18px);transition:transform .3s cubic-bezier(.22,.8,.22,1);box-shadow:0 18px 50px rgba(20,20,20,.08)}
+  .rv-search-overlay.is-open .rv-search-overlay__panel{transform:none}
+  .rv-search-overlay__head,.rv-search-overlay__foot{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+  .rv-search-overlay__head button{width:38px;height:38px;border:1px solid rgba(20,20,20,.16);border-radius:50%;background:#fff;font-size:22px;cursor:pointer}
+  .rv-search-overlay__form{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid #141414;margin:22px 0 18px}
+  .rv-search-overlay__form input{border:0;background:transparent;padding:14px 0 16px;outline:0;font-size:clamp(24px,3vw,42px);letter-spacing:-.035em;color:#141414}
+  .rv-search-overlay__form button{border:0;background:transparent;padding:0 0 0 20px;cursor:pointer;display:grid;place-items:center}.rv-search-overlay__form button svg{width:27px;height:27px}
+  .rv-search-overlay__foot{color:#77756f}.rv-search-overlay__foot a{color:#141414;border-bottom:1px solid #141414;padding-bottom:3px}
+  body.rv-search-open{overflow:hidden}
+  @media(max-width:640px){#shopify-section-{{ section.id }} .rv-site-header,#shopify-section-{{ section.id }} .header-in,#shopify-section-{{ section.id }} .actions{height:62px!important;min-height:62px!important}.rv-search-overlay__panel{padding-top:20px}.rv-search-overlay__form input{font-size:26px}.rv-search-overlay__foot span{display:none}}
+
+  .rv-mobile-color-group{margin-top:8px;border-top:1px solid rgba(20,20,20,.10);padding-top:8px}.rv-mobile-color-group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:15px;cursor:pointer}.rv-mobile-color-group>summary::-webkit-details-marker{display:none}.rv-mobile-color-links{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;padding:4px 0 10px}.rv-mobile-color-links a{display:flex!important;align-items:center;gap:8px!important;font-size:13px!important;margin:0!important}.rv-mobile-color-links i{width:12px;height:12px;border-radius:50%;background:var(--rv-color);border:1px solid rgba(20,20,20,.18);flex:0 0 12px}
+
+  /* FINAL HEADER POLISH — compact, unclipped, full-width mega menu */
+  #shopify-section-{{ section.id }} .rv-site-header{position:fixed!important;left:0!important;right:0!important;top:var(--rv-announcement-h,0px)!important;z-index:995!important;height:52px!important;min-height:52px!important;overflow:visible!important}
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled{top:var(--rv-announcement-h,0px)!important}
+  #shopify-section-{{ section.id }} .header-in{height:52px!important;min-height:52px!important;overflow:visible!important}
+  #shopify-section-{{ section.id }} .logo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+  #shopify-section-{{ section.id }} .logo-wrap img,#shopify-section-{{ section.id }} .logo-wrap svg{max-height:26px!important;overflow:visible!important}
+  #shopify-section-{{ section.id }} .actions{gap:8px!important}
+  #shopify-section-{{ section.id }} .rv-search-trigger{display:inline-flex!important;align-items:center!important;gap:9px!important;min-width:106px!important;height:36px!important;padding:0 12px 0 10px!important;border:1px solid rgba(20,20,20,.16)!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important}
+  #shopify-section-{{ section.id }} .rv-site-header .rv-search-trigger{border-color:rgba(20,20,20,.16)!important}
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon{display:grid!important;place-items:center!important;width:21px!important;height:21px!important;flex:0 0 21px!important}
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon svg{width:21px!important;height:21px!important;display:block!important}
+  #shopify-section-{{ section.id }} .rv-search-trigger__label{font-size:11px!important;letter-spacing:.04em!important;text-transform:none!important}
+  #shopify-section-{{ section.id }} .rv-icon-action{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important}
+  #shopify-section-{{ section.id }} .rv-icon-action svg{width:21px!important;height:21px!important}
+  #shopify-section-{{ section.id }} .rv-cart-link{width:38px!important;height:38px!important;min-width:38px!important}
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon,#shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{width:21px!important;height:21px!important}
+
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .rv-nav-item.has-children{position:static!important}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu{position:fixed!important;left:0!important;right:0!important;top:calc(var(--rv-announcement-h,0px) + 52px)!important;width:100vw!important;max-width:none!important;min-width:100vw!important;padding:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:#fff!important;color:#141414!important;box-shadow:0 18px 50px rgba(20,20,20,.08)!important}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__inner{width:min(1500px,calc(100vw - 72px));margin:0 auto;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(300px,1fr) minmax(280px,.8fr);gap:clamp(48px,7vw,110px);padding:34px 0 38px}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column{min-width:0}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__heading{display:block;margin:0 0 16px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8882;pointer-events:none}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;row-gap:0}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__link{font-size:13px!important;padding:9px 0!important}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 22px!important}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a{position:relative!important;width:max-content!important;max-width:100%!important;padding:7px 0!important;font-size:12px!important}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a:after{content:"";position:absolute;left:22px;right:calc(100% - 22px);bottom:3px;height:1px;background:#141414;transition:right .22s ease}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a:hover:after{right:0}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column--cta{border-left:1px solid rgba(20,20,20,.10);padding-left:34px}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column--cta p{font-size:13px;line-height:1.6;color:#6b6964;max-width:30ch;margin:0 0 24px}
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__all{width:100%;margin:0!important;padding:14px 0 6px!important;border-top:1px solid rgba(20,20,20,.12)!important;font-size:11px!important}
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-site-header,#shopify-section-{{ section.id }} .header-in,#shopify-section-{{ section.id }} .actions{height:56px!important;min-height:56px!important}
+    #shopify-section-{{ section.id }} .mobile-nav{top:calc(var(--rv-announcement-h,0px) + 56px)!important}
+    .rv-search-overlay{top:calc(var(--rv-announcement-h,0px) + 56px)!important}
+    #shopify-section-{{ section.id }} .rv-cart-link{width:38px!important;height:38px!important;min-width:38px!important}
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon,#shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{width:22px!important;height:22px!important}
+  }
+
+  /* FINAL ICON ALIGNMENT — all header glyphs share the same visual box. */
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon svg,
+  #shopify-section-{{ section.id }} .rv-icon-action svg,
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{width:21px!important;height:21px!important;display:block!important;stroke-width:1.55}
+  #shopify-section-{{ section.id }} .rv-icon-action,
+  #shopify-section-{{ section.id }} .rv-cart-link{flex:0 0 36px!important}
+</style>
+
+<style id="rv-absolute-header-mega-fix">
+  /* Final header geometry: the 52px height is the TOTAL height, not content + inherited padding. */
+  #shopify-section-{{ section.id }} .rv-site-header{
+    position:fixed!important;
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    padding:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    top:var(--rv-announcement-h,0px)!important;
+    overflow:visible!important;
+  }
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled{
+    top:var(--rv-announcement-h,0px)!important;
+  }
+  #shopify-section-{{ section.id }} .header-in{
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+    margin-top:0!important;
+    margin-bottom:0!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  #shopify-section-{{ section.id }} .rv-desktop-nav,
+  #shopify-section-{{ section.id }} .actions{
+    height:52px!important;
+    min-height:52px!important;
+    align-items:center!important;
+  }
+  #shopify-section-{{ section.id }} .logo-wrap{
+    height:52px!important;
+    max-height:52px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #shopify-section-{{ section.id }} .logo-wrap img,
+  #shopify-section-{{ section.id }} .logo-wrap svg{
+    max-height:26px!important;
+    width:auto!important;
+  }
+
+  @media(min-width:641px){
+    /* The menu starts exactly at the bottom edge of the 52px header; no image/page strip can show between them. */
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu{
+      /* Anchor the mega menu to the header itself. This prevents viewport-width
+         clipping and guarantees there is no strip/gap between header + menu. */
+      position:absolute!important;
+      inset-inline:0!important;
+      left:0!important;
+      right:0!important;
+      top:100%!important;
+      width:100%!important;
+      min-width:100%!important;
+      max-width:100%!important;
+      margin:0!important;
+      padding:0!important;
+      border-left:0!important;
+      border-right:0!important;
+      border-radius:0!important;
+      box-sizing:border-box!important;
+      transform:none!important;
+      overflow:visible!important;
+      clip-path:none!important;
+    }
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__inner{
+      width:100%!important;
+      max-width:none!important;
+      margin:0!important;
+      padding:30px clamp(32px,4vw,72px) 34px!important;
+      box-sizing:border-box!important;
+      display:grid!important;
+      grid-template-columns:minmax(260px,.9fr) minmax(360px,1.15fr) minmax(300px,.8fr)!important;
+      gap:clamp(48px,6vw,100px)!important;
+    }
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column:first-child{
+      padding-left:0!important;
+      margin-left:0!important;
+    }
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-site-header,
+    #shopify-section-{{ section.id }} .header-in,
+    #shopify-section-{{ section.id }} .actions{
+      height:56px!important;
+      min-height:56px!important;
+      max-height:56px!important;
+      padding-top:0!important;
+      padding-bottom:0!important;
+      box-sizing:border-box!important;
+    }
+    #shopify-section-{{ section.id }} .logo-wrap{height:56px!important;max-height:56px!important}
+  }
+</style>
+
+
+<style id="rv-header-color-modes">
+  /* =========================================================
+     HEADER COLOR MODES
+     Homepage can be transparent; scrolled + inner pages are solid.
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-site-header{
+    transition:background-color .28s ease,color .28s ease,border-color .28s ease,backdrop-filter .28s ease !important;
+  }
+
+  {% if rv_header_transparent %}
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid){
+      background:transparent !important;
+      background-color:transparent !important;
+      color:{{ section.settings.transparent_text }} !important;
+      --rv-nav-ink:{{ section.settings.transparent_text }} !important;
+      border-color:transparent !important;
+      backdrop-filter:none !important;
+      -webkit-backdrop-filter:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-desktop-nav,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-desktop-nav a,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-nav-item > a,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .actions,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-header-action,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-search-trigger,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-icon-action,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-cart-link,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .hamb,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) svg{
+      color:{{ section.settings.transparent_text }} !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .hamb::before,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .hamb::after{
+      background:{{ section.settings.transparent_text }} !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-search-trigger{
+      background:transparent !important;
+      border-color:transparent !important;
+    }
+
+    {% if section.settings.transparent_logo_style == 'white' %}
+      #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:brightness(0) invert(1) !important;
+      }
+    {% elsif section.settings.transparent_logo_style == 'black' %}
+      #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:brightness(0) saturate(100%) !important;
+      }
+    {% else %}
+      #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:none !important;
+      }
+    {% endif %}
+  {% endif %}
+
+  /* Solid state: always used on inner pages and after scroll. */
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled{
+    background:{{ section.settings.solid_background }} !important;
+    background-color:{{ section.settings.solid_background }} !important;
+    color:{{ section.settings.solid_text }} !important;
+    --rv-nav-ink:{{ section.settings.solid_text }} !important;
+    border-color:color-mix(in srgb,{{ section.settings.solid_text }} 10%,transparent) !important;
+    backdrop-filter:blur(16px) !important;
+    -webkit-backdrop-filter:blur(16px) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-desktop-nav,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-desktop-nav a,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-nav-item > a,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .actions,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-header-action,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-search-trigger,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-icon-action,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .rv-cart-link,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .hamb,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid svg,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-desktop-nav,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-desktop-nav a,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-nav-item > a,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .actions,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-header-action,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-search-trigger,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-icon-action,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .rv-cart-link,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .hamb,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled svg{
+    color:{{ section.settings.solid_text }} !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .hamb::before,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .hamb::after,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .hamb::before,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled .hamb::after{
+    background:{{ section.settings.solid_text }} !important;
+  }
+
+  {% if section.settings.solid_logo_style == 'white' %}
+    #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .logo-wrap img,
+    #shopify-section-{{ section.id }} .rv-site-header.scrolled .logo-wrap img{filter:brightness(0) invert(1) !important;}
+  {% elsif section.settings.solid_logo_style == 'black' %}
+    #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .logo-wrap img,
+    #shopify-section-{{ section.id }} .rv-site-header.scrolled .logo-wrap img{filter:brightness(0) saturate(100%) !important;}
+  {% else %}
+    #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid .logo-wrap img,
+    #shopify-section-{{ section.id }} .rv-site-header.scrolled .logo-wrap img{filter:none !important;}
+  {% endif %}
+
+  /* Mega menu is always a clean solid surface, independent of header mode. */
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu{
+    --rv-nav-ink:#111111 !important;
+    background:#FFFFFF !important;
+    color:#111111 !important;
+  }
+
+  #shopify-section-{{ section.id }} .mobile-nav{
+    --rv-nav-ink:{{ section.settings.solid_text }} !important;
+    background:{{ section.settings.solid_background }} !important;
+    color:{{ section.settings.solid_text }} !important;
+  }
+</style>
+
+
+<style id="rv-premium-poppins-header">
+  /* =========================================================
+     RIVARIE PREMIUM HEADER — POPPINS
+     Clean activewear navigation inspired by premium references
+     ========================================================= */
+
+  #shopify-section-{{ section.id }}{
+    --rv-nav-font:'RivariePoppins',Poppins,Arial,sans-serif;
+    --rv-nav-ink:#111111;
+    --rv-nav-muted:#777772;
+    --rv-nav-line:rgba(17,17,17,.11);
+  }
+
+  /* ---------------------------------------------------------
+     GLOBAL HEADER TYPOGRAPHY
+     --------------------------------------------------------- */
+  #shopify-section-{{ section.id }} .rv-site-header,
+  #shopify-section-{{ section.id }} .rv-site-header button,
+  #shopify-section-{{ section.id }} .rv-site-header a,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu,
+  #shopify-section-{{ section.id }} .mobile-nav,
+  #shopify-section-{{ section.id }} .rv-search-overlay{
+    font-family:var(--rv-nav-font) !important;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:geometricPrecision;
+  }
+
+  /* ---------------------------------------------------------
+     ANNOUNCEMENT BAR
+     Slightly larger while staying refined
+     --------------------------------------------------------- */
+  #shopify-section-{{ section.id }} .rv-announcement,
+  #shopify-section-{{ section.id }} .rv-announcement a,
+  #shopify-section-{{ section.id }} .rv-announcement span{
+    font-family:var(--rv-nav-font) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-announcement a,
+  #shopify-section-{{ section.id }} .rv-announcement span{
+    font-size:10px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+    letter-spacing:.08em !important;
+  }
+
+  /* ---------------------------------------------------------
+     DESKTOP MAIN MENU
+     --------------------------------------------------------- */
+  #shopify-section-{{ section.id }} .rv-desktop-nav{
+    gap:32px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item > a{
+    position:relative;
+    display:flex;
+    align-items:center;
+    height:52px;
+    padding:0 !important;
+    color:var(--rv-nav-ink) !important;
+    font-family:var(--rv-nav-font) !important;
+    font-size:{{ section.settings.navigation_font_size }}px !important;
+    font-weight:500 !important;
+    line-height:1 !important;
+    letter-spacing:.01em !important;
+    text-transform:none !important;
+    text-decoration:none !important;
+    white-space:nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item > a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:100%;
+    bottom:12px;
+    height:1px;
+    background:var(--rv-nav-ink);
+    transition:right .24s cubic-bezier(.22,.61,.36,1);
+  }
+
+  @media(hover:hover){
+    #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item:hover > a::after{
+      right:0;
+    }
+  }
+
+  /* ---------------------------------------------------------
+     HEADER ACTIONS / ICONS
+     Minimal, consistent 38px interaction areas
+     --------------------------------------------------------- */
+  #shopify-section-{{ section.id }} .actions{
+    gap:3px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-header-action,
+  #shopify-section-{{ section.id }} .rv-cart-link{
+    font-family:var(--rv-nav-font) !important;
+    color:var(--rv-nav-ink) !important;
+  }
+
+  /* Remove the pill treatment from Search for a cleaner luxury header */
+  #shopify-section-{{ section.id }} .rv-search-trigger{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:7px !important;
+    min-width:auto !important;
+    width:auto !important;
+    height:38px !important;
+    padding:0 9px !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:999px !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:var(--rv-nav-ink) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-trigger__label{
+    font-family:var(--rv-nav-font) !important;
+    font-size:11px !important;
+    font-weight:500 !important;
+    line-height:1 !important;
+    letter-spacing:.01em !important;
+    text-transform:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon,
+  #shopify-section-{{ section.id }} .rv-icon-action,
+  #shopify-section-{{ section.id }} .rv-cart-link{
+    display:grid !important;
+    place-items:center !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon{
+    width:19px !important;
+    height:19px !important;
+    flex:0 0 19px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-icon-action,
+  #shopify-section-{{ section.id }} .rv-cart-link{
+    width:38px !important;
+    height:38px !important;
+    min-width:38px !important;
+    flex:0 0 38px !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:50% !important;
+    background:transparent !important;
+    transition:background .22s ease,opacity .22s ease !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon svg,
+  #shopify-section-{{ section.id }} .rv-icon-action svg,
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon,
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{
+    width:19px !important;
+    height:19px !important;
+    display:block !important;
+    color:var(--rv-nav-ink) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-trigger__icon svg *,
+  #shopify-section-{{ section.id }} .rv-icon-action svg *,
+  #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg *{
+    stroke-width:1.45 !important;
+  }
+
+  @media(hover:hover){
+    #shopify-section-{{ section.id }} .rv-search-trigger:hover,
+    #shopify-section-{{ section.id }} .rv-icon-action:hover,
+    #shopify-section-{{ section.id }} .rv-cart-link:hover{
+      background:#F4F4F1 !important;
+    }
+  }
+
+  /* Smaller, cleaner cart count */
+  #shopify-section-{{ section.id }} .rv-cart-count{
+    top:2px !important;
+    right:1px !important;
+    min-width:13px !important;
+    height:13px !important;
+    padding:0 3px !important;
+    border:1px solid #fff !important;
+    background:#111 !important;
+    color:#fff !important;
+    font-family:var(--rv-nav-font) !important;
+    font-size:7px !important;
+    font-weight:600 !important;
+    line-height:11px !important;
+  }
+
+  /* ---------------------------------------------------------
+     MEGA MENU — AIRY / EDITORIAL / CLEAN
+     --------------------------------------------------------- */
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu{
+      background:#fff !important;
+      color:var(--rv-nav-ink) !important;
+      border:0 !important;
+      border-top:1px solid #F2F2EF !important;
+      box-shadow:0 18px 42px rgba(0,0,0,.055) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__inner{
+      width:min({{ section.settings.header_content_width }}px,calc(100vw - 64px)) !important;
+      max-width:{{ section.settings.header_content_width }}px !important;
+      margin:0 auto !important;
+      padding:34px 0 38px !important;
+      display:grid !important;
+      grid-template-columns:minmax(220px,.9fr) minmax(280px,1fr) minmax(260px,.78fr) !important;
+      gap:clamp(54px,7vw,112px) !important;
+      box-sizing:border-box !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column{
+      min-width:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__heading{
+      display:block !important;
+      margin:0 0 15px !important;
+      color:var(--rv-nav-muted) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:10px !important;
+      font-weight:500 !important;
+      line-height:1.25 !important;
+      letter-spacing:.02em !important;
+      text-transform:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__links{
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      column-gap:34px !important;
+      row-gap:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__link{
+      position:relative !important;
+      display:block !important;
+      width:max-content !important;
+      max-width:100% !important;
+      padding:7px 0 !important;
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:12px !important;
+      font-weight:400 !important;
+      line-height:1.4 !important;
+      letter-spacing:.005em !important;
+      text-transform:none !important;
+      text-decoration:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__link::after{
+      bottom:4px !important;
+      height:1px !important;
+      background:var(--rv-nav-ink) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors{
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      gap:5px 22px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a{
+      position:relative !important;
+      display:flex !important;
+      align-items:center !important;
+      gap:9px !important;
+      width:max-content !important;
+      max-width:100% !important;
+      padding:7px 0 !important;
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:11.5px !important;
+      font-weight:400 !important;
+      line-height:1.35 !important;
+      letter-spacing:.005em !important;
+      text-transform:none !important;
+      text-decoration:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors i{
+      width:13px !important;
+      height:13px !important;
+      flex:0 0 13px !important;
+      border:1px solid rgba(17,17,17,.16) !important;
+      border-radius:50% !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column--cta{
+      border-left:1px solid var(--rv-nav-line) !important;
+      padding-left:38px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column--cta p{
+      max-width:29ch !important;
+      margin:0 0 22px !important;
+      color:#666661 !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:12px !important;
+      font-weight:400 !important;
+      line-height:1.65 !important;
+      letter-spacing:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__all{
+      display:flex !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      width:100% !important;
+      margin:0 !important;
+      padding:13px 0 5px !important;
+      border-top:1px solid var(--rv-nav-line) !important;
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:10.5px !important;
+      font-weight:500 !important;
+      line-height:1.2 !important;
+      letter-spacing:.02em !important;
+      text-transform:none !important;
+      text-decoration:none !important;
+    }
+  }
+
+  /* ---------------------------------------------------------
+     SEARCH OVERLAY TYPOGRAPHY
+     --------------------------------------------------------- */
+  #shopify-section-{{ section.id }} .rv-search-overlay__head,
+  #shopify-section-{{ section.id }} .rv-search-overlay__foot,
+  #shopify-section-{{ section.id }} .rv-search-overlay__form input,
+  #shopify-section-{{ section.id }} .rv-search-overlay__form button{
+    font-family:var(--rv-nav-font) !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form input{
+    font-size:clamp(24px,2.4vw,36px) !important;
+    font-weight:400 !important;
+    letter-spacing:-.02em !important;
+  }
+
+  /* ---------------------------------------------------------
+     MOBILE MENU — POPPINS + CLEANER SCALE
+     --------------------------------------------------------- */
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-announcement a,
+    #shopify-section-{{ section.id }} .rv-announcement span{
+      font-size:9.5px !important;
+    }
+
+    #shopify-section-{{ section.id }} .hamb{
+      color:var(--rv-nav-ink) !important;
+    }
+
+    #shopify-section-{{ section.id }} .hamb::before,
+    #shopify-section-{{ section.id }} .hamb::after{
+      left:6px !important;
+      width:23px !important;
+      height:1px !important;
+      background:var(--rv-nav-ink) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-parent,
+    #shopify-section-{{ section.id }} .rv-mobile-group > summary{
+      min-height:52px !important;
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:18px !important;
+      font-weight:500 !important;
+      line-height:1.15 !important;
+      letter-spacing:-.01em !important;
+      text-transform:none !important;
+      border-bottom:1px solid var(--rv-nav-line) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-group-icon{
+      font-family:var(--rv-nav-font) !important;
+      font-size:18px !important;
+      font-weight:300 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-view-all{
+      color:var(--rv-nav-muted) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:9px !important;
+      font-weight:600 !important;
+      letter-spacing:.10em !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-link,
+    #shopify-section-{{ section.id }} .rv-mobile-color-group > summary,
+    #shopify-section-{{ section.id }} .rv-mobile-color-links a{
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-weight:400 !important;
+      letter-spacing:0 !important;
+      text-transform:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-link{
+      padding:7px 0 !important;
+      font-size:12px !important;
+      line-height:1.35 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-color-group > summary{
+      font-size:11px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-color-links a{
+      font-size:10.5px !important;
+    }
+
+    #shopify-section-{{ section.id }} .mobile-nav-foot a,
+    #shopify-section-{{ section.id }} .rv-mobile-search-trigger{
+      color:var(--rv-nav-ink) !important;
+      font-family:var(--rv-nav-font) !important;
+      font-size:9px !important;
+      font-weight:600 !important;
+      letter-spacing:.08em !important;
+      text-transform:uppercase !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon,
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{
+      width:20px !important;
+      height:20px !important;
+    }
+  }
+
+  /* Cleaner wishlist heart — optically balanced with the other 19px icons */
+  #shopify-section-{{ section.id }} .rv-wishlist-action .rv-wishlist-heart{
+    width:18px !important;
+    height:18px !important;
+    display:block !important;
+    transform:translateY(.25px) !important;
+    overflow:visible !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-wishlist-action .rv-wishlist-heart path{
+    stroke-width:1.4 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+  }
+</style>
+
+
+<style id="rv-menu-natural-case-final">
+  /* Final natural-case override for all navigation labels */
+  #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item > a,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__heading,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__link,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__all,
+  #shopify-section-{{ section.id }} .rv-mobile-parent,
+  #shopify-section-{{ section.id }} .rv-mobile-group > summary,
+  #shopify-section-{{ section.id }} .rv-mobile-view-all,
+  #shopify-section-{{ section.id }} .rv-mobile-child-link,
+  #shopify-section-{{ section.id }} .rv-mobile-color-group > summary,
+  #shopify-section-{{ section.id }} .rv-mobile-color-links a,
+  #shopify-section-{{ section.id }} .mobile-nav-foot a,
+  #shopify-section-{{ section.id }} .rv-mobile-search-trigger{
+    text-transform:none !important;
+  }
+</style>
+
+<style id="rv-header-final-state-polish">
+  #shopify-section-{{ section.id }} .rv-announcement,
+  #shopify-section-{{ section.id }} .rv-announcement a,
+  #shopify-section-{{ section.id }} .rv-announcement span{
+    font-family:'RivariePoppins',Poppins,Arial,sans-serif !important;
+  }
+
+  /* Let header-state colors override the premium base ink variable. */
+  {% if rv_header_transparent %}
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid){
+      --rv-nav-ink:{{ section.settings.transparent_text }} !important;
+    }
+  {% endif %}
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled{
+    --rv-nav-ink:{{ section.settings.solid_text }} !important;
+  }
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu{--rv-nav-ink:#111111 !important;}
+
+  {% if rv_header_transparent %}
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-search-trigger,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-icon-action,
+    #shopify-section-{{ section.id }} .rv-site-header:not(.scrolled):not(.rv-header-solid) .rv-cart-link{
+      color:{{ section.settings.transparent_text }} !important;
+    }
+  {% endif %}
+</style>
+
+
+<style id="rv-v1-feedback-navigation-readability">
+  /* V1 feedback: increase navigation readability without losing the clean Poppins treatment. */
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item > a{
+      font-size:{{ section.settings.navigation_font_size }}px !important;
+      letter-spacing:.01em !important;
+    }
+    #shopify-section-{{ section.id }} .rv-search-trigger__label{
+      font-size:13px !important;
+    }
+    #shopify-section-{{ section.id }} .rv-search-trigger__icon,
+    #shopify-section-{{ section.id }} .rv-search-trigger__icon svg,
+    #shopify-section-{{ section.id }} .rv-icon-action svg,
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon,
+    #shopify-section-{{ section.id }} .rv-mobile-cart-icon svg{
+      width:20px !important;
+      height:20px !important;
+    }
+    #shopify-section-{{ section.id }} .rv-icon-action,
+    #shopify-section-{{ section.id }} .rv-cart-link{
+      width:40px !important;
+      height:40px !important;
+      min-width:40px !important;
+      flex-basis:40px !important;
+    }
+  }
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-mobile-parent,
+    #shopify-section-{{ section.id }} .rv-mobile-group > summary{
+      font-size:20px !important;
+    }
+    #shopify-section-{{ section.id }} .rv-mobile-child-link{
+      font-size:13px !important;
+    }
+  }
+</style>
+
+
+<style id="rv-mega-menu-safe-inset">
+  @media(min-width:641px){
+    /* ---------------------------------------------------------
+       TRUE FLUSH MEGA MENU
+       The dropdown is positioned from the actual rendered
+       bottom edge of the full-width header — no calculated
+       header/announcement height and therefore no visible gap.
+       --------------------------------------------------------- */
+
+    #shopify-section-{{ section.id }} .rv-site-header{
+      overflow:visible !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header .header-in,
+    #shopify-section-{{ section.id }} .rv-site-header .rv-desktop-nav,
+    #shopify-section-{{ section.id }} .rv-site-header .rv-nav-item.has-children{
+      position:static !important;
+      overflow:visible !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu{
+      position:absolute !important;
+
+      /* 1px overlap guarantees there is no anti-alias/subpixel seam. */
+      top:calc(100% - 1px) !important;
+      left:0 !important;
+      right:0 !important;
+
+      width:100% !important;
+      min-width:100% !important;
+      max-width:100% !important;
+
+      margin:0 !important;
+      padding:0 !important;
+
+      transform:none !important;
+
+      border:0 !important;
+      border-radius:0 !important;
+
+      background:#FFFFFF !important;
+      color:#141414 !important;
+
+      box-sizing:border-box !important;
+
+      overflow:visible !important;
+      clip-path:none !important;
+
+      box-shadow:0 18px 42px rgba(0,0,0,.055) !important;
+
+      z-index:996 !important;
+    }
+
+    /* Covers the exact header/menu seam and also keeps the hover path solid. */
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu::before{
+      content:"" !important;
+      position:absolute !important;
+      left:0 !important;
+      right:0 !important;
+      top:-2px !important;
+      height:3px !important;
+      background:#FFFFFF !important;
+      pointer-events:auto !important;
+    }
+
+    /* Same content grid as the header, with safe inner breathing room. */
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__inner{
+      width:min(
+        {{ section.settings.header_content_width }}px,
+        calc(100vw - 64px)
+      ) !important;
+
+      max-width:{{ section.settings.header_content_width }}px !important;
+
+      margin-left:auto !important;
+      margin-right:auto !important;
+
+      padding:34px 18px 38px !important;
+
+      box-sizing:border-box !important;
+
+      display:grid !important;
+      grid-template-columns:
+        minmax(220px,.9fr)
+        minmax(300px,1fr)
+        minmax(270px,.78fr)
+        !important;
+
+      gap:clamp(48px,6vw,100px) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column:first-child{
+      padding-left:0 !important;
+      margin-left:0 !important;
+    }
+  }
+
+  @media(min-width:641px) and (max-width:1100px){
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__inner{
+      width:calc(100vw - 36px) !important;
+
+      padding-left:16px !important;
+      padding-right:16px !important;
+
+      gap:clamp(26px,4vw,50px) !important;
+
+      grid-template-columns:
+        minmax(185px,.9fr)
+        minmax(235px,1fr)
+        minmax(210px,.78fr)
+        !important;
+    }
+  }
+</style>
+
+
+<style id="rv-search-overlay-input-fix">
+  /* =========================================================
+     SEARCH OVERLAY — TRUE CLICKABLE INPUT
+     Fixes the label/grid issue that pushed the input off-screen.
+     ========================================================= */
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__panel{
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form{
+    display:flex !important;
+    align-items:center !important;
+
+    width:100% !important;
+    max-width:100% !important;
+
+    margin:18px 0 16px !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-bottom:1px solid #141414 !important;
+
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form input[type="search"]{
+    display:block !important;
+    flex:1 1 auto !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+
+    margin:0 !important;
+    padding:15px 14px 17px 0 !important;
+
+    border:0 !important;
+    outline:0 !important;
+
+    background:transparent !important;
+    color:#141414 !important;
+
+    font-family:'Poppins',Arial,sans-serif !important;
+    font-size:clamp(22px,2vw,32px) !important;
+    font-weight:400 !important;
+    line-height:1.2 !important;
+    letter-spacing:-.025em !important;
+
+    text-align:left !important;
+
+    box-sizing:border-box !important;
+
+    -webkit-appearance:none !important;
+    appearance:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form input[type="search"]::placeholder{
+    color:#858585 !important;
+    opacity:1 !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form button[type="submit"]{
+    position:static !important;
+
+    display:grid !important;
+    place-items:center !important;
+
+    flex:0 0 42px !important;
+
+    width:42px !important;
+    height:42px !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+    border-radius:50% !important;
+
+    background:transparent !important;
+    color:#141414 !important;
+
+    cursor:pointer !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__form button[type="submit"] svg{
+    display:block !important;
+    width:22px !important;
+    height:22px !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__head{
+    width:100% !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-search-overlay__head > button{
+    flex:0 0 auto !important;
+  }
+
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .rv-search-overlay__form{
+      margin-top:14px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-search-overlay__form input[type="search"]{
+      font-size:21px !important;
+      padding-top:13px !important;
+      padding-bottom:15px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-search-overlay__form button[type="submit"]{
+      width:38px !important;
+      height:38px !important;
+      flex-basis:38px !important;
+    }
+  }
+</style>
+
+
+<style id="rv-transparent-mega-menu-header-fix">
+  /* =========================================================
+     TRANSPARENT HOMEPAGE HEADER + MEGA MENU
+     When Shop opens over the hero, the header temporarily uses
+     the same solid treatment as the scrolled header so the white
+     mega menu feels like one continuous surface.
+     ========================================================= */
+
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open{
+      background:{{ section.settings.solid_background }} !important;
+      background-color:{{ section.settings.solid_background }} !important;
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+      border-color:color-mix(in srgb,{{ section.settings.solid_text }} 10%,transparent) !important;
+      backdrop-filter:blur(16px) !important;
+      -webkit-backdrop-filter:blur(16px) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-desktop-nav,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-desktop-nav a,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-nav-item > a,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .actions,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-header-action,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-search-trigger,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-icon-action,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-cart-link,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open svg{
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-search-trigger{
+      background:transparent !important;
+      border-color:transparent !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .hamb::before,
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .hamb::after{
+      background:{{ section.settings.solid_text }} !important;
+    }
+
+    {% if section.settings.solid_logo_style == 'white' %}
+      #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .logo-wrap img{
+        filter:brightness(0) invert(1) !important;
+      }
+    {% elsif section.settings.solid_logo_style == 'black' %}
+      #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .logo-wrap img{
+        filter:brightness(0) saturate(100%) !important;
+      }
+    {% else %}
+      #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .logo-wrap img{
+        filter:none !important;
+      }
+    {% endif %}
+
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-v1-shop-menu{
+      border-top-color:rgba(20,20,20,.08) !important;
+      box-shadow:0 20px 44px rgba(0,0,0,.065) !important;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const sectionRoot = document.getElementById('shopify-section-{{ section.id }}');
+    if (!sectionRoot || sectionRoot.dataset.rvMegaHeaderStateReady === 'true') return;
+
+    const header = sectionRoot.querySelector('.rv-site-header');
+    const megaItem = sectionRoot.querySelector('.rv-nav-item.has-children');
+    const megaMenu = megaItem ? megaItem.querySelector('.rv-v1-shop-menu') : null;
+
+    if (!header || !megaItem || !megaMenu) return;
+
+    sectionRoot.dataset.rvMegaHeaderStateReady = 'true';
+
+    let closeTimer = null;
+
+    const openMegaHeader = () => {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      header.classList.add('rv-mega-open');
+    };
+
+    const closeMegaHeader = () => {
+      if (closeTimer) window.clearTimeout(closeTimer);
+
+      closeTimer = window.setTimeout(() => {
+        const focusInside = megaItem.contains(document.activeElement);
+        const hoverInside = megaItem.matches(':hover');
+
+        if (!focusInside && !hoverInside) {
+          header.classList.remove('rv-mega-open');
+        }
+      }, 90);
+    };
+
+    megaItem.addEventListener('pointerenter', openMegaHeader);
+    megaItem.addEventListener('pointerleave', closeMegaHeader);
+    megaItem.addEventListener('focusin', openMegaHeader);
+    megaItem.addEventListener('focusout', closeMegaHeader);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        header.classList.remove('rv-mega-open');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 640) {
+        header.classList.remove('rv-mega-open');
+      }
+    }, { passive:true });
+  })();
+</script>
+
+
+<style id="rv-transparent-mega-menu-header-specificity-fix">
+  /* =========================================================
+     FINAL FIX — transparent header must become solid while the
+     desktop Shop mega menu is open.
+     These selectors intentionally match/exceed the specificity
+     of the transparent-header rules above.
+     ========================================================= */
+
+  @media(min-width:641px){
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid){
+      background:{{ section.settings.solid_background }} !important;
+      background-color:{{ section.settings.solid_background }} !important;
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+
+      border-color:rgba(20,20,20,.08) !important;
+
+      backdrop-filter:blur(16px) !important;
+      -webkit-backdrop-filter:blur(16px) !important;
+    }
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-desktop-nav,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-desktop-nav a,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-nav-item > a,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .actions,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-header-action,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-search-trigger,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-icon-action,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-cart-link,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) svg{
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+    }
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .rv-search-trigger{
+      background:transparent !important;
+      border-color:transparent !important;
+    }
+
+    {% if section.settings.solid_logo_style == 'white' %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:brightness(0) invert(1) !important;
+      }
+
+    {% elsif section.settings.solid_logo_style == 'black' %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:brightness(0) saturate(100%) !important;
+      }
+
+    {% else %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header.rv-mega-open:not(.scrolled):not(.rv-header-solid) .logo-wrap img{
+        filter:none !important;
+      }
+
+    {% endif %}
+
+    /* Modern CSS fallback: even before JS applies the class,
+       hovering/focusing Shop makes the header solid immediately. */
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover),
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:focus-within){
+      background:{{ section.settings.solid_background }} !important;
+      background-color:{{ section.settings.solid_background }} !important;
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+      border-color:rgba(20,20,20,.08) !important;
+      backdrop-filter:blur(16px) !important;
+      -webkit-backdrop-filter:blur(16px) !important;
+    }
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .rv-desktop-nav a,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .rv-header-action,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .rv-search-trigger,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .rv-icon-action,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .rv-cart-link,
+
+    #shopify-section-{{ section.id }}
+    .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) svg{
+      color:{{ section.settings.solid_text }} !important;
+      --rv-nav-ink:{{ section.settings.solid_text }} !important;
+    }
+
+    {% if section.settings.solid_logo_style == 'white' %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .logo-wrap img{
+        filter:brightness(0) invert(1) !important;
+      }
+
+    {% elsif section.settings.solid_logo_style == 'black' %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .logo-wrap img{
+        filter:brightness(0) saturate(100%) !important;
+      }
+
+    {% else %}
+
+      #shopify-section-{{ section.id }}
+      .rv-site-header:not(.scrolled):not(.rv-header-solid):has(.rv-nav-item.has-children:hover) .logo-wrap img{
+        filter:none !important;
+      }
+
+    {% endif %}
+
+    /* Remove any visible seam between solid header and mega menu. */
+    #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open .rv-v1-shop-menu,
+    #shopify-section-{{ section.id }} .rv-site-header:has(.rv-nav-item.has-children:hover) .rv-v1-shop-menu{
+      border-top:1px solid rgba(20,20,20,.06) !important;
+      box-shadow:0 20px 44px rgba(0,0,0,.06) !important;
+    }
+  }
+</style>
+
+
+<style id="rv-sticky-header-divider-remove">
+  /* Remove the thin divider under the sticky / solid header only. */
+  #shopify-section-{{ section.id }} .rv-site-header.rv-header-solid,
+  #shopify-section-{{ section.id }} .rv-site-header.scrolled,
+  #shopify-section-{{ section.id }} .rv-site-header.rv-mega-open{
+    border-bottom:0 !important;
+    border-bottom-color:transparent !important;
+  }
+</style>
+
+
+<style id="rv-selected-menu-and-color-control-final">
+  /* =========================================================
+     FULL SELECTED MENU + CUSTOM SHOP BY COLOR
+     ========================================================= */
+
+  @media(min-width:641px){
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__group{
+      min-width:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__sublist{
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:flex-start !important;
+      gap:0 !important;
+
+      margin:0 0 8px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub{
+      display:block !important;
+      width:max-content !important;
+      max-width:100% !important;
+
+      padding:4px 0 4px 12px !important;
+
+      color:#77756f !important;
+
+      font-size:11px !important;
+      font-weight:400 !important;
+      line-height:1.35 !important;
+
+      text-decoration:none !important;
+    }
+
+    /* Generic selected menu parents also use the same clean full-width surface. */
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu--generic .rv-v1-shop-menu__inner{
+      grid-template-columns:1fr !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu--generic .rv-v1-shop-menu__column--generic{
+      width:100% !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu--generic .rv-v1-shop-menu__links{
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+      gap:14px 34px !important;
+    }
+  }
+
+  @media(max-width:1100px) and (min-width:641px){
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu--generic .rv-v1-shop-menu__links{
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    }
+  }
+
+  @media(max-width:640px){
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-group{
+      margin:0 !important;
+      padding:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-group > summary{
+      list-style:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-group > summary::-webkit-details-marker{
+      display:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-link--summary{
+      display:flex !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+
+      width:100% !important;
+
+      cursor:pointer !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-toggle{
+      flex:0 0 auto !important;
+
+      font-size:15px !important;
+      font-weight:300 !important;
+
+      transition:transform .22s ease !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-child-group[open] > summary .rv-mobile-child-toggle{
+      transform:rotate(45deg) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-grandnav{
+      padding-top:0 !important;
+      padding-bottom:10px !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mobile-grandnav a:first-child{
+      opacity:.78 !important;
+      font-weight:500 !important;
+    }
+  }
+</style>
+
+
+<style id="rv-header-poppins-image-nav-final">
+  /* =========================================================
+     FINAL HEADER TYPOGRAPHY + MEGA MENU IMAGE
+     ========================================================= */
+
+  /* Poppins everywhere inside this header section */
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} *,
+  #shopify-section-{{ section.id }} *::before,
+  #shopify-section-{{ section.id }} *::after{
+    font-family:'RivariePoppins',Poppins,Arial,sans-serif !important;
+  }
+
+  /* Main desktop navigation — refined, smaller and uppercase */
+  @media(min-width:641px){
+    #shopify-section-{{ section.id }} .rv-desktop-nav > .rv-nav-item > a{
+      font-size:{{ section.settings.navigation_font_size }}px !important;
+      letter-spacing:.075em !important;
+      text-transform:uppercase !important;
+      font-weight:500 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-search-trigger__label{
+      font-size:11px !important;
+      letter-spacing:.075em !important;
+      text-transform:uppercase !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-account-action{
+      position:relative !important;
+      z-index:20 !important;
+      pointer-events:auto !important;
+    }
+
+    /* Image replaces the old Explore text block */
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__column--image{
+      border-left:1px solid rgba(20,20,20,.10) !important;
+      padding-left:34px !important;
+      min-width:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo{
+      display:block !important;
+      width:100% !important;
+      min-width:0 !important;
+      margin:0 !important;
+      padding:0 !important;
+      color:#141414 !important;
+      text-decoration:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__media{
+      position:relative !important;
+      width:100% !important;
+      aspect-ratio:
+        {{ section.settings.mega_menu_image_ratio_width }}
+        /
+        {{ section.settings.mega_menu_image_ratio_height }}
+        !important;
+      overflow:hidden !important;
+      border-radius:14px !important;
+      background:#ECECE7 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__media img,
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__media svg{
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      object-fit:cover !important;
+      object-position:center {{ section.settings.mega_menu_image_position }}% !important;
+      transition:transform .45s cubic-bezier(.22,.61,.36,1) !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__label{
+      display:flex !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      gap:12px !important;
+      width:100% !important;
+      margin:0 !important;
+      padding:11px 1px 0 !important;
+      color:#141414 !important;
+      font-size:10px !important;
+      font-weight:500 !important;
+      line-height:1.25 !important;
+      letter-spacing:.02em !important;
+      text-transform:none !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-mega-menu-promo__label i{
+      font-style:normal !important;
+      font-size:13px !important;
+      transition:transform .25s ease !important;
+    }
+
+    @media(hover:hover){
+      #shopify-section-{{ section.id }} .rv-mega-menu-promo:hover .rv-mega-menu-promo__media img{
+        transform:scale(1.025) !important;
+      }
+
+      #shopify-section-{{ section.id }} .rv-mega-menu-promo:hover .rv-mega-menu-promo__label i{
+        transform:translate(2px,-2px) !important;
+      }
+    }
+  }
+</style>
+
+
+<style id="rv-header-absolute-poppins-final">
+  /* =========================================================
+     ABSOLUTE POPPINS OVERRIDE
+     Explicit selectors are used because some earlier menu rules
+     have higher specificity + !important declarations.
+     ========================================================= */
+
+  #shopify-section-{{ section.id }},
+  #shopify-section-{{ section.id }} .rv-site-header,
+  #shopify-section-{{ section.id }} .rv-site-header *,
+  #shopify-section-{{ section.id }} .rv-announcement,
+  #shopify-section-{{ section.id }} .rv-announcement *,
+  #shopify-section-{{ section.id }} .rv-desktop-nav,
+  #shopify-section-{{ section.id }} .rv-desktop-nav *,
+  #shopify-section-{{ section.id }} .rv-nav-item,
+  #shopify-section-{{ section.id }} .rv-nav-item *,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu *,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__heading,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__link,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors *,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__all,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__all *,
+  #shopify-section-{{ section.id }} .rv-mega-menu-promo,
+  #shopify-section-{{ section.id }} .rv-mega-menu-promo *,
+  #shopify-section-{{ section.id }} .rv-header-action,
+  #shopify-section-{{ section.id }} .rv-header-action *,
+  #shopify-section-{{ section.id }} .rv-search-trigger,
+  #shopify-section-{{ section.id }} .rv-search-trigger *,
+  #shopify-section-{{ section.id }} .rv-search-overlay,
+  #shopify-section-{{ section.id }} .rv-search-overlay *,
+  #shopify-section-{{ section.id }} .mobile-nav,
+  #shopify-section-{{ section.id }} .mobile-nav *,
+  #shopify-section-{{ section.id }} .rv-mobile-parent,
+  #shopify-section-{{ section.id }} .rv-mobile-group,
+  #shopify-section-{{ section.id }} .rv-mobile-group *,
+  #shopify-section-{{ section.id }} .rv-mobile-child-link,
+  #shopify-section-{{ section.id }} .rv-mobile-grandnav,
+  #shopify-section-{{ section.id }} .rv-mobile-grandnav *,
+  #shopify-section-{{ section.id }} .rv-mobile-color-group,
+  #shopify-section-{{ section.id }} .rv-mobile-color-group *,
+  #shopify-section-{{ section.id }} .mobile-nav-foot,
+  #shopify-section-{{ section.id }} .mobile-nav-foot *,
+  #shopify-section-{{ section.id }} button,
+  #shopify-section-{{ section.id }} input,
+  #shopify-section-{{ section.id }} select,
+  #shopify-section-{{ section.id }} option,
+  #shopify-section-{{ section.id }} label,
+  #shopify-section-{{ section.id }} a,
+  #shopify-section-{{ section.id }} span,
+  #shopify-section-{{ section.id }} p,
+  #shopify-section-{{ section.id }} strong,
+  #shopify-section-{{ section.id }} small{
+    font-family:'RivariePoppins','Poppins',Arial,sans-serif !important;
+  }
+
+  /* Categories / submenu items specifically */
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__links .rv-v1-shop-menu__link,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__links .rv-v1-shop-menu__sub,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__group > a,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__sublist > a{
+    font-family:'RivariePoppins','Poppins',Arial,sans-serif !important;
+    font-style:normal !important;
+  }
+
+  /* Shop by Color labels */
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a,
+  #shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a span{
+    font-family:'RivariePoppins','Poppins',Arial,sans-serif !important;
+  }
+
+  /* Mobile categories */
+  #shopify-section-{{ section.id }} .rv-mobile-summary-title,
+  #shopify-section-{{ section.id }} .rv-mobile-view-all,
+  #shopify-section-{{ section.id }} .rv-mobile-child-link,
+  #shopify-section-{{ section.id }} .rv-mobile-child-link span,
+  #shopify-section-{{ section.id }} .rv-mobile-grandnav a,
+  #shopify-section-{{ section.id }} .rv-mobile-color-links a{
+    font-family:'RivariePoppins','Poppins',Arial,sans-serif !important;
+  }
+</style>
+
+
+<style id="rv-mega-subcategory-left-align-final">
+  /* =========================================================
+     MEGA MENU — SUBCATEGORIES ALIGN DIRECTLY UNDER HEADINGS
+     ========================================================= */
+
+  @media(min-width:641px){
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__sublist{
+      margin-left:0 !important;
+      padding-left:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__sub,
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__sublist > a{
+      margin-left:0 !important;
+      padding-left:0 !important;
+      text-indent:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__group{
+      margin-left:0 !important;
+      padding-left:0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .rv-v1-shop-menu__group > .rv-v1-shop-menu__link{
+      margin-left:0 !important;
+      padding-left:0 !important;
+    }
+  }
+
+
+/* =========================================================
+   RIVARIE MENU FONT CONSISTENCY
+   Keep all category / subcategory labels on the site body font
+   ========================================================= */
+
+#shopify-section-{{ section.id }} .rv-v1-shop-menu,
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__heading,
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__link,
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__sub,
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__colors a,
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__colors span,
+#shopify-section-{{ section.id }} .rv-mobile-view-all,
+#shopify-section-{{ section.id }} .rv-mobile-child-link,
+#shopify-section-{{ section.id }} .rv-mobile-child-link--summary,
+#shopify-section-{{ section.id }} .rv-mobile-grandnav a,
+#shopify-section-{{ section.id }} .rv-mobile-color-group > summary,
+#shopify-section-{{ section.id }} .rv-mobile-color-links a{
+  font-family:var(--font-body-family, "Poppins", sans-serif) !important;
+  font-style:normal !important;
+}
+
+/* Desktop subcategories */
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__sub{
+  font-size:11px !important;
+  font-weight:400 !important;
+  line-height:1.45 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+
+/* Desktop main category labels inside mega menu */
+#shopify-section-{{ section.id }} .rv-v1-shop-menu__link{
+  font-size:13px !important;
+  font-weight:500 !important;
+  line-height:1.35 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+
+/* Mobile category + subcategory hierarchy */
+@media(max-width:640px){
+  #shopify-section-{{ section.id }} .rv-mobile-child-link,
+  #shopify-section-{{ section.id }} .rv-mobile-child-link--summary{
+    font-family:var(--font-body-family, "Poppins", sans-serif) !important;
+    font-size:15px !important;
+    font-weight:400 !important;
+    line-height:1.35 !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+  }
+
+  #shopify-section-{{ section.id }} .rv-mobile-grandnav a{
+    font-family:var(--font-body-family, "Poppins", sans-serif) !important;
+    font-size:12px !important;
+    font-weight:400 !important;
+    line-height:1.4 !important;
+    letter-spacing:0 !important;
+    text-transform:none !important;
+  }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE header",
+
+  "settings": [
+
+    {
+      "type":"link_list",
+      "id":"menu",
+      "label":"Desktop menu",
+      "default":"main-menu"
+    },
+
+    {
+      "type":"link_list",
+      "id":"mobile_menu",
+      "label":"Mobile menu",
+      "info":"Leave blank to use the desktop menu."
+    },
+
+    {
+      "type":"checkbox",
+      "id":"mega_menu",
+      "label":"Use multi-column mega menu",
+      "default":true
+    },
+
+    {
+      "type":"header",
+      "content":"Shop by Color"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_shop_by_color",
+      "label":"Show Shop by Color",
+      "default":true
+    },
+
+    {
+      "type":"text",
+      "id":"shop_by_color_heading",
+      "label":"Shop by Color heading",
+      "default":"Shop by Color"
+    },
+
+    {
+      "type":"link_list",
+      "id":"shop_by_color_menu",
+      "label":"Shop by Color menu",
+      "info":"Select a Shopify Navigation menu. Every menu item becomes one color link, so you control its label, order and destination."
+    },
+
+    {
+      "type":"header",
+      "content":"Mega menu image"
+    },
+
+    {
+      "type":"image_picker",
+      "id":"mega_menu_image",
+      "label":"Mega menu image"
+    },
+
+    {
+      "type":"text",
+      "id":"mega_menu_image_parent",
+      "label":"Show image under menu item",
+      "default":"Shop",
+      "info":"Enter the exact top-level menu title, for example Shop. Leave blank to show the image in every mega menu."
+    },
+
+    {
+      "type":"url",
+      "id":"mega_menu_image_link",
+      "label":"Mega menu image link"
+    },
+
+    {
+      "type":"text",
+      "id":"mega_menu_image_label",
+      "label":"Mega menu image label",
+      "default":"Shop the collection"
+    },
+
+    {
+      "type":"text",
+      "id":"mega_menu_image_alt",
+      "label":"Mega menu image alt text",
+      "default":"RIVARIE collection"
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_image_width",
+      "min":180,
+      "max":360,
+      "step":10,
+      "unit":"px",
+      "label":"Mega menu image width",
+      "default":260
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_image_position",
+      "min":0,
+      "max":100,
+      "step":1,
+      "unit":"%",
+      "label":"Mega menu image vertical focus",
+      "default":50
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_image_ratio_width",
+      "min":1,
+      "max":6,
+      "step":1,
+      "label":"Image ratio width",
+      "default":4
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_image_ratio_height",
+      "min":1,
+      "max":7,
+      "step":1,
+      "label":"Image ratio height",
+      "default":5
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_width",
+      "min":760,
+      "max":1200,
+      "step":20,
+      "unit":"px",
+      "label":"Mega menu width",
+      "default":980
+    },
+
+    {
+      "type":"range",
+      "id":"mega_menu_column_gap",
+      "min":16,
+      "max":48,
+      "step":2,
+      "unit":"px",
+      "label":"Mega menu column spacing",
+      "default":28
+    },
+
+    {
+      "type":"image_picker",
+      "id":"logo",
+      "label":"Logo image",
+      "info":"Leave blank to use the built-in RIVARIE wordmark."
+    },
+
+    {
+      "type":"range",
+      "id":"logo_width",
+      "min":100,
+      "max":220,
+      "step":2,
+      "unit":"px",
+      "label":"Logo width",
+      "default":150
+    },
+
+    {
+      "type":"range",
+      "id":"header_content_width",
+      "min":900,
+      "max":1800,
+      "step":20,
+      "unit":"px",
+      "label":"Desktop header width",
+      "default":1600,
+      "info":"Controls the maximum width of the navigation, logo and header actions."
+    },
+
+    {
+      "type":"range",
+      "id":"navigation_font_size",
+      "min":10,
+      "max":16,
+      "step":1,
+      "unit":"px",
+      "label":"Desktop navigation base size",
+      "default":14,
+      "info":"Controls the final top-level desktop navigation size."
+    },
+
+    {
+      "type":"range",
+      "id":"header_height",
+      "min":48,
+      "max":80,
+      "step":2,
+      "unit":"px",
+      "label":"Header height",
+      "default":52
+    },
+
+    {
+      "type":"header",
+      "content":"Header appearance"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"enable_transparent_header",
+      "label":"Transparent header on homepage",
+      "default":false,
+      "info":"When enabled, the homepage header starts transparent and changes to the solid colors after scrolling. Inner pages always use the solid header."
+    },
+
+    {
+      "type":"color",
+      "id":"transparent_text",
+      "label":"Transparent text & icon color",
+      "default":"#FFFFFF"
+    },
+
+    {
+      "type":"select",
+      "id":"transparent_logo_style",
+      "label":"Transparent uploaded logo color",
+      "options":[
+        {"value":"original","label":"Original"},
+        {"value":"white","label":"White"},
+        {"value":"black","label":"Black"}
+      ],
+      "default":"white"
+    },
+
+    {
+      "type":"color",
+      "id":"solid_background",
+      "label":"Solid / scrolled background",
+      "default":"#FFFFFF"
+    },
+
+    {
+      "type":"color",
+      "id":"solid_text",
+      "label":"Solid / scrolled text & icon color",
+      "default":"#141414"
+    },
+
+    {
+      "type":"select",
+      "id":"solid_logo_style",
+      "label":"Solid uploaded logo color",
+      "options":[
+        {"value":"original","label":"Original"},
+        {"value":"white","label":"White"},
+        {"value":"black","label":"Black"}
+      ],
+      "default":"black"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_search",
+      "label":"Show search",
+      "default":true
+    },
+
+    {
+      "type":"text",
+      "id":"search_label",
+      "label":"Search label",
+      "default":"Search"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_account",
+      "label":"Show account",
+      "default":true
+    },
+
+    {
+      "type":"text",
+      "id":"account_label",
+      "label":"Account label",
+      "default":"Account"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_wishlist",
+      "label":"Show wishlist link",
+      "default":false,
+      "info":"Requires a wishlist page/app to be configured."
+    },
+
+    {
+      "type":"page",
+      "id":"wishlist_page",
+      "label":"Wishlist page"
+    },
+
+    {
+      "type":"text",
+      "id":"wishlist_label",
+      "label":"Wishlist label",
+      "default":"Wishlist"
+    },
+
+
+    {
+      "type":"header",
+      "content":"Announcement"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_announcement",
+      "label":"Show announcement",
+      "default":false
+    },
+
+    {
+      "type":"text",
+      "id":"announcement_text",
+      "label":"Text",
+      "default":"Free US shipping on orders $99+"
+    },
+
+    {
+      "type":"url",
+      "id":"announcement_link",
+      "label":"Link"
+    },
+
+    {
+      "type":"range",
+      "id":"announcement_height",
+      "min":24,
+      "max":44,
+      "step":2,
+      "unit":"px",
+      "label":"Height",
+      "default":30
+    },
+
+    {
+      "type":"color",
+      "id":"announcement_bg",
+      "label":"Background",
+      "default":"#141414"
+    },
+
+    {
+      "type":"color",
+      "id":"announcement_text_color",
+      "label":"Text color",
+      "default":"#FFFFFF"
+    },
+
+
+    {
+      "type":"header",
+      "content":"Loading screen"
+    },
+
+    {
+      "type":"checkbox",
+      "id":"show_loader",
+      "label":"Show homepage loader",
+      "default":true
+    },
+
+    {
+      "type":"text",
+      "id":"loader_label",
+      "label":"Loader label",
+      "default":"RIVARIE / 2026"
+    }
+
+  ]
+}
+{% endschema %}

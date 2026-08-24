@@ -1,0 +1,1483 @@
+{% style %}
+	.smi-product-card{text-align:var(--alignment)}.smi-product-card__thumbnail a.smi-image-inner{aspect-ratio:var(--media-ratio, 1)}.smi-product-card__thumbnail a.smi-image-inner img,.smi-product-card__thumbnail a.smi-image-inner svg.smi-default-image{transition:all .2s}.smi-product-card__thumbnail a.smi-image-inner img:nth-child(2),.smi-product-card__thumbnail a.smi-image-inner svg.smi-default-image:nth-child(2){width:100%;height:100%;object-fit:cover}.smi-product-card__thumbnail .smi-labels{top:calc(12px + var(--image-padding));left:calc(12px + var(--image-padding))}.smi-product-card__thumbnail:hover .smi-button-cart{opacity:1;visibility:visible}.smi-product-card__thumbnail:hover a.smi-image-inner:not(.smi-shape-blob) img,.smi-product-card__thumbnail:hover a.smi-image-inner:not(.smi-shape-blob) svg{transform:scale(1.05)}@media screen and (min-width: 768px){.smi-product-card__thumbnail:hover a.smi-image-inner.smi-has-second-image img:nth-child(1){opacity:0}.smi-product-card__thumbnail:hover a.smi-image-inner.smi-has-second-image img:nth-child(2){opacity:1}.smi-product-card__thumbnail:hover a.smi-image-inner.smi-has-second-image:hover img:nth-child(2){clip-path:polygon(var(--shape-hover))}}.smi-product-card__thumbnail:hover a.smi-image-inner:not(.smi-has-second-image):hover img{clip-path:polygon(var(--shape-hover))}.smi-product-card__thumbnail.shape-blob,.smi-product-card__thumbnail.round{background:rgba(0,0,0,0) !important}.smi-product-card__info .smi-variants__item{--item-padding: 4px;width:24px;height:24px;border:1px solid rgba(var(--color-foreground), 0.2);padding:var(--item-padding);border-radius:var(--border-radius);transition:all .2s;position:relative}.smi-product-card__info .smi-variants__item span{border-radius:calc(var(--border-radius) - 1px - var(--item-padding))}.smi-product-card__info .smi-variants__item--active{border-color:var(--color-foreground)}.smi-product-card__info .smi-variants__item--desktop-hidden{display:none}@media screen and (max-width: 767.98px){.smi-product-card__info .smi-variants__item--mobile-hidden{display:none}}.smi-product-card__info .smi-variants__item--more{padding:2px;min-width:24px;width:auto}.smi-product-card__info .smi-variants__item .smi-tooltip{font-size:14px !important;text-align:center;padding:2.5px 5px;margin-top:-35px;transition:opacity .3s;width:fit-content;background-color:#555;color:#fff;text-align:center;border-radius:6px;position:absolute;z-index:1;top:-3px;left:50%;transform:translateX(-50%);display:none}.smi-product-card__info .smi-variants__item .smi-tooltip:after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border-width:5px;border-style:solid;border-color:#555 rgba(0,0,0,0) rgba(0,0,0,0) rgba(0,0,0,0)}.smi-product-card__info .smi-variants__item:hover .smi-tooltip{display:block}.smi-product-card__info .smi-variants:hover .smi-variants__item--desktop-hidden,.smi-product-card__info .smi-variants:hover .smi-variants__item--mobile-hidden{display:flex !important}.smi-product-card__info .smi-variants:hover .smi-variants__item--more{display:none !important}.smi-product-card__info .smi-price{justify-content:var(--alignment);flex-wrap:wrap}.smi-product-card__info .smi-button-cart{display:none}.smi-product-card .smi-button-cart{width:calc(100% - 20px);left:10px;bottom:10px}@media screen and (max-width: 767.98px){.smi-product-card .smi-button-cart{display:none}}.smi-product-card .smi-button-cart .smi-cart-text{display:inline-block;flex:none}.smi-product-card .smi-button-cart a{gap:4px;padding:calc(10px*var(--buttons-scale, 1)) calc(24px*var(--buttons-scale, 1))}.smi-product-card .smi-button-cart a .smi-loading{width:20px !important;height:20px !important;border:2px solid rgba(var(--color-button-text), 1);border-bottom-color:rgba(0,0,0,0);border-radius:50%;display:inline-block;box-sizing:border-box;animation:smi-rotation .7s linear infinite;max-width:20px;max-height:20px}.smi-product-card .smi-button-cart a.smi-cart-adding .smi-loading{display:block !important}.smi-product-card .smi-product-description{display:none}.smi-product-card.smi-card--card .smi-product-card__info{padding-left:24px;padding-right:24px}.smi-card--standard .smi-product-card__thumbnail{border-radius:var(--border-radius);padding:var(--image-padding)}.smi-card--standard .smi-product-card__thumbnail.smi-border{border:var(--border-width) solid rgba(var(--color-border-section), var(--border-opacity));box-shadow:var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow-section), var(--shadow-opacity))}.smi-card--standard .smi-product-card__thumbnail:before{content:"";position:absolute;width:100%;height:100%;background:rgb(var(--color-background));z-index:-1;top:0;left:0}.smi-card--standard .smi-product-card__thumbnail.smi-round{overflow:visible}.smi-card--standard .smi-product-card__thumbnail.smi-round:before{border-radius:2000px}.smi-card--standard .smi-product-card__thumbnail .smi-image-inner{border:none !important;box-shadow:none !important;border-radius:calc(var(--border-radius) - var(--border-width) - var(--image-padding))}.smi-card--standard .smi-product-card__thumbnail .smi-button-cart{left:max(10px,var(--image-padding));width:calc(100% - max(20px,var(--image-padding)*2));bottom:max(10px,var(--image-padding))}.smi-card--standard.smi-product-card--left .smi-product-card__info{padding-right:16px}.smi-card--standard.smi-product-card--right .smi-product-card__info{padding-left:16px}.smi-card--standard.smi-product-card--center .smi-product-card__info{padding-left:16px;padding-right:16px}.smi-card--card{border-radius:var(--border-radius);position:relative;overflow:hidden;box-shadow:var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow-section), var(--shadow-opacity));border:var(--border-width) solid rgba(var(--color-border-section), var(--border-opacity))}.smi-card--card:before{content:"";position:absolute;width:100%;height:100%;background:var(--gradient-background);z-index:-1;left:0}.smi-card--card .smi-product-card__thumbnail{padding:var(--image-padding) var(--image-padding) 0 var(--image-padding);border-radius:calc(var(--border-radius) - var(--border-width) - var(--image-padding)) calc(var(--border-radius) - var(--border-width) - var(--image-padding)) 0 0}.smi-card--card .smi-product-card__thumbnail .smi-image-inner{border:none !important;box-shadow:none !important;border-radius:0}.smi-card--card .smi-product-card__thumbnail .smi-labels{top:12px;left:12px}.smi-card--card .smi-product-card__info{padding:calc(24px*var(--spacing-elements)) 24px}@keyframes smi-rotation{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.smi-media-wrapper{aspect-ratio:var(--media-ratio)}.smi-media-wrapper:hover img,.smi-media-wrapper:hover svg,.smi-media-wrapper:hover video,.smi-media-wrapper:hover iframe,.smi-media-wrapper:hover div{clip-path:polygon(var(--shape-hover));transition:all .4s}.smi-blob-wrapper.smi-has-blob{border:none !important;box-shadow:none !important}.smi-section-featured-collection-1{overflow:clip}.smi-section-featured-collection-1 .view-all{width:100%}.smi-section-featured-collection-1 .smi-items{position:relative}.smi-section-featured-collection-1 .smi-items--overflow-true .smi-swiper{overflow:visible}.smi-section-featured-collection-1 .smi-items--overflow-false .smi-swiper{overflow:clip;overflow-y:visible;--shadow-padding-sides: calc((var(--shadow-horizontal-offset) + var(--shadow-blur-radius)) * var(--shadow-visible));--shadow-padding-sides-negative: calc((var(--shadow-horizontal-offset) * -1 + var(--shadow-blur-radius)) * var(--shadow-visible));margin-left:min(0px,var(--shadow-padding-sides-negative)*-1);margin-right:min(0px,var(--shadow-padding-sides)*-1);padding-left:max(0px,var(--shadow-padding-sides-negative));padding-right:max(0px,var(--shadow-padding-sides))}.smi-section-featured-collection-1 .smi-items .smi-swiper .swiper-slide{height:unset;margin-right:var(--grid-desktop-horizontal-spacing);width:calc(100%/var(--desktop-items) - var(--grid-desktop-horizontal-spacing)*(var(--desktop-items) - 1)/var(--desktop-items))}.smi-section-featured-collection-1 .smi-items .smi-swiper .swiper-slide:last-child{margin-right:0}.smi-section-featured-collection-1 .smi-items .smi-swiper .swiper-slide .smi-product-card{height:100%}.smi-section-featured-collection-1 .smi-items .smi-swiper .swiper-slide .smi-product-card.smi-card-standard .smi-product-card__thumbnail{box-shadow:var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius) rgba(var(--color-shadow-product), var(--shadow-opacity));border:var(--border-width) solid rgba(var(--color-border-product), var(--border-opacity))}.smi-section-featured-collection-1 .smi-component-arrow-slider{z-index:9;display:flex;width:min(100% + 128px,100vw - 60px);min-width:calc(100% + 46px);position:absolute;top:50%;left:50%;transform:translateX(-50%)}.smi-section-featured-collection-1 .smi-component-arrow-slider .swiper-button-lock{display:none !important}.smi-section-featured-collection-1 .smi-component-arrow-slider .swiper-button-disabled{display:none}.smi-section-featured-collection-1 .smi-component-arrow-slider .arrow-icon{cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);z-index:10;left:0}.smi-section-featured-collection-1 .smi-component-arrow-slider .arrow-icon.arrow-slider-right{left:auto;right:0}.smi-section-featured-collection-1.smi-spacing-false .smi-items .smi-swiper .swiper-slide{margin-right:0;width:calc(100%/var(--desktop-items)) !important}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-product-card__info{width:calc(100% - var(--product-card-border-width))}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-product-card--left .smi-product-card__info{padding-right:16px}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-product-card--right .smi-product-card__info{padding-left:16px}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-product-card--center .smi-product-card__info{padding-left:16px;padding-right:16px}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true{padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true.shape-blob,.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true.round{padding-left:0}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-swiper{margin-left:calc(var(--product-card-border-width)*-1);padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-swiper .swiper-slide:first-child .smi-product-card__thumbnail{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-swiper .swiper-slide:first-child .smi-product-card__thumbnail:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:calc(100% + var(--product-card-border-width)*2);background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-swiper .swiper-slide .smi-product-card .smi-virtual-border{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-swiper .swiper-slide .smi-product-card .smi-virtual-border:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:var(--border-height);background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-product-card__thumbnail{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-true .smi-product-card__thumbnail:not(.smi-round){border-left:0}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false{padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false.shape-blob,.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false.round{padding-left:0}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper{margin-left:calc(var(--product-card-border-width)*-1);padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide.swiper-slide-prev .smi-product-card__thumbnail{border-right:none;margin-right:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide.swiper-slide-prev.swiper-slide-visible .smi-product-card .smi-virtual-border-right:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:calc(var(--border-right-height)) !important;background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;right:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1);left:auto}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide.swiper-slide-active .smi-product-card__thumbnail:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:calc(100% + var(--product-card-border-width)*2) !important;background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide.swiper-slide-visible .smi-product-card .smi-virtual-border{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide.swiper-slide-visible .smi-product-card .smi-virtual-border:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:var(--border-height);background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide:first-child .smi-product-card__thumbnail{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-swiper .swiper-slide:first-child .smi-product-card__thumbnail:not(.smi-round).smi-border:after{content:"";position:absolute;width:var(--product-card-border-width);height:calc(100% + var(--product-card-border-width)*2);background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-product-card__thumbnail{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-standard .smi-items--overflow-false .smi-product-card__thumbnail:not(.smi-round){border-left:0}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items{padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items .smi-swiper{margin-left:calc(var(--product-card-border-width)*-1);padding-left:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items .swiper-slide.swiper-slide-prev .smi-product-card{border-right:none;margin-right:var(--product-card-border-width)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items .swiper-slide.swiper-slide-active .smi-product-card{overflow:visible}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items .swiper-slide.swiper-slide-active .smi-product-card:after{content:"";position:absolute;width:var(--product-card-border-width);height:calc(100% + var(--product-card-border-width)*2);background:rgba(var(--color-border-section), var(--border-opacity));position:absolute;left:calc(var(--product-card-border-width)*-1);bottom:calc(var(--product-card-border-width)*-1)}.smi-section-featured-collection-1.smi-spacing-false.smi-overlap-true.smi-card-style-card .smi-items .smi-product-card{border-left:none}.smi-section-featured-collection-1.smi-spacing-false .smi-card--card{box-shadow:none}.smi-section-featured-collection-1.smi-spacing-false .smi-card--standard .smi-product-card__thumbnail{box-shadow:none}@media screen and (max-width: 991px){.smi-section-featured-collection-1 .smi-items .swiper-wrapper .swiper-slide{width:calc(100%/var(--tablet-items) - var(--grid-desktop-horizontal-spacing)*(var(--tablet-items) - 1)/var(--tablet-items))}.smi-section-featured-collection-1.smi-spacing-false .smi-items .smi-swiper .swiper-slide{margin-right:0;width:calc(100%/var(--tablet-items)) !important}}@media screen and (max-width: 767px){.smi-section-featured-collection-1 .smi-component-arrow-slider{display:none}.smi-section-featured-collection-1 .smi-items .smi-swiper{overflow:visible}.smi-section-featured-collection-1 .smi-items .smi-swiper .swiper-slide{margin-right:min(15px,var(--grid-desktop-horizontal-spacing))}.smi-section-featured-collection-1 .smi-items--mobile-1 .swiper-slide{width:calc(100% - 30px) !important}.smi-section-featured-collection-1 .smi-items--mobile-2 .swiper-slide{width:calc((100% - 45px)/2) !important}.smi-section-featured-collection-1.smi-spacing-false .smi-items--mobile-1 .smi-swiper .swiper-slide{margin-right:0;width:calc(100% - 30px) !important}.smi-section-featured-collection-1.smi-spacing-false .smi-items--mobile-1 .smi-swiper .swiper-slide:not(.swiper-slide-visible){opacity:0;visibility:hidden}.smi-section-featured-collection-1.smi-spacing-false .smi-items--mobile-2 .smi-swiper .swiper-slide{margin-right:0;width:calc((100% - 45px)/2) !important}.smi-section-featured-collection-1.smi-spacing-false .smi-items--mobile-2 .smi-swiper .swiper-slide:not(.swiper-slide-visible){opacity:0;visibility:hidden}}
+{% endstyle %}
+{% comment %}#component#["settings/heading","settings/media-settings-3","settings/slider-arrows","settings/slider-dots","settings/slides","settings/section-padding","settings/button-without-url","blocks/color","blocks/background","settings/product-card","settings/content-alignment","settings/color-scheme","settings/rich-content-heading","settings/countdown-timer","settings/content-settings","settings/buttons","settings/layout-settings","settings/container-width","settings/media-width","settings/media-position","settings/media-height","settings/custom-icons","blocks/product-variant","blocks/product-quantity","blocks/product-purchase","blocks/product-color","settings/mega-menu","blocks/mega-menu/color","blocks/mega-menu/classic","blocks/mega-menu/collection","blocks/mega-menu/banner","blocks/mega-menu/product","blocks/mega-menu/product-tab","blocks/header-search","settings/product-card-bundle","settings/gap-between-content","settings/design-mode","settings/heading-blog-post","settings/animation-settings","settings/blog-item","settings/slider-pagination-1-style","settings/media-settings-5","settings/media-settings-4","settings/media-settings","settings/button-single","settings/collapsible-category","blocks/collapsible-content","settings/text","settings/divider","settings/social-media","settings/image","settings/icon-with-text","settings/page-content","blocks/email-signup","settings/icon-setting"]#endcomponent#{% endcomment %}
+{{ 'smi-swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'smi-swiper-bundle.min.js' | asset_url }}" defer data-id="swiper"></script>
+<script src="{{ 'smi-slider.min.js' | asset_url }}" defer data-id="slider"></script>
+<script src="{{ 'smi-product-card.min.js' | asset_url }}" defer data-id="product-card"></script>
+<style>
+    #shopify-section-{{ section.id }}{
+        --section-padding-top: {{ section.settings.padding_top }}px;
+--section-padding-bottom: {{ section.settings.padding_bottom }}px;
+{% if section.settings.padding_top_section != blank or section.settings.padding_bottom_section != blank %}
+    --section-margin-top: {{ section.settings.padding_top_section }}px;
+    --section-margin-bottom: {{ section.settings.padding_bottom_section }}px;
+{% endif %}
+        --heading-alignment: {{ section.settings.heading_alignment }};
+    }
+    {% assign colorblock = section.blocks | where: 'type', 'color' | first %}
+{% if colorblock %}
+      #shopify-section-{{ section.id }},
+      #shopify-section-{{ section.id }} .smi-color-{{ section.settings.color_scheme }},
+      #shopify-section-{{ section.id }} .smi-block-custom-color {
+        --color-background: {{ colorblock.settings.background_color.red }}, {{ colorblock.settings.background_color.green }},{{ colorblock.settings.background_color.blue }};        
+        {% if colorblock.settings.background_gradient_color == blank %}
+            --gradient-background: {{ colorblock.settings.background_color }};
+        {% else %}
+            --gradient-background: {{ colorblock.settings.background_gradient_color }};
+        {% endif %}
+        --color-foreground: {{ colorblock.settings.text_color.red }}, {{ colorblock.settings.text_color.green }},{{ colorblock.settings.text_color.blue }};
+        --color-subtext: {{ colorblock.settings.subtext_color.red }},{{ colorblock.settings.subtext_color.green }},{{ colorblock.settings.subtext_color.blue }};
+        --color-button: {{ colorblock.settings.solid_background_button_color.red }}, {{ colorblock.settings.solid_background_button_color.green }},{{ colorblock.settings.solid_background_button_color.blue }};
+        --color-button-text: {{ colorblock.settings.solid_button_label_color.red }}, {{ colorblock.settings.solid_button_label_color.green }},{{ colorblock.settings.solid_button_label_color.blue }};
+        --color-secondary-button-text: {{ colorblock.settings.outline_button_color.red }}, {{ colorblock.settings.outline_button_color.green }},{{ colorblock.settings.outline_button_color.blue }};
+        --color-shadow: {{ colorblock.settings.shadow_color.red }}, {{ colorblock.settings.shadow_color.green }},{{ colorblock.settings.shadow_color.blue }};
+        --color-shadow-product: {{ colorblock.settings.shadow_color.red }}, {{ colorblock.settings.shadow_color.green }},{{ colorblock.settings.shadow_color.blue }};
+        --color-border-product: {{ colorblock.settings.text_color.red }}, {{ colorblock.settings.text_color.green }},{{ colorblock.settings.text_color.blue }};
+    }
+    #shopify-section-{{ section.id }} .smi-product-card-wrapper .smi-color-{{ section.settings.product_color_scheme }} {
+        --color-background: {{ colorblock.settings.product_background_color.red }}, {{ colorblock.settings.product_background_color.green }},{{ colorblock.settings.product_background_color.blue }};        
+        {% if colorblock.settings.product_background_gradient_color == blank %}
+            --gradient-background: {{ colorblock.settings.product_background_color }};
+        {% else %}
+            --gradient-background: {{ colorblock.settings.product_background_gradient_color }};
+        {% endif %}
+        --color-foreground: {{ colorblock.settings.product_text_color.red }}, {{ colorblock.settings.product_text_color.green }},{{ colorblock.settings.product_text_color.blue }};
+        --color-button: {{ colorblock.settings.product_solid_background_button_color.red }}, {{ colorblock.settings.product_solid_background_button_color.green }},{{ colorblock.settings.product_solid_background_button_color.blue }};
+        --color-button-text: {{ colorblock.settings.product_solid_button_label_color.red }}, {{ colorblock.settings.product_solid_button_label_color.green }},{{ colorblock.settings.product_solid_button_label_color.blue }};
+        --color-shadow: {{ colorblock.settings.product_shadow_color.red }}, {{ colorblock.settings.product_shadow_color.green }},{{ colorblock.settings.product_shadow_color.blue }};
+    }
+    #shopify-section-{{ section.id }} .smi-badges {
+        --color-badge-background: {{ colorblock.settings.badge_sale_background_color.red }}, {{ colorblock.settings.badge_sale_background_color.green }},{{ colorblock.settings.badge_sale_background_color.blue }};
+        --color-badge-foreground: {{ colorblock.settings.badge_sale_text_color.red }}, {{ colorblock.settings.badge_sale_text_color.green }},{{ colorblock.settings.badge_sale_text_color.blue }};
+    }
+    #shopify-section-{{ section.id }} .smi-badges--sold-out {
+        --color-badge-background: {{ colorblock.settings.badge_sold_out_background_color.red }}, {{ colorblock.settings.badge_sold_out_background_color.green }},{{ colorblock.settings.badge_sold_out_background_color.blue }};
+        --color-badge-foreground: {{ colorblock.settings.badge_sold_out_text_color.red }}, {{ colorblock.settings.badge_sold_out_text_color.green }},{{ colorblock.settings.badge_sold_out_text_color.blue }};
+    }
+{% endif %}
+</style>
+{%-liquid 
+    assign auto_play = section.settings.auto_rotate_slides
+    assign speed = section.settings.change_slides_every | times: 1000
+    assign desktop_items = section.settings.number_of_columns_on_desktop | times: 1
+    assign mobile_items = section.settings.number_of_columns_on_mobile | times: 1
+    assign dot_style = section.settings.sticky_page_dot_style
+    assign max_items = section.settings.number_items | times: 1
+    assign button_style = section.settings.button_style
+    assign enable_spacing = section.settings.enable_spacing
+    assign tablet_items = 2
+    if desktop_items == 1
+        assign tablet_items = 1
+    endif
+    assign product_color_schema = section.settings.product_color_scheme
+    if settings.smi_card_style
+        assign card_style = settings.smi_card_style  
+    else
+        assign global_settings = shop.metafields.smind.settings.value 
+        assign card_style = global_settings.productCardStyle | default: 'standard'
+    endif
+-%} 
+<div id="smi-{{ section.id }}" class="smi-{{ section.id }} smi-section__inner smi-gradient smi-section-featured-collection-slider smi-section-featured-collection-1 smi-color-{{ section.settings.color_scheme }} smi-spacing-{{ enable_spacing }} smi-card-style-{{ card_style }} smi-media-{{ section.settings.media_ratio }}"  data-section="featured-collection-1" data-name="✧Featured collection 1">
+     
+    {% render 'smi-background' %}
+    <div class="smi-container">
+        {%-liquid
+    if settings.smi_animations_reveal_on_scroll != nil
+        assign animation_scroll = settings.smi_animations_reveal_on_scroll
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign animation_scroll = global_settings.revealOnScroll
+    endif
+-%}
+<div class="smi-heading-component smi-heading-component--align-{{section.settings.heading_alignment}} smi-link-wrapper" {{- block.shopify_attributes -}}    >
+  {% liquid
+    assign heading = section.settings.heading | strip
+    assign sub_heading = section.settings.sub_heading | strip
+    assign description = section.settings.description | strip
+  %}
+  <div class="smi-heading-inner
+    {%- if animation_scroll %} smi-scroll-trigger smi-animate--slide-in{% endif -%}
+    {%- if heading != blank or sub_heading != blank or description != blank %} smi-mb-xxl{% endif -%}
+    ">
+        {%- assign sub_heading = section.settings.sub_heading | strip -%}
+{% if sub_heading != blank %}
+    <p class="smi-text-sub smi-mb-xxs smi-heading-component__subheading" data-type="subheading" data-key="s.subheading">{{- sub_heading -}}</p>
+{% endif %} 
+        {%- assign description = section.settings.description | strip -%}
+{%- assign heading = section.settings.heading | strip -%}
+{% if heading != blank %}
+    <h2 class="{{ section.settings.heading_size }} {% if description != blank %}smi-mb-sm{% endif %} smi-heading-component__heading" data-type="heading" data-key="s.heading">{{- heading -}}</h2>
+{% endif %} 
+        {%- assign description = section.settings.description | strip -%}
+{% if description != blank %}
+    <div class="smi-text-md smi-heading-component__description" data-type="description" data-key="s.description">{{ description }}</div>
+{% endif %}
+    </div>
+</div>
+    </div>
+    <style>
+        #shopify-section-{{ section.id }} .smi-product-card-wrapper {
+        --color-shadow-section: var(--color-shadow);
+        --color-border-section: var(--color-foreground);
+        }
+    </style>
+    {%-liquid
+    if settings.smi_animations_reveal_on_scroll != nil
+        assign animation_scroll = settings.smi_animations_reveal_on_scroll
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign animation_scroll = global_settings.revealOnScroll
+    endif
+-%}
+    <div class="smi-container{% if section.settings.full_width %}-fluid{% endif %} smi-p-relative {%- if animation_scroll %} smi-scroll-trigger smi-animate--slide-in smi-animate-order-1 {% endif -%}">
+        <div class="smi-items smi-items--overflow-{{ section.settings.slider_overflow }} smi-items--mobile-{{ mobile_items }} {{ section.settings.media_shape }}" style="--desktop-items: {{ desktop_items }}; --tablet-items: {{ tablet_items }}">
+            <div
+                    class="swiper smi-swiper smi-product-card-wrapper"
+                    data-slider='{
+                        "enableSpacing": {{ enable_spacing }},
+                        "destopItems": {{ desktop_items }},
+                        "tabletItems": {{ tablet_items }},
+                        "mobileItems": {{ mobile_items }},
+                        "autoPlay": {{ auto_play }}, 
+                        "speed": {{ speed }}, 
+                        "dotStyle": "{{ dot_style }}" 
+                    }'
+                >
+                <div class="swiper-wrapper">
+                    {% assign shape_index = 1 %}
+                    {%- if section.settings.collection.products.size > 0 -%} 
+                        {%- for product in section.settings.collection.products limit: max_items -%}
+                            {%-liquid
+    assign media_ratio = section.settings.media_ratio
+    assign media_shape = section.settings.media_shape
+    assign media_classes = 'smi-w-100 smi-object-fit-cover '
+    if media_shape != 'default' and media_shape != 'round'
+        if shape_index > 6
+            assign shape_index = 1
+        endif
+        if shape_index < 6 
+            assign forloop_next = shape_index | plus: 1
+        else
+            assign forloop_next = 1
+        endif
+        assign media_classes = media_classes | append: ' smi-shape-blob-' | append: shape_index
+        assign shape_index = shape_index | plus: 1
+        assign shape_hover = '--shape-blob-' | append: forloop_next
+    endif
+    if media_ratio == 'auto' 
+        assign media_classes = media_classes | append: ' smi-h-auto'
+    else
+        assign media_classes = media_classes | append: ' smi-h-100 smi-p-absolute'
+    endif
+    assign media_wrapper_classes = 'smi-media-wrapper smi-border smi-shadow smi-lh-0 smi-overflow-hidden smi-p-relative smi-' | append: media_shape
+    if media_shape contains 'blob'
+        assign media_wrapper_classes = media_wrapper_classes | append: ' smi-blob-wrapper smi-has-blob'
+    endif
+-%}
+                            <div class="swiper-slide smi-product-card-wrapper" data-swiper-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                                {% comment %}
+    @param productImageSizes {default: (max-width: 460px) calc(100vw / 3)}: String. Specify the responsive image size for the product
+    @param Preload {default: false}: Boolean. Determines whether images need to be prioritized for loading first
+    @param productImageWidth {default: 600}: Number. Product image max width
+{% endcomment %}
+{%- liquid
+    assign show_vendor = section.settings.show_vendor
+    assign show_second_image = section.settings.show_second_image
+    assign media_ratio = section.settings.media_ratio
+    if media_ratio == 'auto'
+        assign media_ratio = product.featured_media.aspect_ratio | default: 1
+    endif
+    assign media_shape = section.settings.media_shape
+    assign show_swatch_color = section.settings.show_swatch_color
+    assign content_alignment = section.settings.content_alignment
+    if settings.smi_card_style
+        assign card_style = settings.smi_card_style
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign card_style = global_settings.productCardStyle | default: 'standard'
+    endif
+    assign target = product.selected_or_first_available_variant
+    assign compare_at_price = target.compare_at_price
+    assign price = target.price | default: 1999
+    assign available = target.available | default: false
+    if available == false and target.inventory_policy == 'continue' 
+        assign available = true
+    endif
+    assign thumbnail_class = 'smi-image-inner smi-d-block smi-lh-0 smi-overflow-hidden smi-p-relative'
+-%}
+  <div class="smi-product-card smi-card smi-card--{{card_style}} smi-product-card--{{media_ratio-}}
+    {%- if card_style == 'card' -%}
+            {{- ' smi-color-' | append: product_color_schema -}}
+            {{- ' smi-border smi-shadow' -}}
+    {%- endif -%}
+    {{ ' smi-product-card--' | append: content_alignment -}}
+    " style="--media-ratio: {{ media_ratio }}; --alignment: {{ content_alignment }}">
+    <div class="smi-product-card__thumbnail smi-p-relative smi-overflow-hidden
+        {%- if card_style == 'standard' -%}
+            {%- if media_shape != 'shape-blob' -%}
+            {{- ' smi-border smi-shadow ' -}}
+            smi-{{ media_shape -}}
+            {%- endif -%}
+            {{- ' smi-color-' | append: product_color_schema }}
+            {{- ' smi-mb-sm' -}}            
+        {%- endif -%}
+        ">
+        {%- if product.featured_media -%}
+            {%-liquid
+                assign has_second_image = false
+                if product.media[1] != null and show_second_image
+                    assign has_second_image = true
+                endif    
+                assign media_classes = media_classes | replace: 'smi-border', ''
+                assign media_classes = media_classes | replace: 'smi-shadow', ''
+                assign media_wrapper_classes = media_wrapper_classes | replace: 'smi-media-wrapper', ''
+            -%}
+            <a class="{{ thumbnail_class }} {%- if has_second_image %} smi-has-second-image {% endif -%} smi-{{media_shape}} {{ media_wrapper_classes }}" href="{{product.url}}" style="aspect-ratio: {{ media_ratio }}; --shape-hover: var({{ shape_hover }})">
+                {% liquid
+                    assign classes = 'smi-opacity-1 smi-w-100 ' | append: media_classes
+                    if media_ratio == 'auto'
+                        assign classes = classes | append: ' smi-h-auto'
+                    else
+                        assign classes = classes | append: ' smi-p-absolute smi-object-fit-cover smi-top-left-0 smi-h-100'
+                    endif
+                    assign productImageWidths = '200,300,400,500,600,700,800,1000,1200'
+                    unless productImageWidth
+                        assign productImageWidth = 600
+                    endunless
+                    unless productImageSizes
+                        assign productImageSizes = '(max-width: 460px) calc(100vw / 3)'
+                    endunless
+                    assign productStyle = 'aspect-ratio:' | append: media_ratio | append: ';'
+                    assign imageLoading = 'lazy'
+                    if forloop.index0 < 2 and section.index < 3
+                        assign imageLoading = 'eager'
+                    endif
+                %}
+                {% if preload %}
+                    {{ product.featured_media | image_url: width: productImageWidth | image_tag: class: classes, alt: product.title, preload: true , widths: productImageWidths, sizes: productImageSizes, style: productStyle }}
+                {% else %}                    
+                    {{ product.featured_media | image_url: width: productImageWidth | image_tag: class: classes, alt: product.title, widths: productImageWidths, loading: imageLoading, sizes: productImageSizes, style: productStyle }}
+                {% endif %}
+                {%- if has_second_image -%}
+                    {% assign classes = ' smi-wh-100 smi-p-absolute smi-object-fit-cover smi-top-left-0 smi-opacity-0 smi-d-lazy smi-d-none smi-d-md-block ' | append: media_classes %}
+                    {{ product.media[1] | image_url: width: productImageWidth | image_tag: class: classes, alt: product.title, widths: productImageWidths, sizes: productImageSizes, style: productStyle, loading: 'lazy' }}
+                {%- endif -%}
+            </a>
+        {% else %}
+            {%-liquid
+                assign default_image_class = 'smi-default-image smi-opacity-1 smi-w-100 ' | append: media_classes
+                if media_ratio == 'auto'
+                    assign default_image_class = default_image_class | append: ' smi-h-auto'
+                else
+                    assign default_image_class = default_image_class | append: ' smi-p-absolute smi-object-fit-cover smi-top-left-0  smi-h-100'
+                endif
+            -%}
+        <a class="{{ thumbnail_class }} smi-{{media_shape}} {{ media_wrapper_classes }}" href="{{product.url}}" style="--media-ratio: {{ media_ratio }}; --shape-hover: var({{ shape_hover }})">           
+                {{ 'product-apparel-2' | placeholder_svg_tag: default_image_class }} 
+            </a>
+        {%- endif -%}
+        {%- if available == true %}
+        <div class="smi-button-cart {% if product.has_only_default_variant %} _cart_now {% endif %} smi-p-absolute smi-opacity-0 smi-visibility-hidden smi-button-wrapper">
+            {% assign cart_added_text = 'smind.product.cart_added' | t %}
+            {% assign add_cart_text = 'smind.product.add_to_cart' | t %}
+            {% assign add_cart_failed = 'smind.product.cart_failed' | t %}
+            {%- if product.has_only_default_variant -%}
+                <a href="{{ product.url }}?variant={{target.id}}" data-id="{{ target.id }}" data-text-added="{{cart_added_text}}" data-text-add-cart="{{add_cart_text}}" data-text-failed="{{ add_cart_failed }}" class="smi-w-100 smi-d-flex smi-align-items-center smi-justify-content-center smi-text-center smi-button smi-button--solid smi-text-button smi-hover-{{- settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' }} smi-border smi-shadow"><span class="smi-cart-text">{{ add_cart_text }}</span><span class="smi-loading smi-effect-loading smi-d-none"></span></a>
+            {%- else -%}
+                <a href="{{ product.url }}?variant={{target.id}}" class="smi-w-100 smi-d-flex smi-align-items-center smi-justify-content-center smi-text-center smi-button smi-button--solid smi-text-button smi-hover-{{- settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' }} smi-border smi-shadow">{{- 'smind.product.select_options' | t -}}</a>
+            {%- endif -%}
+        </div>
+        {% endif %}
+        {%-liquid
+            if settings.smi_enable_badges != nil
+                assign enable_badges = settings.smi_enable_badges
+            else
+                assign global_settings = shop.metafields.smind.settings.value
+                assign enable_badges = global_settings.enableBadges
+                if enable_badges == nil
+                    assign enable_badges = true
+                endif
+            endif
+        -%}
+      {% if enable_badges %}
+          <div class="smi-labels smi-p-absolute smi-d-flex smi-flex-column smi-align-items-start smi-row-gap-xs">
+            {%- if compare_at_price > price %}
+                {%-liquid
+                    assign sale_percent = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round | append: '%'
+                    assign sale_price = compare_at_price | minus: price | json | money    
+                -%}
+                <div class="smi-badges smi-text-badge smi-d-inline-block smi-px-sm smi-label smi-sale">
+                    {{ 'smind.product.sale' | t: sale_percent: sale_percent, sale_amount: sale_price }}
+                </div>
+            {% endif -%}
+            {%- if available == false %}
+                <div class="smi-badges smi-badges--sold-out  smi-text-badge smi-d-inline-block smi-label smi-px-sm">{{ 'smind.product.sold_out' | t }}</div>
+            {% endif -%}
+          </div>
+      {% endif %}
+    </div>
+    <div class="smi-product-card__info">
+      {% if show_vendor %}
+        <div class="smi-product-vendor smi-text-sm smi-color-text-75 smi-lsmi-03">{{ product.vendor }}</div>
+      {% endif %}
+      <h3 class="smi-h5 smi-product-title" >
+        <a href="{{product.url}}" class="smi-color-text">{{ product.title | escape }}</a>
+      </h3>
+      {% liquid
+        assign currency_code_enabled = settings.smi_currency_code_enabled | default: shop.metafields.smind.settings.value.showCurrencyCode | default: false
+        if currency_code_enabled
+          assign money_price = price | money_with_currency
+        else
+          assign money_price = price | money
+        endif
+        if target == product and product.price_varies
+          assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+        endif
+      %}
+      <div
+        class="smi-price smi-d-flex smi-column-gap-xs 
+          {%- if available == false %} smi-price--sold-out {% endif -%}
+          {%- if compare_at_price > price %} smi-price--on-sale {% endif -%}
+          {%- if product.price_varies == false and product.compare_at_price_varies %} smi-price--no-compare{% endif -%}
+        "
+      >
+        {%- unless product.price_varies == false and product.compare_at_price_varies %}
+            {%- if compare_at_price != blank -%}
+                <span class="smi-price__origin smi-text-price-md smi-color-text-55 smi-text-decoration-line-through">
+                {% if currency_code_enabled %}
+                    {{ compare_at_price | money_with_currency }}
+                {% else %}
+                    {{ compare_at_price | money }}
+                {% endif %}
+                </span>
+            {%- endif -%}
+          {%- endunless -%}
+        <span class="smi-price__sale smi-text-price-md smi-color-text">{{ money_price }}</span>
+      </div>
+      {%-liquid
+        if settings.smi_color_configuration
+            assign color_configuration_br = settings.smi_color_configuration |  newline_to_br |  split: '<br />'
+        else
+            assign global_settings = shop.metafields.smind.settings.value
+            assign color_configuration_br = global_settings.variantValue |  newline_to_br |  split: '<br />'
+        endif
+      -%}
+      <div class="smi-product-description smi-color-text-75">
+          {{- product.description | strip_html | truncatewords: 15, '...' -}}
+      </div>
+      {%- unless product.has_only_default_variant -%}
+        {% if show_swatch_color %}
+            {%-liquid
+                if settings.smi_color_variant_name
+                    assign smi_color_variant_name_dc = settings.smi_color_variant_name | strip | downcase
+                else
+                    assign global_settings = shop.metafields.smind.settings.value
+                    assign smi_color_variant_name_dc = global_settings.variantName | strip | downcase
+                endif    
+            -%}
+          <div class="smi-variant-wrapper smi-variants smi-mt-xs smi-d-inline-flex smi-column-gap-xs smi-row-gap-fix-xs smi-flex-wrap">
+          {%- for option in product.options_with_values -%}
+              {%- assign option_name = option.name | strip | downcase -%}
+              {%-liquid
+                assign matchOption = false
+                if smi_color_variant_name_dc != blank
+                    if option_name == smi_color_variant_name_dc
+                        assign matchOption = true
+                    endif
+                else
+                    if option_name == 'color' or option_name == 'colour' or option_name == 'colors' or option_name == 'colours'
+                        assign matchOption = true
+                    endif
+                endif
+              -%}
+              {% if matchOption == true %}
+                  {%- assign product_option_position_0index = option.position | minus: 1 -%}
+                  {%- assign number_options = option.values.size | times: 1 -%}
+                  {%- for product_option_value in option.values -%}
+                      {%- liquid
+                      assign option_value_variant = false
+                      for variant in product.variants
+                          if variant.options[product_option_position_0index] == product_option_value
+                          assign option_value_variant = variant
+                          break
+                          endif
+                      endfor
+                      assign is_unavailable = true
+                      for variant in product.variants
+                          if variant.available and variant.options[product_option_position_0index] == product_option_value
+                          assign is_unavailable = false
+                          break
+                          endif
+                      endfor
+                      assign img_url = option_value_variant.featured_media | img_url: '1x1' | replace: '_1x1.', '_500x.'
+                      assign color_name = product_option_value | escape | downcase
+                      assign class_desktop_hidden = ''
+                      assign class_mobile_hidden = ''
+                      if forloop.index > 4
+                        assign class_desktop_hidden = 'smi-variants__item--desktop-hidden'
+                      endif
+                      if forloop.index > 3
+                        assign class_mobile_hidden = 'smi-variants__item--mobile-hidden'
+                      endif
+                      -%}
+                      <div
+                      class="smi-variants__item smi-cursor-pointer {{ class_desktop_hidden }} {{ class_mobile_hidden }} {% if forloop.index == 1 %} smi-variants__item--active {% endif %}"
+                      {% if option_value_variant.featured_media %}
+                          data-media-url="{{ img_url }}"
+                      {% endif %}
+                      data-price="{{ option_value_variant.price | money }}"
+                      data-id="{{option_value_variant.id}}"
+                      >
+                      {%-liquid
+                        assign is_image = false
+                        for color_str in color_configuration_br
+                            assign color_temp = color_str | strip | split: ':'
+                            if color_temp.size == 2
+                                assign color_temp_0 = color_temp[0] | strip | downcase
+                                assign color_temp_1 = color_temp[1] | strip
+                                if color_name == color_temp_0
+                                    if color_temp_1 contains '.jpg' or color_temp_1 contains '.JPG' or color_temp_1 contains '.png' or color_temp_1 contains '.PNG' or color_temp_1 contains '.gif' or color_temp_1 contains '.GIF' or color_temp_1 contains '.jpeg'
+                                        assign is_image = true
+                                    endif
+                                    assign color_name = color_temp_1
+                                    break
+                                endif
+                            endif
+                        endfor
+                      -%}
+                        {%- if is_image -%}
+                            <span class="smi-d-block smi-wh-100 smi-p-relative smi-overflow-hidden">
+                                <img src="{{ color_name | file_img_url: 'icon' }}" width="32" height="32" alt="" loading="lazy" class="smi-wh-100 smi-object-fit-cover smi-p-absolute">
+                            </span>
+                        {%- else -%}
+                            <span class="smi-d-block smi-wh-100" style="background:{{ color_name }}"></span>
+                        {%- endif -%}
+                        <div class="smi-tooltip">{{ product_option_value }}</div>
+                      </div>
+                  {% endfor %}
+                  {% if number_options > 4 %}
+                    <div class="smi-variants__item smi-variants__item--more smi-cursor-pointer smi-align-items-center smi-justify-content-center smi-d-none smi-d-md-flex">
+                        <span class="smi-text-xs smi-color-text smi-lsmi-03">+{{ number_options | minus: 4 }}</span>
+                    </div>
+                  {% endif %}
+                  {% if number_options > 3 %}
+                    <div class="smi-variants__item smi-variants__item--more smi-cursor-pointer smi-align-items-center smi-justify-content-center smi-d-flex smi-d-md-none">
+                        <span class="smi-text-xs smi-color-text smi-lsmi-03">+{{ number_options | minus: 3 }}</span>
+                    </div>
+                  {% endif %}
+              {% endif %}
+          {% endfor %}
+          </div>
+      {% endif %}
+    {% endunless %}
+      {%- if available == true %}
+        <div class="smi-button-cart {% if product.has_only_default_variant %} _cart_now {% endif %} smi-p-absolute smi-opacity-0 smi-visibility-hidden smi-button-wrapper">
+            {% assign cart_added_text = 'smind.product.cart_added' | t %}
+            {% assign add_cart_text = 'smind.product.add_to_cart' | t %}
+            {% assign add_cart_failed = 'smind.product.cart_failed' | t %}
+            {%- if product.has_only_default_variant -%}
+                <a href="{{ product.url }}?variant={{target.id}}" data-id="{{ target.id }}" data-text-added="{{cart_added_text}}" data-text-add-cart="{{add_cart_text}}" data-text-failed="{{ add_cart_failed }}" class="smi-w-100 smi-d-flex smi-align-items-center smi-justify-content-center smi-text-center smi-button smi-button--solid smi-text-button smi-hover-{{- settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' }} smi-border smi-shadow"><span class="smi-cart-text">{{ add_cart_text }}</span><span class="smi-loading smi-effect-loading smi-d-none"></span></a>
+            {%- else -%}
+                <a href="{{ product.url }}?variant={{target.id}}" class="smi-w-100 smi-d-flex smi-align-items-center smi-justify-content-center smi-text-center smi-button smi-button--solid smi-text-button smi-hover-{{- settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' }} smi-border smi-shadow">{{- 'smind.product.select_options' | t -}}</a>
+            {%- endif -%}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+                            </div>
+                        {% endfor %}
+                    {%- else -%}
+                        {%-liquid
+    assign media_ratio = section.settings.media_ratio
+    assign media_shape = section.settings.media_shape
+    assign media_classes = 'smi-w-100 smi-object-fit-cover '
+    if media_shape != 'default' and media_shape != 'round'
+        if shape_index > 6
+            assign shape_index = 1
+        endif
+        if shape_index < 6 
+            assign forloop_next = shape_index | plus: 1
+        else
+            assign forloop_next = 1
+        endif
+        assign media_classes = media_classes | append: ' smi-shape-blob-' | append: shape_index
+        assign shape_index = shape_index | plus: 1
+        assign shape_hover = '--shape-blob-' | append: forloop_next
+    endif
+    if media_ratio == 'auto' 
+        assign media_classes = media_classes | append: ' smi-h-auto'
+    else
+        assign media_classes = media_classes | append: ' smi-h-100 smi-p-absolute'
+    endif
+    assign media_wrapper_classes = 'smi-media-wrapper smi-border smi-shadow smi-lh-0 smi-overflow-hidden smi-p-relative smi-' | append: media_shape
+    if media_shape contains 'blob'
+        assign media_wrapper_classes = media_wrapper_classes | append: ' smi-blob-wrapper smi-has-blob'
+    endif
+-%}
+{% for i in (1..4) -%}
+    <div class="swiper-slide smi-product-card-wrapper" data-swiper-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+    {%- liquid  
+    assign show_vendor = section.settings.show_vendor
+    assign show_second_image = section.settings.show_second_image
+    assign media_ratio = section.settings.media_ratio
+    assign media_shape = section.settings.media_shape
+    assign show_swatch_color = section.settings.show_swatch_color
+    assign content_alignment = section.settings.content_alignment
+    if settings.smi_card_style
+        assign card_style = settings.smi_card_style
+    else
+        assign global_settings = shop.metafields.smind.settings.value
+        assign card_style = global_settings.productCardStyle | default: 'standard'
+    endif
+    assign compare_at_price = 500
+    assign price = 450
+    assign available = true
+    assign thumbnail_class = 'smi-image-inner smi-d-block smi-lh-0 smi-overflow-hidden smi-p-relative'
+-%}
+  <div class="smi-product-card smi-card smi-card--{{card_style}} smi-product-card--{{media_ratio-}}
+    {%- if card_style == 'card' -%}
+            {{- ' smi-color-' | append: product_color_schema -}}
+            {{- ' smi-border smi-shadow' -}}
+    {%- endif -%}
+    {{ ' smi-product-card--' | append: content_alignment -}}
+    " style="--media-ratio: {{ media_ratio }}; --alignment: {{ content_alignment }}">
+    <div class="smi-product-card__thumbnail smi-p-relative smi-overflow-hidden
+        {%- if card_style == 'standard' -%}
+            {%- if media_shape != 'shape-blob' -%}
+            {{- ' smi-border smi-shadow' -}}
+            {{- ' smi-color-' | append: product_color_schema }} smi-{{ media_shape -}}
+            {%- endif -%}
+            {{- ' smi-mb-sm' -}}            
+        {%- endif -%}
+        ">
+        {%-liquid
+            assign default_image_class = 'smi-default-image smi-opacity-1 smi-w-100 ' | append: media_classes
+            if media_ratio == 'auto'
+                assign default_image_class = default_image_class | append: ' smi-h-auto'
+            else
+                assign default_image_class = default_image_class | append: ' smi-p-absolute smi-object-fit-cover smi-top-left-0  smi-h-100'
+            endif
+        -%}
+        <a class="{{ thumbnail_class }} smi-{{media_shape}} {{ media_wrapper_classes }}" href="#" style="--media-ratio: {{ media_ratio }}; --shape-hover: var({{ shape_hover }})">           
+            {% assign plc = 'product-apparel-' | append: i %}
+                {{ plc | placeholder_svg_tag: default_image_class }}
+            </a>
+        <div class="smi-button-cart smi-p-absolute smi-opacity-0 smi-visibility-hidden smi-button-wrapper smi-shadow">
+            <a href="{{ product.url }}?variant={{target.id}}" class="smi-w-100 smi-d-flex smi-align-items-center smi-justify-content-center smi-text-center smi-button smi-button--solid smi-text-button">{{- 'smind.product.select_options' | t -}}</a>
+        </div>
+        {%-liquid
+            if settings.smi_enable_badges != nil
+                assign enable_badges = settings.smi_enable_badges
+            else
+                assign global_settings = shop.metafields.smind.settings.value
+                assign enable_badges = global_settings.enableBadges
+                if enable_badges == nil
+                    assign enable_badges = true
+                endif
+            endif
+        -%}
+      {% if enable_badges %}
+          <div class="smi-labels smi-p-absolute smi-d-flex smi-flex-column smi-align-items-start smi-row-gap-xs">
+            <div class="smi-badges smi-text-badge smi-d-inline-block smi-text-transform-uppercase smi-px-sm smi-label smi-sale">
+                SALE 10%
+            </div>            
+          </div>
+      {% endif %}
+    </div>
+    <div class="smi-product-card__info">
+        {% if show_vendor %}
+            <div class="smi-product-vendor smi-text-sm smi-color-text-75 smi-lsmi-03">Vendor</div>
+        {% endif %}
+      <h3 class="smi-h5 smi-product-title >
+        <a href="#" class="smi-color-text">Sample product title</a>
+      </h3>
+      {% liquid
+      assign currency_code_enabled = settings.smi_currency_code_enabled | default: shop.metafields.smind.settings.value.showCurrencyCode | default: false
+        if currency_code_enabled
+          assign money_price = price | money_with_currency
+        else
+          assign money_price = price | money
+        endif
+      %}
+      <div
+        class="smi-price smi-d-flex smi-column-gap-xs 
+          {%- if compare_at_price > price %} smi-price--on-sale {% endif -%}
+        "
+      >
+        <span class="smi-price__sale smi-text-price-md smi-color-text">{{ money_price }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+  {%- endfor %}
+                    {%- endif -%}
+                </div>
+            </div>
+            {% if section.settings.arrow_style != 'none' %}
+  <div class="smi-component-arrow-slider">
+    <div class="arrow-slider-content">
+      <div class="{{ section.settings.arrow_style }} arrow-icon arrow-slider-left smi-cursor-pointer">
+        {% if section.settings.arrow_style == 'arr-style-2' or 
+          section.settings.arrow_style == 'arr-square-style-4' or
+          section.settings.arrow_style == 'arr-square-style-5' or
+          section.settings.arrow_style == 'arr-square-style-6' or
+          section.settings.arrow_style == 'arr-circle-style-4' or
+          section.settings.arrow_style == 'arr-circle-style-5'
+        %}
+            {% render 'smi-icons', icon: 'arrow-left-2' %}
+        {% else %}
+            {% render 'smi-icons', icon: 'arrow-left' %}
+        {% endif %}
+      </div>
+      <div class="{{ section.settings.arrow_style }} arrow-icon arrow-slider-right smi-cursor-pointer">
+        {% if section.settings.arrow_style == 'arr-style-2' or 
+          section.settings.arrow_style == 'arr-square-style-4' or
+          section.settings.arrow_style == 'arr-square-style-5' or
+          section.settings.arrow_style == 'arr-square-style-6' or
+          section.settings.arrow_style == 'arr-circle-style-4' or
+          section.settings.arrow_style == 'arr-circle-style-5'
+        %}
+            {% render 'smi-icons', icon: 'arrow-right-2' %}
+        {% else %}
+            {% render 'smi-icons', icon: 'arrow-right' %}
+      {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+        </div>
+        {% if section.settings.sticky_page_dot_style != "none" %}
+            <div class="smi-mt-xl smi-custom-dots">{% if section.settings.sticky_page_dot_style != 'none' %}
+  <div class="smi-slider-dot-container">
+    {% if section.settings.sticky_page_dot_style == 'text-style-1'
+      or section.settings.sticky_page_dot_style == 'text-style-2'
+      or section.settings.sticky_page_dot_style == 'text-style-3'
+    %}
+      <div class="smi-component-sticky-page-dot">
+        <div class="smi-slider-action">
+          <div class="smi-arrows {{ section.settings.sticky_page_dot_style }}">
+            <div data-control="textPrevSlide" class="smi-arrow dot-arrow-slider smi-text-sm">{% render 'smi-icons', icon: 'arrow-left' %}</div>
+            {% comment %} <div class="smi-slider-pagination smi-text-sm">1/3</div> {% endcomment %}
+            <div class="text-pagination smi-pagination smi-slider-pagination smi-text-sm smi-arrow"></div>
+            <div data-control="textNextSlide" class="smi-arrow dot-arrow-slider smi-text-sm">{% render 'smi-icons', icon: 'arrow-right' %}</div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="dot-container {{ section.settings.sticky_page_dot_style }}">
+        <div
+          class="swiper-pagination smi-pagination"
+          {% if section.settings.sticky_page_dot_style == 'dot-style-4' %}
+            style="display: flex;"
+          {% endif %}
+        ></div>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+</div>
+        {% endif %}
+        {% if button_style != 'none' and section.settings.collection.products.size > 0 %}
+            <div class="view-all smi-component-buttons smi-button-wrapper smi-mt-xl smi-d-flex smi-justify-content-center">
+              <a
+                href="{{ section.settings.collection.url }}"
+                class="
+                      smi-button smi-text-button {% if button_style contains "text" %} {% else %} smi-border smi-shadow {% endif %} smi-button--{{ button_style | split: '_' | first }}
+                  {%- if button_style contains 'arrow' %} smi-has-icon{% endif -%}
+                  {{- settings.smi_animations_hover_elements | default: shop.metafields.smind.settings.value.buttonHoverEffect | default: 'none' | prepend: ' smi-hover-' }}
+                "
+              >
+                <span>{{ 'smind.general.view_all' | t }}</span>
+                {% if button_style contains 'arrow' %}
+                  <div>
+                    {% render 'smi-icons', icon: 'arrow-right-2' %}
+                  </div>
+                {% endif %}
+              </a>
+            </div>
+          {% endif %}
+    </div>
+</div>
+{% schema %}
+{
+	"name": "✧Featured collection 1-2",
+	"tag": "section",
+	"class": "smi-section smi-featured-collection-1",
+	"settings": [
+		{
+			"type": "checkbox",
+			"id": "full_width",
+			"label": "Container full-width",
+			"default": false
+		},
+		{
+			"type": "checkbox",
+			"id": "enable_spacing",
+			"label": "Enable spacing between items",
+			"default": true
+		},
+		{
+			"type": "inline_richtext",
+			"id": "sub_heading",
+			"label": "Subheading",
+			"default": "URNA CRAS MAURIS"
+		},
+		{
+			"type": "inline_richtext",
+			"id": "heading",
+			"label": "Heading",
+			"default": "Happy Customers Say"
+		},
+		{
+			"type": "select",
+			"id": "heading_size",
+			"label": "Heading size",
+			"options": [
+				{
+					"value": "smi-h4",
+					"label": "XS"
+				},
+				{
+					"value": "smi-h3",
+					"label": "S"
+				},
+				{
+					"value": "smi-h2",
+					"label": "M"
+				},
+				{
+					"value": "smi-h1",
+					"label": "L"
+				}
+			],
+			"default": "smi-h2"
+		},
+		{
+			"type": "richtext",
+			"id": "description",
+			"label": "Description",
+			"default": "<p>Commodo lorem morbi aliquam dui turpis. Iaculis pretium posuere nulla tincidunt blandit. A at elementum faucibus integer.</p>"
+		},
+		{
+			"type": "text_alignment",
+			"id": "heading_alignment",
+			"label": "Heading alignment",
+			"default": "center"
+		},
+		{
+			"type": "collection",
+			"id": "collection",
+			"label": "Collection"
+		},
+		{
+			"type": "range",
+			"id": "number_items",
+			"min": 2,
+			"max": 24,
+			"step": 1,
+			"label": "Maximum items to show",
+			"default": 10
+		},
+		{
+			"type": "header",
+			"content": "Product card"
+		},
+		{
+			"type": "paragraph",
+			"content": "To edit the style of the product card, go to your [theme settings.](/editor?context=theme&category=✧Product cards)"
+		},
+		{
+			"type": "select",
+			"id": "media_ratio",
+			"label": "Media ratio",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Adapt"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape"
+				},
+				{
+					"value": "1/1",
+					"label": "Square"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait"
+				}
+			],
+			"default": "3/4"
+		},
+		{
+			"type": "select",
+			"id": "media_shape",
+			"label": "Media shape",
+			"options": [
+				{
+					"value": "default",
+					"label": "Default"
+				},
+				{
+					"value": "round",
+					"label": "Round"
+				},
+				{
+					"value": "shape-blob",
+					"label": "Blob"
+				}
+			],
+			"default": "default",
+			"info": "Media theme settings don't apply to the \"Blob\" shape."
+		},
+		{
+			"type": "text_alignment",
+			"id": "content_alignment",
+			"label": "Content alignment",
+			"default": "left"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_second_image",
+			"label": "Show second image on hover",
+			"default": true
+		},
+		{
+			"type": "checkbox",
+			"id": "show_vendor",
+			"label": "Show vendor"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_swatch_color",
+			"label": "Show color swatch",
+			"info": "If no color swatches are visible, upload your own. [Learn more](https://docs.smind.io/guides/configuring-color-swatches)"
+		},
+		{
+			"type": "header",
+			"content": "Navigation"
+		},
+		{
+			"type": "select",
+			"id": "arrow_style",
+			"label": "Arrow",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "arr-style-1",
+					"label": "Style 1"
+				},
+				{
+					"value": "arr-style-2",
+					"label": "Style 2"
+				},
+				{
+					"value": "arr-square-style-1",
+					"label": "Square style 1"
+				},
+				{
+					"value": "arr-square-style-2",
+					"label": "Square style 2"
+				},
+				{
+					"value": "arr-square-style-3",
+					"label": "Square style 3"
+				},
+				{
+					"value": "arr-square-style-4",
+					"label": "Square style 4 (bg)"
+				},
+				{
+					"value": "arr-square-style-5",
+					"label": "Square style 5 (bg)"
+				},
+				{
+					"value": "arr-square-style-6",
+					"label": "Square style 6"
+				},
+				{
+					"value": "arr-circle-style-1",
+					"label": "Circle style 1 (bg)"
+				},
+				{
+					"value": "arr-circle-style-2",
+					"label": "Circle style 2"
+				},
+				{
+					"value": "arr-circle-style-3",
+					"label": "Circle style 3"
+				},
+				{
+					"value": "arr-circle-style-4",
+					"label": "Circle style 4"
+				},
+				{
+					"value": "arr-circle-style-5",
+					"label": "Circle style 5 (bg)"
+				}
+			],
+			"default": "arr-style-1"
+		},
+		{
+			"type": "select",
+			"id": "sticky_page_dot_style",
+			"label": "Pagination",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "dot-style-1",
+					"label": "Dot style 1"
+				},
+				{
+					"value": "dot-style-2",
+					"label": "Dot style 2"
+				},
+				{
+					"value": "dot-style-3",
+					"label": "Dot style 3"
+				},
+				{
+					"value": "dot-style-4",
+					"label": "Dot style 4"
+				},
+				{
+					"value": "line-dot",
+					"label": "Line dot"
+				},
+				{
+					"value": "line-style-1",
+					"label": "Line style 1"
+				},
+				{
+					"value": "line-style-2",
+					"label": "Line style 2"
+				},
+				{
+					"value": "line-style-3",
+					"label": "Line style 3"
+				},
+				{
+					"value": "line-style-4",
+					"label": "Line style 4"
+				},
+				{
+					"value": "text-style-1",
+					"label": "Text style 1"
+				},
+				{
+					"value": "text-style-2",
+					"label": "Text style 2"
+				},
+				{
+					"value": "text-style-3",
+					"label": "Text style 3"
+				}
+			],
+			"default": "dot-style-1"
+		},
+		{
+			"type": "select",
+			"id": "button_style",
+			"label": "\"View all\" button",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "solid",
+					"label": "Solid"
+				},
+				{
+					"value": "solid_arrow",
+					"label": "Solid & arrow"
+				},
+				{
+					"value": "outline",
+					"label": "Outline"
+				},
+				{
+					"value": "outline_arrow",
+					"label": "Outline & arrow"
+				},
+				{
+					"value": "text",
+					"label": "Text"
+				},
+				{
+					"value": "text_arrow",
+					"label": "Text & arrow"
+				}
+			],
+			"default": "solid"
+		},
+		{
+			"type": "header",
+			"content": "Slides"
+		},
+		{
+			"type": "checkbox",
+			"id": "auto_rotate_slides",
+			"label": "Auto rotate slides",
+			"default": false
+		},
+		{
+			"type": "range",
+			"id": "change_slides_every",
+			"min": 1,
+			"max": 20,
+			"step": 1,
+			"unit": "s",
+			"label": "Change slides every",
+			"default": 5
+		},
+		{
+			"type": "select",
+			"id": "number_of_columns_on_desktop",
+			"label": "Number of columns on desktop",
+			"options": [
+				{
+					"value": "2",
+					"label": "2"
+				},
+				{
+					"value": "3",
+					"label": "3"
+				},
+				{
+					"value": "4",
+					"label": "4"
+				},
+				{
+					"value": "5",
+					"label": "5"
+				},
+				{
+					"value": "6",
+					"label": "6"
+				}
+			],
+			"default": "3"
+		},
+		{
+			"type": "select",
+			"id": "number_of_columns_on_mobile",
+			"label": "Number of columns on mobile",
+			"options": [
+				{
+					"value": "1",
+					"label": "1"
+				},
+				{
+					"value": "2",
+					"label": "2"
+				}
+			],
+			"default": "1"
+		},
+		{
+			"type": "checkbox",
+			"id": "slider_overflow",
+			"label": "Slider overflow",
+			"default": true
+		},
+		{
+			"type": "header",
+			"content": "Colors"
+		},
+		{
+			"type": "select",
+            "options": [
+                {
+                    "value": "scheme_1",
+                    "label": "Scheme 1"
+                },
+                {
+                    "value": "scheme_2",
+                    "label": "Scheme 2"
+                },
+                {
+                    "value": "scheme_3",
+                    "label": "Scheme 3"
+                },
+                {
+                    "value": "scheme_4",
+                    "label": "Scheme 4"
+                },
+                {
+                    "value": "scheme_5",
+                    "label": "Scheme 5"
+                },
+                {
+                    "value": "scheme_6",
+                    "label": "Scheme 6"
+                },
+                {
+                    "value": "scheme_7",
+                    "label": "Scheme 7"
+                },
+                {
+                    "value": "scheme_8",
+                    "label": "Scheme 8"
+                },
+                {
+                    "value": "scheme_9",
+                    "label": "Scheme 9"
+                },
+                {
+                    "value": "scheme_10",
+                    "label": "Scheme 10"
+                }
+            ],
+			"id": "color_scheme",
+			"label": "Section color scheme",
+			"info": "This color scheme applies to the border and shadow of cards. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme#how-to-configure-border-and-shadow-colors-in-sections-with-two-color-schemes)"
+		},
+		{
+			"type": "select",
+            "options": [
+                {
+                    "value": "scheme_1",
+                    "label": "Scheme 1"
+                },
+                {
+                    "value": "scheme_2",
+                    "label": "Scheme 2"
+                },
+                {
+                    "value": "scheme_3",
+                    "label": "Scheme 3"
+                },
+                {
+                    "value": "scheme_4",
+                    "label": "Scheme 4"
+                },
+                {
+                    "value": "scheme_5",
+                    "label": "Scheme 5"
+                },
+                {
+                    "value": "scheme_6",
+                    "label": "Scheme 6"
+                },
+                {
+                    "value": "scheme_7",
+                    "label": "Scheme 7"
+                },
+                {
+                    "value": "scheme_8",
+                    "label": "Scheme 8"
+                },
+                {
+                    "value": "scheme_9",
+                    "label": "Scheme 9"
+                },
+                {
+                    "value": "scheme_10",
+                    "label": "Scheme 10"
+                }
+            ],
+			"id": "product_color_scheme",
+			"label": "Product card color scheme",
+			"info": "To use color scheme: Step 1: Hide color block in section. Step 2: Customize colors in color block of “✧Styles” section in global area. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme)"
+		},
+		{
+			"type": "header",
+			"content": "Section padding"
+		},
+		{
+			"type": "range",
+			"id": "padding_top",
+			"min": 0,
+			"max": 200,
+			"step": 2,
+			"unit": "px",
+			"label": "Top padding",
+			"default": 50
+		},
+		{
+			"type": "range",
+			"id": "padding_bottom",
+			"min": 0,
+			"max": 200,
+			"step": 2,
+			"unit": "px",
+			"label": "Bottom padding",
+			"default": 50
+		}
+	],
+	"blocks": [
+		{
+			"name": "Color",
+			"limit": 1,
+			"type": "color",
+			"settings": [
+				{
+					"type": "paragraph",
+					"content": "How to use “Color block” and “Color scheme”. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme)"
+				},
+				{
+					"type": "header",
+					"content": "Section"
+				},
+				{
+					"type": "color",
+					"id": "background_color",
+					"default": "#FFFFFF",
+					"label": "Background"
+				},
+				{
+					"type": "color_background",
+					"id": "background_gradient_color",
+					"label": "Background gradient",
+					"info": "Background gradient replaces background where possible."
+				},
+				{
+					"type": "color",
+					"id": "text_color",
+					"default": "#1F1F21",
+					"label": "Text"
+				},
+				{
+					"type": "color",
+					"id": "subtext_color",
+					"default": "#121212",
+					"label": "Subtext"
+				},
+				{
+					"type": "color",
+					"id": "solid_background_button_color",
+					"default": "#1F1F21",
+					"label": "Solid button background"
+				},
+				{
+					"type": "color",
+					"id": "solid_button_label_color",
+					"default": "#FFFFFF",
+					"label": "Solid button label"
+				},
+				{
+					"type": "color",
+					"id": "outline_button_color",
+					"default": "#121212",
+					"label": "Outline buttton"
+				},
+				{
+					"type": "color",
+					"id": "shadow_color",
+					"default": "#000000",
+					"label": "Shadow"
+				},
+				{
+					"type": "paragraph",
+					"content": "This color scheme applies to the border and shadow of cards. [Learn more](https://docs.smind.io/guides/color-block-and-color-scheme#how-to-configure-border-and-shadow-colors-in-sections-with-two-color-schemes)"
+				},
+				{
+					"type": "header",
+					"content": "Product card"
+				},
+				{
+					"type": "color",
+					"id": "product_background_color",
+					"default": "#FFFFFF",
+					"label": "Background"
+				},
+				{
+					"type": "color_background",
+					"id": "product_background_gradient_color",
+					"label": "Background gradient",
+					"info": "Background gradient replaces background where possible."
+				},
+				{
+					"type": "color",
+					"id": "product_text_color",
+					"default": "#1F1F21",
+					"label": "Text"
+				},
+				{
+					"type": "color",
+					"id": "product_solid_background_button_color",
+					"default": "#1F1F21",
+					"label": "Solid button background"
+				},
+				{
+					"type": "color",
+					"id": "product_solid_button_label_color",
+					"default": "#FFFFFF",
+					"label": "Solid button label"
+				},
+				{
+					"type": "color",
+					"id": "product_shadow_color",
+					"default": "#000000",
+					"label": "Shadow"
+				},
+				{
+					"type": "header",
+					"content": "Sale badge"
+				},
+				{
+					"type": "color",
+					"id": "badge_sale_background_color",
+					"default": "#ED2626",
+					"label": "Background"
+				},
+				{
+					"type": "color",
+					"id": "badge_sale_text_color",
+					"default": "#1F1F21",
+					"label": "Text"
+				},
+				{
+					"type": "header",
+					"content": "Sold out badge"
+				},
+				{
+					"type": "color",
+					"id": "badge_sold_out_background_color",
+					"default": "#1F1F21",
+					"label": "Background"
+				},
+				{
+					"type": "color",
+					"id": "badge_sold_out_text_color",
+					"default": "#FFFFFF",
+					"label": "Text"
+				}
+			]
+		},
+		{
+			"name": "Background",
+			"limit": 1,
+			"type": "background",
+			"settings": [
+				{
+					"type": "color",
+					"id": "background_simple",
+					"label": "Background section"
+				},
+				{
+					"type": "image_picker",
+					"id": "image",
+					"label": "Image"
+				},
+				{
+					"type": "image_picker",
+					"id": "image_mobile",
+					"label": "Mobile image (optional)"
+				},
+				{
+					"type": "select",
+					"id": "animation",
+					"label": "Image animation",
+					"options": [
+						{
+							"label": "None",
+							"value": "none"
+						},
+						{
+							"label": "Ambient movement",
+							"value": "ambient_movement"
+						},
+						{
+							"label": "Parallax",
+							"value": "parallax"
+						}
+					],
+					"default": "none"
+				},
+				{
+					"type": "header",
+					"content": "Video background"
+				},
+				{
+					"type": "video",
+					"id": "video",
+					"label": "Upload video"
+				},
+				{
+					"type": "video_url",
+					"id": "video_url",
+					"label": "Video URL",
+					"accept": [
+						"youtube",
+						"vimeo"
+					]
+				},
+				{
+					"type": "color_background",
+					"id": "background_overlay",
+					"label": "Overlay background"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "✧Featured collection 1-2",
+			"settings": {
+				"full_width": true,
+				"enable_spacing": true,
+				"sub_heading": "",
+				"heading": "Weekly selection",
+				"heading_size": "smi-h2",
+				"description": "<p> You won't want to leave the house without these.</p>",
+				"heading_alignment": "center",
+				"collection": "shoe",
+				"number_items": 10,
+				"media_ratio": "auto",
+				"media_shape": "default",
+				"content_alignment": "center",
+				"show_second_image": true,
+				"show_vendor": true,
+				"show_swatch_color": true,
+				"arrow_style": "arr-circle-style-3",
+				"sticky_page_dot_style": "dot-style-1",
+				"button_style": "solid",
+				"auto_rotate_slides": false,
+				"change_slides_every": 5,
+				"number_of_columns_on_desktop": "4",
+				"number_of_columns_on_mobile": "1",
+				"slider_overflow": true,
+				"padding_top": 50,
+				"padding_bottom": 50,
+				"color_scheme": "scheme_1",
+				"product_color_scheme": "scheme_2"
+			},
+			"blocks": [
+				{
+					"type": "color",
+					"settings": {
+						"background_color": "#ffffff",
+						"background_gradient_color": "",
+						"text_color": "#000000",
+						"subtext_color": "#000000",
+						"solid_background_button_color": "#000000",
+						"solid_button_label_color": "#ffffff",
+						"outline_button_color": "#000000",
+						"shadow_color": "#000000",
+						"product_background_color": "#fcf8f5",
+						"product_background_gradient_color": "",
+						"product_text_color": "#000000",
+						"product_solid_background_button_color": "#000000",
+						"product_solid_button_label_color": "#fcf8f5",
+						"product_shadow_color": "#000000"
+					}
+				}
+			]
+		}
+	]
+}
+{% endschema %}
+<script defer>
+!function(){"use strict";function calcBorderAll(){const e=document.querySelectorAll("#smi-{{ section.id }}.smi-card-style-standard  .smi-product-card__thumbnail");e.length&&e.forEach(((t,i)=>{const s=t.getBoundingClientRect().height;if(e[i+1]){const t=e[i+1].getBoundingClientRect().height;t>=s?(e[i+1].style.setProperty("--border-height",t-s+"px"),e[i+1].classList.add("smi-virtual-border")):e[i+1].classList.remove("smi-virtual-border")}if(e[i+2]){const t=e[i+1].getBoundingClientRect().height,s=e[i+2].getBoundingClientRect().height;t>=s?(e[i+1].style.setProperty("--border-right-height",t-s+"px"),e[i+1].classList.add("smi-virtual-border-right")):e[i+1].classList.remove("smi-virtual-border-right")}}))}function smiInit(){if("undefined"!=typeof SMI_Slider){const e="#smi-{{ section.id }} .smi-swiper",t=document.querySelector("#smi-{{ section.id }}"),i=document.querySelector(e);if(i){const s=window.getComputedStyle(t);let o=s.getPropertyValue("--grid-desktop-horizontal-spacing"),r=parseInt(s.getPropertyValue("--product-card-corner-radius"));t.classList.remove("smi-overlap-true"),t.classList.remove("smi-overlap-false"),t.classList.add(`smi-overlap-${0===r}`);let n=JSON.parse(i.getAttribute("data-slider"));n.enableSpacing||(o=0);const c=parseInt(o);let d=c;c>15&&(d=15),n?.autoPlay&&n?.speed&&(n.autoplay={delay:parseInt(n.speed)}),delete n.speed,n.loop=!1,n.watchSlidesProgress=!0,n.slidesPerView="auto",new SMI_Slider(e,n);const l=document.querySelector("#smi-{{ section.id }}");if(l&&l.classList.contains("smi-spacing-false")&&l.classList.contains("smi-overlap-true")){const t=document.querySelector(e);if(t){t.swiper.on("transitionEnd",(function(){calcBorderAll()}))}setTimeout((()=>{calcBorderAll()}),150);const i=document.querySelectorAll("#smi-{{ section.id }}.smi-section-featured-collection-1  .smi-product-card__thumbnail"),s=new ResizeObserver((e=>{calcBorderAll()}));i.forEach((e=>{s.observe(i[0])}))}}(()=>{const e=document.querySelector("#smi-{{ section.id }} .smi-custom-dots");if(e){e.querySelector(".swiper-pagination-lock")?e.classList.add("smi-hidden"):e.classList.remove("smi-hidden")}})()}}window.addEventListener("DOMContentLoaded",(e=>{smiInit()})),Shopify.designMode&&smiInit()}();
+</script>

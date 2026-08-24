@@ -1,0 +1,71 @@
+{% liquid
+  assign source_collection = section.settings.collection
+  if source_collection == blank and product.collections.size > 0
+    assign source_collection = product.collections.first
+  endif
+
+  assign recommended_product = product.metafields.custom.complete_the_set.value
+  if recommended_product == blank
+    assign recommended_product = product.metafields.custom.recommended_product.value
+  endif
+  if recommended_product == blank
+    assign recommended_product = section.settings.recommended_product
+  endif
+%}
+{% if source_collection != blank or recommended_product != blank %}
+<section class="rv-recommendations" style="--rv-columns:{{ section.settings.columns }}">
+  <div class="rv-shell">
+    <div class="rv-recommendations-head">
+      <div>
+        <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+        <h2>{{ section.settings.heading | escape }}</h2>
+      </div>
+      {% if section.settings.show_view_all and source_collection != blank %}<a href="{{ source_collection.url }}">{{ section.settings.view_all_label | escape }}</a>{% endif %}
+    </div>
+
+    {% if recommended_product != blank and recommended_product.id != product.id %}
+      <div class="rv-recs-priority">
+        <div class="rv-recs-priority__label"><span>{{ section.settings.recommended_label | escape }}</span><small>{{ section.settings.recommended_note | escape }}</small></div>
+        <div class="rv-recs-priority__card">{% render 'rivarie-product-card', product: recommended_product %}</div>
+      </div>
+    {% endif %}
+
+    {% if source_collection != blank %}
+      <div class="rv-recs-secondary-head">{{ section.settings.secondary_label | escape }}</div>
+      <div class="rv-product-grid">
+        {% assign shown = 0 %}
+        {% for item in source_collection.products %}
+          {% if item.id != product.id and item.id != recommended_product.id and shown < section.settings.limit %}
+            {% render 'rivarie-product-card', product: item %}
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+<style>
+#shopify-section-{{ section.id }} .rv-recs-priority{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(240px,1fr);gap:clamp(28px,6vw,90px);align-items:start;margin:8px 0 42px;padding:24px 0 38px;border-top:1px solid rgba(20,20,20,.12);border-bottom:1px solid rgba(20,20,20,.12)}
+#shopify-section-{{ section.id }} .rv-recs-priority__label{padding-top:4px;display:grid;gap:8px}#shopify-section-{{ section.id }} .rv-recs-priority__label span,#shopify-section-{{ section.id }} .rv-recs-secondary-head{font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:500}#shopify-section-{{ section.id }} .rv-recs-priority__label small{max-width:290px;font-size:12px;line-height:1.6;color:#6a6965}#shopify-section-{{ section.id }} .rv-recs-priority__card{max-width:360px}#shopify-section-{{ section.id }} .rv-recs-secondary-head{margin:0 0 18px;color:#66645f}
+@media(max-width:700px){#shopify-section-{{ section.id }} .rv-recs-priority{grid-template-columns:1fr;gap:20px}#shopify-section-{{ section.id }} .rv-recs-priority__card{max-width:none}}
+</style>
+{% endif %}
+{% schema %}
+{
+  "name":"RIVARIE product recs",
+  "settings":[
+    {"type":"text","id":"kicker","label":"Kicker","default":"PAIR IT WITH"},
+    {"type":"text","id":"heading","label":"Heading","default":"Complete the set"},
+    {"type":"product","id":"recommended_product","label":"Fallback recommended product","info":"For product-specific recommendations, use the custom.complete_the_set or custom.recommended_product product metafield."},
+    {"type":"text","id":"recommended_label","label":"Recommended label","default":"Recommended"},
+    {"type":"text","id":"recommended_note","label":"Recommended note","default":"The strongest pairing for this piece."},
+    {"type":"text","id":"secondary_label","label":"Secondary products label","default":"Also pairs well with"},
+    {"type":"collection","id":"collection","label":"Collection","info":"Leave blank to use the product’s first collection."},
+    {"type":"range","id":"limit","min":2,"max":8,"step":1,"label":"Products","default":4},
+    {"type":"range","id":"columns","min":2,"max":4,"step":1,"label":"Desktop columns","default":4},
+    {"type":"checkbox","id":"show_view_all","label":"Show view all","default":true},
+    {"type":"text","id":"view_all_label","label":"View all label","default":"Shop the edit"}
+  ],
+  "presets":[{"name":"RIVARIE product recs"}]
+}
+{% endschema %}

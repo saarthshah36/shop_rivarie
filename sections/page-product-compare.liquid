@@ -1,0 +1,23 @@
+<section class="rv-app-page rv-compare-page">
+  <div class="rv-app-page-shell">
+    <header>
+      <span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span>
+      <h1>{{ page.title | escape }}</h1>
+      {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}
+    </header>
+    <div class="sf-prod-compare__container rv-dynamic-product-grid opacity-0"></div>
+    <div class="sf-prod-compare__no_products rv-empty-state hidden">
+      <h2>{{ 'layout.compare.no_products' | t }}</h2>
+      <a href="{{ routes.all_products_collection_url }}" class="rv-button">{{ 'layout.back_to_shopping' | t }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "RIVARIE compare",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Kicker","default":"RIVARIE / COMPARE"},
+    {"type":"textarea","id":"intro","label":"Intro","default":"Compare the details that matter before choosing your fit."}
+  ]
+}
+{% endschema %}

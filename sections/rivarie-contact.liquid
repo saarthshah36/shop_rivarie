@@ -1,0 +1,1649 @@
+<section
+  id="RivarieContact-{{ section.id }}"
+  class="rv-contact"
+  style="
+    --rv-contact-max: {{ section.settings.section_width }}px;
+    --rv-contact-gap: {{ section.settings.column_gap }}px;
+    --rv-contact-bg: {{ section.settings.background }};
+    --rv-contact-form-bg: {{ section.settings.form_background }};
+    --rv-contact-text: {{ section.settings.text_color }};
+    --rv-contact-muted: {{ section.settings.muted_text_color }};
+    --rv-contact-line: {{ section.settings.line_color }};
+    --rv-contact-button-bg: {{ section.settings.button_background }};
+    --rv-contact-button-text: {{ section.settings.button_text_color }};
+    --rv-contact-top: {{ section.settings.padding_top }}px;
+    --rv-contact-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+
+  <div class="rv-contact__shell">
+
+    <div class="rv-contact__grid">
+
+
+      <!-- =====================================================
+           LEFT — EXACTLY 50%
+           ===================================================== -->
+
+      <div class="rv-contact__left">
+
+        <div class="rv-contact__copy">
+
+          {% if section.settings.kicker != blank %}
+            <span class="rv-contact__kicker">
+              {{ section.settings.kicker | escape }}
+            </span>
+          {% endif %}
+
+
+          {% if section.settings.heading != blank %}
+            <h1 class="rv-contact__heading">
+              {{ section.settings.heading | escape }}
+            </h1>
+          {% endif %}
+
+
+          {% if section.settings.intro != blank %}
+            <p class="rv-contact__intro">
+              {{ section.settings.intro | escape }}
+            </p>
+          {% endif %}
+
+
+          {% if section.settings.response_text != blank %}
+            <div class="rv-contact__response">
+
+              <span
+                class="rv-contact__response-dot"
+                aria-hidden="true"
+              ></span>
+
+              <span>
+                {{ section.settings.response_text | escape }}
+              </span>
+
+            </div>
+          {% endif %}
+
+
+
+
+
+        <div class="rv-contact__details">
+
+          {% if section.settings.contact_email != blank %}
+            <div class="rv-contact__detail">
+              <span class="rv-contact__detail-label">EMAIL</span>
+              <div class="rv-contact__detail-content">
+                <a href="mailto:{{ section.settings.contact_email | escape }}">
+                  <span>{{ section.settings.contact_email | escape }}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7H17V15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="rv-contact__detail">
+            <span class="rv-contact__detail-label">BRAND AMBASSADORS</span>
+            <div class="rv-contact__detail-content">
+              {% if section.settings.ambassador_link != blank %}
+                <a href="{{ section.settings.ambassador_link }}">
+                  <span>{{ section.settings.ambassador_label | escape }}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7H17V15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              {% else %}
+                <p>{{ section.settings.ambassador_label | escape }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if section.settings.faq_link != blank %}
+            <div class="rv-contact__detail">
+              <span class="rv-contact__detail-label">FAQ</span>
+              <div class="rv-contact__detail-content">
+                <a href="{{ section.settings.faq_link }}">
+                  <span>Frequently asked questions</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7H17V15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.shipping_returns_link != blank %}
+            <div class="rv-contact__detail">
+              <span class="rv-contact__detail-label">SHIPPING & RETURNS</span>
+              <div class="rv-contact__detail-content">
+                <a href="{{ section.settings.shipping_returns_link }}">
+                  <span>Shipping & Returns Policy</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7H17V15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.privacy_link != blank %}
+            <div class="rv-contact__detail">
+              <span class="rv-contact__detail-label">PRIVACY</span>
+              <div class="rv-contact__detail-content">
+                <a href="{{ section.settings.privacy_link }}">
+                  <span>Privacy Policy</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7H17V15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+        </div>
+
+      </div>
+
+
+
+      <!-- =====================================================
+           RIGHT — EXACTLY 50%
+           ===================================================== -->
+
+      <div class="rv-contact__right">
+
+        <div class="rv-contact__form-panel">
+
+          {% form
+            'contact',
+            class: 'rv-contact__form',
+            enctype: 'multipart/form-data'
+          %}
+
+
+            <!-- SUCCESS -->
+
+            {% if form.posted_successfully? %}
+
+              <div
+                class="rv-contact__success"
+                role="status"
+              >
+
+                <span class="rv-contact__success-icon">
+                  ✓
+                </span>
+
+                <div>
+
+                  <strong>
+                    Message sent.
+                  </strong>
+
+                  <p>
+                    {{ section.settings.success | escape }}
+                  </p>
+
+                </div>
+
+              </div>
+
+            {% endif %}
+
+
+
+            <!-- ERRORS -->
+
+            {% if form.errors %}
+
+              <div
+                class="rv-contact__errors"
+                role="alert"
+              >
+                {{ form.errors | default_errors }}
+              </div>
+
+            {% endif %}
+
+
+
+            <!-- FORM HEADING -->
+
+            <div class="rv-contact__form-head">
+
+              {% if section.settings.form_kicker != blank %}
+                <span>
+                  {{ section.settings.form_kicker | escape }}
+                </span>
+              {% endif %}
+
+
+              {% if section.settings.form_heading != blank %}
+                <h2>
+                  {{ section.settings.form_heading | escape }}
+                </h2>
+              {% endif %}
+
+
+              {% if section.settings.form_text != blank %}
+                <p>
+                  {{ section.settings.form_text | escape }}
+                </p>
+              {% endif %}
+
+            </div>
+
+
+
+            <!-- FIELDS -->
+
+            <div class="rv-contact__fields">
+
+
+              <!-- NAME -->
+
+              <div class="rv-contact__field">
+
+                <label
+                  for="ContactName-{{ section.id }}"
+                >
+                  Name
+                </label>
+
+                <input
+                  id="ContactName-{{ section.id }}"
+                  type="text"
+                  name="contact[name]"
+                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                  autocomplete="name"
+                  placeholder="Your name"
+                >
+
+              </div>
+
+
+
+              <!-- EMAIL -->
+
+              <div class="rv-contact__field">
+
+                <label
+                  for="ContactEmail-{{ section.id }}"
+                >
+                  Email
+                </label>
+
+                <input
+                  id="ContactEmail-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                >
+
+              </div>
+
+
+
+              <!-- SUBJECT — REQUIRED -->
+              <div class="rv-contact__field">
+                <label for="ContactSubject-{{ section.id }}">
+                  Subject <span class="rv-contact__required" aria-hidden="true">*</span>
+                </label>
+
+                <div class="rv-contact__select-wrap">
+                  <select
+                    id="ContactSubject-{{ section.id }}"
+                    name="contact[Subject]"
+                    required
+                    aria-required="true"
+                  >
+                    <option value="" selected disabled>Select a subject</option>
+                    <option value="Shipping & Delivery">Shipping & Delivery</option>
+                    <option value="Returns & Exchanges">Returns & Exchanges</option>
+                    <option value="Product Question">Product Question</option>
+                    <option value="Order Enquiry">Order Enquiry</option>
+                    <option value="Product Enquiry">Product Enquiry</option>
+                    <option value="Loyalty & Rewards">Loyalty & Rewards</option>
+                    <option value="Community & Events">Community & Events</option>
+                    <option value="Partnerships & Media">Partnerships & Media</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <svg class="rv-contact__select-icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M6 8L10 12L14 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- OPTIONAL ORDER NUMBER -->
+              <div class="rv-contact__field">
+                <label for="ContactOrder-{{ section.id }}">
+                  Order number <span>Optional</span>
+                </label>
+
+                <input
+                  id="ContactOrder-{{ section.id }}"
+                  type="text"
+                  name="contact[Order number]"
+                  placeholder="#RIV1024"
+                  autocomplete="off"
+                >
+              </div>
+
+
+
+              <!-- OPTIONAL FILE -->
+              <div class="rv-contact__field">
+                <label for="ContactFile-{{ section.id }}">
+                  Attach file <span>Optional</span>
+                </label>
+
+                <div class="rv-contact__file-wrap">
+                  <input
+                    id="ContactFile-{{ section.id }}"
+                    class="rv-contact__file-input"
+                    type="file"
+                    name="contact[Attachment]"
+                    accept="image/*,.pdf"
+                  >
+                </div>
+
+                <small class="rv-contact__field-note">
+                  JPG, PNG or PDF.
+                </small>
+              </div>
+
+              <!-- MESSAGE -->
+
+              <div class="rv-contact__field">
+
+                <label
+                  for="ContactMessage-{{ section.id }}"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="ContactMessage-{{ section.id }}"
+                  name="contact[body]"
+                  placeholder="{{ section.settings.message_placeholder | escape }}"
+                  required
+                >{{ form.body }}</textarea>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- CTA -->
+
+            <button
+              type="submit"
+              class="rv-contact__submit"
+            >
+
+              <span>
+                {{ section.settings.button_label | escape }}
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12H19M13 6L19 12L13 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.45"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+            </button>
+
+
+
+            {% if section.settings.form_note != blank %}
+
+              <div class="rv-contact__form-note">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3.5L19 6.5V11.5C19 15.8 16.3 19.3 12 20.5C7.7 19.3 5 15.8 5 11.5V6.5L12 3.5Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-linejoin="round"
+                  />
+
+                  <path
+                    d="M9 12L11 14L15 10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+
+                <span>
+                  {{ section.settings.form_note | escape }}
+                </span>
+
+              </div>
+
+            {% endif %}
+
+          {% endform %}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* =========================================================
+     BASE
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }}{
+    width:100%;
+
+    padding:
+      var(--rv-contact-top)
+      0
+      var(--rv-contact-bottom);
+
+    background:var(--rv-contact-bg);
+    color:var(--rv-contact-text);
+
+    box-sizing:border-box;
+  }
+
+
+  #RivarieContact-{{ section.id }} *,
+  #RivarieContact-{{ section.id }} *::before,
+  #RivarieContact-{{ section.id }} *::after{
+    box-sizing:border-box;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__shell{
+    width:calc(100% - 64px);
+    max-width:var(--rv-contact-max);
+
+    margin:0 auto;
+  }
+
+
+
+  /* =========================================================
+     TRUE 50 / 50 LAYOUT
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__grid{
+    display:grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap:var(--rv-contact-gap);
+
+    align-items:stretch;
+
+    width:100%;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__left,
+  #RivarieContact-{{ section.id }} .rv-contact__right{
+    width:100%;
+    min-width:0;
+    max-width:none;
+  }
+
+
+
+  /* =========================================================
+     LEFT COLUMN
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__left{
+    display:flex;
+
+    flex-direction:column;
+    justify-content:flex-start;
+
+    min-height:650px;
+
+    padding:
+      clamp(12px, 1.5vw, 24px)
+      clamp(30px, 5vw, 80px)
+      clamp(12px, 1.5vw, 24px)
+      0;
+  }
+
+
+
+  /* =========================================================
+     LEFT COPY
+
+     H1 + intro intentionally share this exact wrapper.
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__copy{
+    width:100%;
+    max-width:560px;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__kicker{
+    display:block;
+
+    width:100%;
+
+    margin:0 0 22px;
+
+    color:var(--rv-contact-muted);
+
+    font-size:9px;
+    font-weight:500;
+    line-height:1.2;
+
+    letter-spacing:.16em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__heading{
+    display:block;
+
+    width:100%;
+    max-width:none;
+
+    margin:0;
+
+    color:var(--rv-contact-text);
+
+    font-size:clamp(52px, 5vw, 88px);
+    font-weight:400;
+    line-height:.94;
+
+    letter-spacing:-.06em;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__intro{
+    display:block;
+
+    width:100%;
+    max-width:none;
+
+    margin:30px 0 0;
+
+    color:var(--rv-contact-muted);
+
+    font-size:16px;
+    font-weight:400;
+    line-height:1.6;
+
+    letter-spacing:-.01em;
+  }
+
+
+
+  /* =========================================================
+     RESPONSE TIME
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__response{
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    width:100%;
+
+    margin-top:30px;
+
+    color:var(--rv-contact-text);
+
+    font-size:10px;
+    font-weight:500;
+    line-height:1.4;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__response-dot{
+    display:block;
+
+    width:6px;
+    height:6px;
+
+    flex:0 0 6px;
+
+    border-radius:50%;
+
+    background:#758C70;
+  }
+
+
+
+  /* =========================================================
+     CONTACT DETAILS
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__details{
+    width:100%;
+
+    max-width:560px;
+
+    margin-top:80px;
+
+    border-top:1px solid var(--rv-contact-line);
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail{
+    display:grid;
+
+    grid-template-columns:110px minmax(0,1fr);
+
+    gap:24px;
+
+    align-items:start;
+
+    width:100%;
+
+    padding:20px 0;
+
+    border-bottom:1px solid var(--rv-contact-line);
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail-label{
+    padding-top:1px;
+
+    color:var(--rv-contact-muted);
+
+    font-size:8px;
+    font-weight:500;
+    line-height:1.4;
+
+    letter-spacing:.14em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail-content{
+    min-width:0;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail-content p,
+  #RivarieContact-{{ section.id }} .rv-contact__detail-content a{
+    margin:0;
+
+    color:var(--rv-contact-text);
+
+    font-size:12px;
+    font-weight:400;
+    line-height:1.5;
+
+    text-decoration:none;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail-content a{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    width:100%;
+
+    transition:opacity .2s ease;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__detail-content a svg{
+    width:15px;
+    height:15px;
+
+    flex:0 0 15px;
+  }
+
+
+  @media(hover:hover){
+
+    #RivarieContact-{{ section.id }} .rv-contact__detail-content a:hover{
+      opacity:.55;
+    }
+
+  }
+
+
+
+  /* =========================================================
+     RIGHT COLUMN
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__right{
+    display:flex;
+
+    align-items:flex-start;
+
+    padding:0;
+  }
+
+
+
+  /* =========================================================
+     FORM PANEL
+
+     Full width of its 50% column.
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-panel{
+    width:100%;
+    min-height:650px;
+
+    padding:
+      clamp(34px, 4.5vw, 64px);
+
+    background:var(--rv-contact-form-bg);
+
+    border:1px solid var(--rv-contact-line);
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__form{
+    width:100%;
+    max-width:none;
+
+    margin:0;
+  }
+
+
+
+  /* =========================================================
+     FORM HEADER
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-head{
+    width:100%;
+
+    margin:0 0 46px;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-head > span{
+    display:block;
+
+    width:100%;
+
+    margin:0 0 14px;
+
+    color:var(--rv-contact-muted);
+
+    font-size:8px;
+    font-weight:500;
+    line-height:1.2;
+
+    letter-spacing:.15em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-head h2{
+    width:100%;
+
+    margin:0;
+
+    color:var(--rv-contact-text);
+
+    font-size:clamp(30px, 2.6vw, 42px);
+    font-weight:400;
+    line-height:1.04;
+
+    letter-spacing:-.045em;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-head p{
+    width:100%;
+    max-width:460px;
+
+    margin:14px 0 0;
+
+    color:var(--rv-contact-muted);
+
+    font-size:13px;
+    font-weight:400;
+    line-height:1.6;
+  }
+
+
+
+  /* =========================================================
+     FORM FIELDS
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__fields{
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+
+    gap:24px;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field{
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+    min-width:0;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field label{
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    width:100%;
+
+    margin:0 0 9px;
+
+    color:var(--rv-contact-text);
+
+    font-size:9px;
+    font-weight:600;
+    line-height:1.2;
+
+    letter-spacing:.08em;
+
+    text-transform:uppercase;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field label span{
+    color:var(--rv-contact-muted);
+
+    font-size:9px;
+    font-weight:400;
+
+    letter-spacing:0;
+
+    text-transform:none;
+  }
+
+
+
+  /* =========================================================
+     INPUTS
+
+     Clear usability, but still minimal.
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__field input,
+  #RivarieContact-{{ section.id }} .rv-contact__field textarea{
+    display:block;
+
+    width:100% !important;
+    max-width:100% !important;
+
+    margin:0;
+
+    border:1px solid var(--rv-contact-line);
+    border-radius:2px;
+
+    outline:none;
+
+    background:transparent;
+    color:var(--rv-contact-text);
+
+    font-family:inherit;
+    font-size:14px;
+    font-weight:400;
+
+    transition:
+      border-color .18s ease,
+      background .18s ease,
+      box-shadow .18s ease;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field input{
+    height:54px;
+
+    padding:0 16px;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field textarea{
+    min-height:155px;
+
+    padding:15px 16px;
+
+    line-height:1.6;
+
+    resize:vertical;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field input::placeholder,
+  #RivarieContact-{{ section.id }} .rv-contact__field textarea::placeholder{
+    color:var(--rv-contact-muted);
+
+    opacity:.65;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__field input:focus,
+  #RivarieContact-{{ section.id }} .rv-contact__field textarea:focus{
+    border-color:var(--rv-contact-text);
+
+    background:rgba(255,255,255,.45);
+
+    box-shadow:
+      0 0 0 1px
+      var(--rv-contact-text);
+  }
+
+
+
+  /* =========================================================
+     CTA
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__submit{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    gap:20px;
+
+    width:100%;
+    min-height:58px;
+
+    margin:30px 0 0;
+    padding:0 20px;
+
+    border:1px solid var(--rv-contact-button-bg);
+    border-radius:2px;
+
+    background:var(--rv-contact-button-bg);
+    color:var(--rv-contact-button-text);
+
+    font-family:inherit;
+
+    font-size:11px;
+    font-weight:600;
+    line-height:1;
+
+    letter-spacing:.055em;
+
+    text-transform:uppercase;
+
+    cursor:pointer;
+
+    transition:
+      background .2s ease,
+      color .2s ease,
+      transform .2s ease;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__submit svg{
+    width:18px;
+    height:18px;
+
+    flex:0 0 18px;
+
+    transition:transform .2s ease;
+  }
+
+
+  @media(hover:hover){
+
+    #RivarieContact-{{ section.id }} .rv-contact__submit:hover{
+      background:transparent;
+      color:var(--rv-contact-button-bg);
+
+      transform:translateY(-1px);
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__submit:hover svg{
+      transform:translateX(3px);
+    }
+
+  }
+
+
+
+  /* =========================================================
+     FORM REASSURANCE
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-note{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+    width:100%;
+
+    margin-top:14px;
+
+    color:var(--rv-contact-muted);
+
+    font-size:9px;
+    font-weight:400;
+    line-height:1.5;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__form-note svg{
+    width:14px;
+    height:14px;
+
+    flex:0 0 14px;
+
+    margin-top:1px;
+  }
+
+
+
+  /* =========================================================
+     SUCCESS
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__success{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    width:100%;
+
+    margin:0 0 34px;
+    padding:15px;
+
+    border:1px solid rgba(91,119,88,.22);
+
+    background:rgba(91,119,88,.045);
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__success-icon{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    width:24px;
+    height:24px;
+
+    flex:0 0 24px;
+
+    border-radius:50%;
+
+    background:#708A6D;
+    color:#FFFFFF;
+
+    font-size:10px;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__success strong{
+    display:block;
+
+    margin:1px 0 4px;
+
+    font-size:11px;
+    font-weight:600;
+  }
+
+
+  #RivarieContact-{{ section.id }} .rv-contact__success p{
+    margin:0;
+
+    color:var(--rv-contact-muted);
+
+    font-size:10px;
+    line-height:1.5;
+  }
+
+
+
+  /* =========================================================
+     ERRORS
+     ========================================================= */
+
+  #RivarieContact-{{ section.id }} .rv-contact__errors{
+    width:100%;
+
+    margin:0 0 34px;
+    padding:14px 15px;
+
+    border:1px solid rgba(132,70,63,.22);
+
+    background:rgba(132,70,63,.035);
+    color:#84463F;
+
+    font-size:10px;
+    line-height:1.5;
+  }
+
+
+
+  /* =========================================================
+     TABLET
+     ========================================================= */
+
+  @media(max-width:980px){
+
+    #RivarieContact-{{ section.id }} .rv-contact__shell{
+      width:calc(100% - 44px);
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__grid{
+      gap:32px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__left{
+      padding-right:20px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__form-panel{
+      padding:34px 28px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__heading{
+      font-size:clamp(45px,6vw,66px);
+    }
+
+  }
+
+
+
+  /* =========================================================
+     MOBILE
+     ========================================================= */
+
+  @media(max-width:767px){
+
+    #RivarieContact-{{ section.id }}{
+      padding:
+        {{ section.settings.padding_top_mobile }}px
+        0
+        {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__shell{
+      width:calc(100% - 36px);
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__grid{
+      grid-template-columns:1fr;
+
+      gap:54px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__left,
+    #RivarieContact-{{ section.id }} .rv-contact__right{
+      width:100%;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__left{
+      min-height:0;
+
+      padding:0;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__copy{
+      max-width:none;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__kicker{
+      margin-bottom:16px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__heading{
+      font-size:clamp(46px,13.5vw,65px);
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__intro{
+      margin-top:22px;
+
+      font-size:14px;
+      line-height:1.6;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__response{
+      margin-top:24px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__details{
+      max-width:none;
+
+      margin-top:44px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__detail{
+      grid-template-columns:82px minmax(0,1fr);
+
+      gap:16px;
+
+      padding:17px 0;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__form-panel{
+      min-height:0;
+
+      padding:28px 18px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__form-head{
+      margin-bottom:34px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__form-head h2{
+      font-size:28px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__fields{
+      gap:22px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__field input{
+      height:52px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__field textarea{
+      min-height:135px;
+    }
+
+
+    #RivarieContact-{{ section.id }} .rv-contact__submit{
+      min-height:56px;
+
+      margin-top:26px;
+    }
+
+  }
+
+</style>
+
+
+
+<style id="rv-v1-contact-feedback-{{ section.id }}">
+#RivarieContact-{{ section.id }}{--rv-contact-top:70px!important;--rv-contact-bottom:90px!important}
+#RivarieContact-{{ section.id }} .rv-contact__left{min-height:590px!important}
+#RivarieContact-{{ section.id }} .rv-contact__heading{font-size:clamp(42px,4vw,68px)!important}
+#RivarieContact-{{ section.id }} .rv-contact__intro{max-width:48ch!important;font-size:14px!important;line-height:1.65!important}
+#RivarieContact-{{ section.id }} .rv-contact__details{margin-top:34px!important}
+#RivarieContact-{{ section.id }} .rv-contact__detail{grid-template-columns:150px minmax(0,1fr)!important;gap:24px!important;padding:18px 0!important}
+#RivarieContact-{{ section.id }} .rv-contact__detail-label{font-size:9px!important;line-height:1.35!important}
+#RivarieContact-{{ section.id }} .rv-contact__detail-content p,
+#RivarieContact-{{ section.id }} .rv-contact__detail-content a{font-size:13px!important;line-height:1.5!important}
+#RivarieContact-{{ section.id }} .rv-contact__field select,
+#RivarieContact-{{ section.id }} .rv-contact__field input[type=file]{
+  width:100%;
+  min-height:54px;
+  border:1px solid var(--rv-contact-line);
+  border-radius:2px;
+  background:transparent;
+  color:var(--rv-contact-text);
+  padding:0 16px;
+  font:inherit;
+  font-size:14px;
+  outline:0;
+}
+#RivarieContact-{{ section.id }} .rv-contact__select-wrap{position:relative;width:100%}
+#RivarieContact-{{ section.id }} .rv-contact__select-wrap select{appearance:none;-webkit-appearance:none;padding-right:48px}
+#RivarieContact-{{ section.id }} .rv-contact__select-icon{position:absolute;right:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--rv-contact-muted)}
+#RivarieContact-{{ section.id }} .rv-contact__required{color:#B04C5A!important;font-weight:600!important}
+#RivarieContact-{{ section.id }} .rv-contact__file-input{padding:14px 16px!important;height:auto!important}
+#RivarieContact-{{ section.id }} .rv-contact__file-input::file-selector-button{margin-right:14px;border:0;border-right:1px solid var(--rv-contact-line);padding:8px 14px 8px 0;background:transparent;color:var(--rv-contact-text);font:inherit;font-size:12px;cursor:pointer}
+#RivarieContact-{{ section.id }} .rv-contact__field-note{display:block;margin-top:7px;color:var(--rv-contact-muted);font-size:9px;line-height:1.5}
+@media(max-width:767px){
+  #RivarieContact-{{ section.id }} .rv-contact__detail{grid-template-columns:1fr!important;gap:6px!important}
+  #RivarieContact-{{ section.id }} .rv-contact__details{margin-top:28px!important}
+}
+</style>
+{% schema %}
+{
+  "name": "RIVARIE contact",
+
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "Left content"
+    },
+
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "RIVARIE / CONTACT"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We’re here to help."
+    },
+
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Questions about fit, a RIVARIE piece or an existing order? Send us a note and our team will point you in the right direction."
+    },
+
+    {
+      "type": "text",
+      "id": "response_text",
+      "label": "Response time",
+      "default": "Typically replies within 1–2 business days."
+    },
+
+    {
+      "type": "header",
+      "content": "Contact links"
+    },
+
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email",
+      "default": "hello@rivarie.com"
+    },
+
+    {
+      "type": "text",
+      "id": "ambassador_label",
+      "label": "Brand Ambassadors label",
+      "default": "Contact us here"
+    },
+
+    {
+      "type": "url",
+      "id": "ambassador_link",
+      "label": "Brand Ambassadors link"
+    },
+
+    {
+      "type": "url",
+      "id": "faq_link",
+      "label": "FAQ page"
+    },
+
+    {
+      "type": "url",
+      "id": "shipping_returns_link",
+      "label": "Shipping & Returns Policy"
+    },
+
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Privacy Policy"
+    },
+
+
+    {
+      "type": "header",
+      "content": "Form"
+    },
+
+    {
+      "type": "text",
+      "id": "form_kicker",
+      "label": "Form kicker",
+      "default": "SEND A NOTE"
+    },
+
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "How can we help?"
+    },
+
+    {
+      "type": "textarea",
+      "id": "form_text",
+      "label": "Form intro",
+      "default": "Leave your details below and we’ll get back to you as soon as possible."
+    },
+
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Message placeholder",
+      "default": "Tell us what you need help with..."
+    },
+
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+
+    {
+      "type": "text",
+      "id": "form_note",
+      "label": "Form reassurance",
+      "default": "Your details are only used to respond to your request."
+    },
+
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "Thank you. A member of the RIVARIE team will be in touch soon."
+    },
+
+
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "label": "Section width",
+      "default": 1440
+    },
+
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Space between columns",
+      "default": 50
+    },
+
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 110
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 120
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 60
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 70
+    },
+
+
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "color",
+      "id": "form_background",
+      "label": "Form background",
+      "default": "#FFFFFF"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Main text",
+      "default": "#141414"
+    },
+
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Secondary text",
+      "default": "#676B74"
+    },
+
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Lines and input borders",
+      "default": "#D9D9D3"
+    },
+
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#141414"
+    },
+
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "RIVARIE contact"
+    }
+  ]
+}
+{% endschema %}

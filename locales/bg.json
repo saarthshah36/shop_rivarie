@@ -1,0 +1,2356 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "shopify": {
+    "sentence": {
+      "two_words_connector": " и ",
+      "last_word_connector": ", и "
+    },
+    "checkout": {
+      "address_management": {
+        "confirm_address_deletion": "Сигурни ли сте, че искате да изтриете адреса {{address}} ?"
+      },
+      "general": {
+        "page_title": "Разгледайте",
+        "error_page_title": "Грешка",
+        "skip_to_content": "Преминете към съдържанието",
+        "breadcrumb": "галета",
+        "continue_button_label": "продължи",
+        "complete_purchase_button_label": "Пълна поръчка",
+        "pay_now_button_label": "Плати сега",
+        "authenticate_purchase_button_label": "Удостоверете плащането",
+        "edit_link_label": "редактиране",
+        "all_rights_reserved": "Всички права запазени %{shop_name}",
+        "print_policies_link_label": "Печат",
+        "cart": "Количка",
+        "close_modal_label": "Близо",
+        "close_notice_label": "Близо",
+        "expand_notice_label": "Виж повече",
+        "continue_to_shipping_method": "Продължете към доставката",
+        "continue_to_payment_method": "Продължете към плащане",
+        "continue_to_review": "Преглед на поръчката",
+        "back_to_cart": "Върнете се в количката",
+        "back_to_contact_information": "Връщане към информацията",
+        "back_to_shipping_method": "Връщане към доставката",
+        "back_to_payment_method": "Връщане към плащането",
+        "choose_shipping_method": "Изберете начин на доставка",
+        "choose_payment_method": "Изберете начин на плащане",
+        "choose_billing_address": "Изберете адрес за фактуриране",
+        "contact_us_html": "Свържете се с нас за повече информация",
+        "autocomplete_title": "Предложения",
+        "autocomplete_single_item": "Наличен 1 артикул",
+        "autocomplete_multi_item": "Налични {{number}} артикула",
+        "autocomplete_close": "Затворете предложенията",
+        "forwarding_indicator": {
+          "new_window": "Отваря се в нов прозорец.",
+          "external": "Отваря външен уебсайт.",
+          "external_and_new_window": "Отваря външен уебсайт в нов прозорец."
+        },
+        "checkout_context": {
+          "step_one": "%{shop_name} - Плащане"
+        },
+        "tooltip_accessibility_label": "Повече информация",
+        "errors": {
+          "only_empty_terms_accepted": "Тази политика приема само празни условия.",
+          "session_identifier_not_unique_error": "Нещо се обърка с поръчката ви, моля, опитайте да проверите отново.",
+          "line_item_limit_reached": "Достигнат е максималният брой договорени позиции.",
+          "session_is_already_finished": "Тази сесия за плащане вече е финализирана.",
+          "merchandise": {
+            "only_value_constraint": "Само точни стойности са разрешени при въвеждане на стоки.",
+            "merchandise_not_found": "Продуктът не е намерен.",
+            "merchandise_variant_not_found": "Не е намерен вариант на продукта.",
+            "merchandise_not_applicable": "Вариант на продукта не може да бъде закупен.",
+            "bundle_products_not_supported_for_b2b": "Пакетните артикули не могат да се добавят към B2B поръчки за това местоположение.",
+            "gift_card_quantity_mismatch": "Когато посочвате кодове на карти за подаръци, количеството на артикула и броят на кодовете на карти за подаръци трябва да съвпадат.",
+            "gift_card_not_supported": "Картите за подарък не се поддържат в тази каса.",
+            "gift_card_not_unique": "Карта за подарък с код {{code}} се среща повече от веднъж при това плащане. Кодовете се форматират преди сравнение.",
+            "gift_card_used": "Кодът на картата за подарък {{code}} вече е присвоен на карта за подарък. Кодовете се форматират преди сравнение.",
+            "gift_card_invalid": "Кодът на картата за подарък {{code}} е невалиден.",
+            "gift_card_code_changed": "Кодът на картата за подарък {{proposed_code}} беше променен на {{formatted_code}} за да отговаря на правилата за форматиране.",
+            "gift_card_with_attributes_not_supported": "Подаръчните карти с персонализирани атрибути не се поддържат при това плащане.",
+            "gift_card_with_components_not_supported": "Подаръчните карти с компоненти не се поддържат в тази каса.",
+            "selling_plan_mismatch": "Абонаментът е актуализиран.",
+            "selling_plan_not_supported": "Абонаментите не се поддържат.",
+            "selling_plan_not_supported_b2b": "Абонаментите не се поддържат за B2B плащане.",
+            "price_mismatch": "Предишната предложена цена за тази стока беше невалидна и беше актуализирана.",
+            "inventory_not_found": "Няма намерен инвентар за тази стока.",
+            "product_not_published": "Продуктът не е публикуван.",
+            "duplicated_stable_id": "Тази линия за стоки има същия стабилен идентификатор като друга линия.",
+            "minimum_quantity_not_met": "Количеството на някои артикули не отговаря на необходимия минимум.",
+            "maximum_quantity_exceeded": "Количеството на някои артикули надвишава максимално допустимото.",
+            "quantity_increment_not_met": "Количеството на някои артикули не отговаря на лимитите за поръчка.",
+            "quantity_rules_not_met": "Количеството на някои артикули не отговаря на лимитите за поръчка.",
+            "bundle_requires_components": "Този пакет стоки няма компоненти.",
+            "title_too_long": "Заглавието на стоката е твърде дълго.",
+            "title_empty": "Заглавието на стоката е празно."
+          },
+          "buyer_identity": {
+            "business_customer_does_not_match_company": "Фирменият контакт няма достъп до компанията.",
+            "customer_account_required": "Клиентът трябва да влезе, за да продължи.",
+            "contact_info_does_not_match_customer_account": "Посочената информация за клиента трябва да съвпада с влезлия клиентски акаунт.",
+            "phone_number_does_not_match_expected_pattern": "Посоченият телефонен номер не отговаря на очаквания модел.",
+            "email_required": "Изисква се имейл, когато стоката е закупена чрез абонамент.",
+            "email_domain_is_invalid": "Този посочен домейн не може да бъде разрешен.",
+            "missing_contact_method": "Липсва валиден метод за връзка.",
+            "checkout_completion_target_is_missing": "Липсва цел за завършване на плащането.",
+            "invalid_customer_profile": "Предоставен е невалиден клиентски профил.",
+            "customer_profile_access_restricted": "Checkout няма разрешение за достъп до клиентския профил.",
+            "checkout_completion_target_is_invalid_proc": "Невалидна цел за завършване на плащането."
+          },
+          "delivery": {
+            "only_one_delivery_line_allowed": "Количката трябва да има само една линия за доставка.",
+            "wrong_number_of_delivery_lines": "За всяка група стоки трябва да бъде посочена линия за доставка.",
+            "external_delivery_promise_error": "Грешка при извличане на обещание за външна доставка.",
+            "options_instructions_invalid": "Посочените инструкции не съответстват на очаквания модел.",
+            "destination_address_required": "Необходим е адрес на местоназначение, за да продължите.",
+            "pickup_points_unavailable": "Понастоящем няма налични точки за получаване.",
+            "local_pickup_delivery_line_detail_changed": "Текущата местна стратегия за доставка на място трябва да бъде променена, за да продължите.",
+            "local_pickup_no_delivery_strategy_available": "Не е намерена налична местна стратегия за доставка.",
+            "origin_location_id_required": "Идентификационният номер на местоположението на произход се изисква, когато се иска метод за доставка НА ДРЕБНО.",
+            "invalid_origin_location_id": "Не може да се намери местоположение, съответстващо на идентификатора на първоначалното местоположение.",
+            "origin_location_id_not_allowed": "Заявените методи за доставка не поддържат идентификатор на местоположението на произход.",
+            "auto_fulfill_not_allowed": "Тази сесия не е упълномощена да замени поведението на изпълнение.",
+            "auto_fulfill_required": "Изисква се автоматично изпълнение, когато се иска метод за доставка НА ДРЕБНО.",
+            "prefetch_shipping_rates_used": "Предварително избраните цени за доставка никога не трябва да връщат цени.",
+            "fulfillment_constraints_not_satisfied": "Едно или повече ограничения за изпълнение не са изпълнени.",
+            "must_fulfill_from_constraint_not_satisfied": "Ограниченията за изпълнение не са удовлетворени, защото елементите не могат да бъдат изпълнени от изискваните места.",
+            "must_fulfill_from_same_location_constraint_not_satisfied": "Ограниченията за изпълнение не са удовлетворени, защото елементите не могат да бъдат изпълнени от едно и също място.",
+            "delivery_strategy_conditions_not_satisfied": "Стратегиите за доставка са налични за това местоположение, но техните условия не са изпълнени.",
+            "out_of_stock_at_origin_location": "Няма наличност на мястото на произход.",
+            "invalid_signature": "Невалиден подпис за отстъпка."
+          },
+          "discount": {
+            "discounts_not_allowed_for_b2b": "В B2B магазините не се допускат отстъпки.",
+            "custom_discount_not_honoured": "Предоставената персонализирана отстъпка не беше спазена.",
+            "unsupported_expectation": "Предоставената линия за отстъпка съдържаше очакване, което политиката не можеше да тълкува.",
+            "additional_requested_discount_code_discarded": "Заявката за отстъпка с допълнителен код беше отхвърлена.",
+            "allocations_mismatch": "Очакваното разпределение на отстъпката не съответства на действителното разпределение на отстъпката.",
+            "discount_title_too_long": "Заглавието на отстъпката не може да бъде по-дълго от 255 знака."
+          },
+          "tax": {
+            "new_tax_must_be_accepted": "Нов данъчен ред в предложението на продавача трябва да бъде приет, за да продължите.",
+            "unresolvable_tax_terms": "Предложените условия са неразрешими предвид настоящия контекст на преговорите.",
+            "delivery_price_is_abstract": "Свързаната цена за доставка е абстрактна.",
+            "tax_inclusivity_mismatch": "Предоговорете с конкретна стойност totalTaxAndDutyAmount или totalAmountIncludedInTarget.",
+            "tax_exemption_not_supported": "Освобождаването от данъци не се поддържа за текущата сесия на преговори.",
+            "delivery_tax_exemption_not_supported": "Понастоящем не се поддържат освобождавания от данъци за линии за доставка.",
+            "proposed_allocations_required": "Липсва полето „предложени разпределения“.",
+            "merchandise_terms_must_be_defined": "Трябва да се дефинират търговски условия.",
+            "delivery_terms_must_be_defined": "Условията за доставка трябва да бъдат определени.",
+            "merchandise_discount_terms_must_be_defined": "Условията за отстъпка на стоки трябва да бъдат определени.",
+            "delivery_discount_terms_must_be_defined": "Условията за отстъпка за доставка трябва да бъдат определени.",
+            "allocated_required": "Липсва поле „разпределено“.",
+            "value_required": "Липсва полето „стойност“.",
+            "line_splits_not_supported": "полето „стокови редове“ трябва да бъде разделено така, че всяко да има компонент от един ред в предложението на продавача."
+          },
+          "payment": {
+            "manual_payments_not_allowed_for_b2b": "В B2B магазини не се допускат ръчни плащания.",
+            "positive_amount_expected": "Сумата за плащане трябва да е по-голяма от 0.",
+            "total_amount_mismatch": "Общата сума за плащане не съвпада със сумата на плащанията.",
+            "subscription_terms_not_accepted": "Условията за абонамент не се приемат.",
+            "missing_session_id": "Липсва информация за сесията на кредитната карта.",
+            "gateway_not_supported": "Шлюзът за плащане не поддържа съхраняване на метода на плащане.",
+            "credit_card_last_name_required": "„фамилията“ не може да бъде нула.",
+            "credit_card_update_failed": "Неуспешна актуализация на кредитната карта.",
+            "installments_amount_invalid": "Невалидна сума за транзакция на вноски.",
+            "installments_test_mode_not_allowed": "Тестовият режим не е разрешен.",
+            "installments_gift_card_not_allowed": "Вноските не позволяват използването на подаръчни карти.",
+            "installments_unsupported_currency": "Вноските не поддържат тази валута.",
+            "installments_unsupported_shipping": "Вноските не поддържат доставка до този адрес.",
+            "installments_unsupported_billing": "Вноските не поддържат този адрес за фактуриране.",
+            "installments_unsupported_subscriptions": "Разсрочките не поддържат абонаменти.",
+            "installments_ineligible_line_item": "Разсрочките са деактивирани за договорена позиция в тази покупка.",
+            "shop_cash_not_allowed": "Пазарувайте в брой без плащане в магазина.",
+            "shop_cash_unsupported_checkout_source": "Shop Cash не поддържа това плащане.",
+            "shop_cash_gift_card_not_allowed": "Shop Cash не позволява закупуване на подаръчни карти.",
+            "shop_cash_not_enabled": "Shop Cash не е активиран за този магазин.",
+            "shop_cash_unsupported_subscriptions": "Shop Cash не поддържа абонаменти.",
+            "shop_cash_unsupported_shipping": "Shop Cash не поддържа стоки без доставка.",
+            "invalid_address_type": "Предоставеният тип адрес е невалиден за този метод на плащане.",
+            "missing_retail_attributions": "За ръчно въведени плащания с кредитна карта се изискват приписки на дребно.",
+            "unexpected_retail_attributions": "Неочаквано предоставени атрибути на дребно за плащане с кредитна карта.",
+            "invalid_card_source": "Тази сесия няма разрешение да използва този източник на карта.",
+            "wallet_content_missing": "Липсва съдържанието на Wallet.",
+            "payment_instrument_not_found": "Не може да се намери начин на плащане",
+            "unauthorized_capture_method": "Конфигурирането на метода за улавяне на плащане не е разрешено.",
+            "saved_payment_methods_not_allowed": "Запазените методи на плащане не са разрешени.",
+            "saved_payment_methods_not_enabled": "Запазените методи на плащане не са активирани за този магазин.",
+            "saved_payment_methods_cvv_verification_disabled": "Избраният метод на плащане изисква CVV проверка, която не е активирана за този магазин. Изберете друг метод на плащане.",
+            "store_credit_not_enabled": "Кредитът за магазин не е активиран за този магазин.",
+            "store_credit_account_not_found": "Кредитната сметка на магазина не е намерена.",
+            "store_credit_account_mismatch": "Кредитната сметка на магазина не съответства на самоличността на купувача.",
+            "store_credit_mismatched_currency": "Валутата на кредитната сметка на магазина не съвпада с валутата на касата.",
+            "store_credit_insufficient_funds": "В кредитната сметка на магазина няма достатъчно средства.",
+            "store_credit_buying_gift_card": "Не можете да използвате кредит от магазина, за да закупите карта за подарък.",
+            "gift_cards_not_allowed_for_b2b": "Подаръчните карти не са разрешени в B2B магазини.",
+            "method_required": "Трябва да се предложи начин на плащане.",
+            "paypal_express_address_invalid": "PayPal върна невалиден адрес.",
+            "shop_cash_unsupported_currency": "Shop Cash не поддържа тази валута.",
+            "market_manager_blocks_wallet_payments": "Методът на плащане не се поддържа от мениджъра на пазара."
+          },
+          "tip": {
+            "not_accepted_by_shop": "Магазинът не приема бакшиши.",
+            "only_one_tip_line_allowed": "Не се поддържат няколко реда със съвети.",
+            "tips_not_allowed_for_b2b": "В B2B магазините не се допускат бакшиши.",
+            "currency_change_reset": "Съветът е нулиран поради промяна на валутата.",
+            "tips_not_allowed_for_deferred_purchase_options": "Съветите все още не се поддържат за опции за отложена покупка."
+          },
+          "sale_attribution": {
+            "draft_order_not_exist": "Тази чернова на поръчка не съществува в текущия магазин.",
+            "staff_member_not_exist": "Този персонал не съществува в текущия магазин.",
+            "location_not_exist": "Това местоположение не съществува в текущия магазин.",
+            "point_of_sale_device_not_exist": "Това устройство за продажба не съществува в текущия магазин.",
+            "unresolvable_target_merchandise_lines": "Предложените приписвания за продажба са неразрешими предвид текущия контекст на преговорите."
+          },
+          "non_negotiable": {
+            "missing_non_negotiable_terms": "Предложението на вашия купувач трябва да съдържа неподлежащи на договаряне условия.",
+            "invalid_signature": "Подписът за {{target_terms}} е невалиден."
+          },
+          "inventory": {
+            "missing_quantity_value": "Полето за количество липсва в редовете на инвентара на купувача.",
+            "changing_behavior_not_allowed": "Този клиент няма разрешение да променя поведението на инвентара.",
+            "only_one_inventory_behavior_allowed": "Понастоящем е разрешено само едно поведение на инвентара на каса."
+          },
+          "optional_duties": {
+            "optional_duties_not_permitted": "Отказът от мита не е разрешен за тази каса."
+          },
+          "attribution": {
+            "retail_attribution_not_allowed": "Приписването на дребно не е разрешено за тази каса.",
+            "retail_attribution_required": "За това плащане се изисква приписване на дребно."
+          },
+          "captcha": {
+            "metadata_missing": "За това плащане се изисква попълване на captcha.",
+            "metadata_mismatch": "Предоставеният доставчик и тип на captcha не отговарят на очакваните стойности.",
+            "token_missing": "Трябва да се предостави captcha токен, за да завършите това плащане.",
+            "job_enqueue_failed": "Заданието за проверка на captcha не успя да бъде поставено в опашка.",
+            "job_already_queued": "Проверката на Captcha вече е поставена на опашка за този captcha токен.",
+            "token_expired": "Предоставеният captcha токен е изтекъл. Попълнете нов captcha, за да продължите плащането.",
+            "token_invalid": "Предоставеният captcha токен е невалиден. Попълнете нов captcha, за да продължите плащането.",
+            "token_not_valid_for_session": "Предоставената captcha не може да се използва с това плащане."
+          },
+          "fx_reconciliation_override": {
+            "shop_currency_mismatch": "Получената сума трябва да е във валутата на магазина."
+          }
+        },
+        "full_price": "Пълна цена:",
+        "title": "Плащане - {{shopName}}",
+        "full_title": "{{pageTitle}} - {{shopName}} - Плащане",
+        "loading_title": "Плащане - {{shopName}}",
+        "google_map_title": "Гугъл карта",
+        "submit_order_button_label": "Изпратете поръчка",
+        "submit_for_review_button_label": "Изпратете за преглед",
+        "submit_for_review_notice_label": "Плащането няма да бъде дължимо, докато поръчката ви не бъде прегледана"
+      },
+      "order_summary": {
+        "discount_title_stacking": {
+          "other": "Отстъпки",
+          "one": "Отстъпка"
+        },
+        "discount_order_stacking": {
+          "one": "Поръчайте отстъпка",
+          "other": "Поръчайте отстъпки"
+        },
+        "discount_label": "Код за отстъпка",
+        "discount_not_found": "Не може да се намери валидна отстъпка, съответстваща на въведения код",
+        "discount_placeholder": "Код за отстъпка",
+        "discount_code_applied": "Приложен е код за отстъпка",
+        "gift_card_applied": "Картата за подарък е приложена",
+        "enter_shipping_address": "Въведете адрес за доставка",
+        "gift_card_title": "Карта за подарък",
+        "gift_card_label": "Карта за подарък",
+        "gift_card_placeholder": "Карта за подарък",
+        "gift_card_and_discount_title": "Код за отстъпка или карта за подарък",
+        "gift_card_and_discount_label": "Код за отстъпка или карта за подарък",
+        "gift_card_and_discount_placeholder": "Код за отстъпка или карта за подарък",
+        "remove_gift_card_label": "Ясна карта за подарък",
+        "remove_discount_label": "Премахване на отстъпката",
+        "return_restocking_fee_label": "Такса за възстановяване",
+        "return_shipping_fee_label": "Доставка за връщане",
+        "free_shipping_discount_label": "Безплатна доставка",
+        "applied_free_shipping_discount_label": "Приложено",
+        "apply_discount_button_label": "Приложи",
+        "applied_discount_message": "%{amount} от общата цена на поръчката",
+        "discount_has_been_applied": "Отстъпката е приложена",
+        "discount_has_been_removed": "Отстъпката е премахната",
+        "gift_card_has_been_applied": "Картата за подарък е приложена",
+        "gift_card_has_been_removed": "Картата за подарък е премахната",
+        "gift_card_subscriptions_notice": "Подаръчните карти ще се прилагат само за първото ви плащане",
+        "discount_already_applied": "Към тази поръчка е приложена отстъпка. Не можете да добавите друга отстъпка.",
+        "cart_does_not_meet_discount_requirements_notice": "<strong style=\"text-transform:uppercase\">%{code}</strong> кодът за отстъпка не е валиден за артикулите в количката ви",
+        "discount_requires_customer_notice": "Въведете информацията си за доставка, за да приложите кода за отстъпка <strong style=\"text-transform:uppercase\">%{code}</strong>",
+        "customer_does_not_meet_discount_requirements_notice": "Кодът за отстъпка <strong style=\"text-transform:uppercase\">%{code}</strong> не е достъпен за вас в момента",
+        "shipping_information_does_not_meet_discount_requirements_notice": "Кодът за отстъпка <strong style=\"text-transform:uppercase\">%{code}</strong> не е наличен за вашия адрес за доставка",
+        "customer_already_used_once_per_customer_discount_notice": "Кодът за отстъпка <strong style=\"text-transform:uppercase\">%{code}</strong> вече е използван",
+        "subtotal_label": "Междинна сума",
+        "shipping_label": "Доставка",
+        "pickup_label": "Вдигни",
+        "no_pickup_location": "Взимането не е налично за тази поръчка. Изберете друг начин на доставка.",
+        "tip_label": "Бакшиш",
+        "calculating_shipping": "Изчислява се...",
+        "calculating": "Изчислява се...",
+        "shipping_default_value": "Изчислено на следващата стъпка",
+        "shipping_discount_title": "Отстъпка при доставка",
+        "shipping_pending_message": "Все още не е наличен",
+        "shipping_policy_link": "Транспортни разходи",
+        "taxes_label": "Данъци",
+        "estimated_taxes_label": "Приблизителни данъци",
+        "information_estimated_taxes_label": "Данъци (приблизително)",
+        "estimated_taxes_finalization_tooltip_content": "Окончателният данък и общата сума ще бъдат потвърдени по имейл или текстово съобщение, след като направите поръчката си.",
+        "order_total_label": "Обща стойност на поръчката",
+        "total_savings": "Пълни спестявания",
+        "total_label": "Обща сума",
+        "total_outstanding_label": "Сума за плащане",
+        "partial_total_label": "Обща сума",
+        "free_total_label": "Безплатно",
+        "paid_label": "Платено",
+        "payment_due_label": "Да се ​​плати до",
+        "vat_label_html": "Включително %{amount} в данъци",
+        "duties_included_label": "Общо включва данъци и мита. Без допълнителни такси при доставка.",
+        "discount_and_gift_card_savings_notice": "След %{discount_amount} отстъпки и %{gift_card_amount} карти за подарък",
+        "discount_savings_notice": "След %{discount_amount} отстъпки",
+        "gift_card_savings_notice": "След %{gift_card_amount} в карти за подарък",
+        "cost_table_title": "Резюме на разходите",
+        "description_label": "Описание",
+        "price_label": "Цена",
+        "price_per_item": {
+          "accessibility_label": "%{price} за артикул",
+          "label": "%{price}/бр"
+        },
+        "quantity_label": "Количество",
+        "product_change_label": "промяна",
+        "product_image_label": "Изображение на продукта",
+        "scroll_order_summary": "Превъртете за още елементи",
+        "expand_order_summary_short": "Покажи",
+        "collapse_order_summary_short": "Крия",
+        "expand_order_summary": "Показване на резюмето на поръчката",
+        "collapse_order_summary": "Скриване на резюмето на поръчката",
+        "original_price": "Оригинална цена",
+        "sale_price": "Продажна цена",
+        "total_updated_label": "Актуализирана обща цена:",
+        "order_total_updated_label": "Общо актуализирано",
+        "total_already_paid_label": "Платено",
+        "unit_price": {
+          "accessible_separator": "пер"
+        },
+        "gift_card_ending": "Карта за подарък, завършваща на %{last_characters}",
+        "estimated_tax_label": "Приблизителен данък",
+        "multiple_shipping_lines_label": "Обща доставка",
+        "recurring_subtotal_label": "Повтаряща се междинна сума",
+        "recurring_total_label": "Повтаряща се сума",
+        "recurring_total_tooltip": "Не включва доставка, данък, мита или други приложими отстъпки.",
+        "confirmation_number_label": "Потвърждение #%{confirmation_number}",
+        "higher_value_discount_applied": "<strong style=\"text-transform:uppercase\">%{code}</strong> не може да се използва със съществуващите ви отстъпки.",
+        "percent_off_shipping": "%{percent}% отстъпка от доставката",
+        "amount_off_shipping": "%{amount} отстъпка от доставката",
+        "deferred_payment_info": {
+          "title": "Плащането на %{amount_due} се дължи на %{due_at}",
+          "description_html": "За въпроси относно вашата поръчка, %{contact_us}.",
+          "paid_today": "Общо платено днес",
+          "due_on_fulfillment_title": "Плащането на %{amount_due} се дължи при изпълнение",
+          "due_on_receipt_title": "Плащането на %{amount_due} се дължи при получаване"
+        },
+        "payment_terms_totals": {
+          "due_today": "Общо дължимо днес",
+          "due_later": "Общо дължимо %{due_at}",
+          "due_on_fulfillment": "Общо дължимо при изпълнение",
+          "due_on_receipt": "Общо дължимо при получаване",
+          "due_later_checkout_to_draft": "Общо дължимо по-късно",
+          "total_paid": "Общо платено"
+        },
+        "maximum_discount_code_limit_reached": "Достигнахте максималния брой кодове за отстъпка. Премахнете съществуващ код, за да използвате <strong style=\"text-transform:uppercase\">%{code}</strong> .",
+        "discount_code_application_failed": "<strong style=\"text-transform:uppercase\">%{code}</strong> не работи в момента. Свържете се с нас за помощ.",
+        "due_on_fulfillment": "Подлежи на изпълнение",
+        "subscriptions": "Абонаменти",
+        "duties_label": "Задължения",
+        "duties_and_taxes_label": "Мита и данъци",
+        "error_duties_tooltip": "Тази поръчка се изпраща от друга държава, така че може да се начислят мита и данъци при доставката.",
+        "may_be_charged_on_delivery": "Може да се таксува при доставка",
+        "total_updated_label_with_price": "Актуализирана обща цена: %{totalPrice}",
+        "updated_shipping_method": "Актуализиран метод на доставка: %{shipping_method}",
+        "recurring_payments": "Периодични плащания",
+        "recurring_total_multiple_label": "Тази поръчка има периодично таксуване за множество артикули.",
+        "deferred_total_due_date_label": "Общ дължим {{date}}",
+        "full_price": "Пълна цена: %{price}",
+        "custom_discount": "Персонализирана отстъпка",
+        "expand_component_information": {
+          "one": "Показване на %{count} елемент",
+          "other": "Показване на %{count} елемента"
+        },
+        "collapse_component_information": {
+          "one": "Скриване на %{count} елемент",
+          "other": "Скриване на %{count} елемента"
+        },
+        "discount_discovery": {
+          "add_code": "Добавете отстъпка",
+          "merchandise_quantity_label": {
+            "one": "%{count} елемент",
+            "other": "%{count} елемента"
+          }
+        },
+        "alternative_payment_currency_total": "Таксува се като %{amount_due}",
+        "title": "Резюме на поръчката",
+        "group_title_label": "Част от „%{group_title}“",
+        "order_name_label": "Поръчайте %{name}",
+        "shopping_cart_label": "Карта за пазаруване",
+        "discount_title": "Отстъпка"
+      },
+      "payment": {
+        "simulated_checkout": "Предварителен преглед очаквайте скоро",
+        "vaulting_agreement_label": "Запазете моята информация за плащане с %{company} за по-бързо плащане.",
+        "business_customer_vaulting_payment_label": "Запазете тази карта при плащане и упълномощете %{company} да таксува тази карта за бъдещи покупки за това местоположение. Всеки клиент, назначен на това място, ще бъде упълномощен да използва тази карта.",
+        "purchase_options_and_vaulting_agreement_label": "Един или повече артикули във вашата количка са отложени или абонаментни покупки. Продължавайки с плащането си, вие се съгласявате, че вашият метод на плащане автоматично ще бъде таксуван на цената и честотата, посочени на тази страница, докато не приключи или не анулирате. Всички анулирания са предмет на %{cancellation_policy_label}.",
+        "purchase_options_cancellation_policy_label": "политика за анулиране",
+        "use_different_credit_card_label": "Използвайте друга карта",
+        "saved_credit_card": "Вашата запазена кредитна карта",
+        "saved_credit_card_info": "Последните четири цифри",
+        "saved_credit_card_cvv_verification": "За целите на проверката, моля, въведете кода за сигурност на вашата карта.",
+        "saved_credit_card_actions": {
+          "edit": "редактиране",
+          "delete": "Изтрий"
+        },
+        "saved_credit_cards_modal": {
+          "view_all_label": "Вижте всички запазени карти",
+          "done": "Свършен",
+          "cancel": "Отказ"
+        },
+        "add_credit_card_modal": {
+          "title": "Добавете карта",
+          "save": "Запазване",
+          "cancel": "Отказ"
+        },
+        "delete_credit_card_modal": {
+          "title": "Изтриване на картата",
+          "confirmation": "Сигурни ли сте, че искате да изтриете {{brandName}} завършващ на {{lastDigits}} ?",
+          "cancel": "Отказ",
+          "delete": "Изтрий"
+        },
+        "edit_credit_card_modal": {
+          "title": "Редактиране на картата",
+          "done": "Свършен",
+          "cancel": "Отказ",
+          "description": "Можете да промените само адреса за фактуриране на вашата карта.",
+          "fields": {
+            "default": "Е активирана по подразбиране",
+            "card_number": "Номер на карта",
+            "expiry": "Срок на годност",
+            "security_code": "Код за сигурност",
+            "name": "Име на карта",
+            "billing": "Сметка на"
+          }
+        },
+        "expired_cards_info": {
+          "one": "Има %{count} изтекла карта, която можете да видите и редактирате в акаунта си.",
+          "other": "Има %{count} изтекли карти, които можете да видите и редактирате в акаунта си."
+        },
+        "local_payment_method_receiver_notice": "След като направите поръчката си, ще получите данни за плащане. Направете плащането на банкомат или онлайн в рамките на {{dueDays}} дни.",
+        "order_edit_banner_title": "Необходимо е плащане от {{amount_owed}}",
+        "order_edit_banner_subtitle": "Вашата поръчка {{order_number}} бе актуализирана. Прегледайте тези промени, след което платете, за да потвърдите поръчката си.",
+        "order_edit_banner_items_added": {
+          "one": "Добавено",
+          "other": "Добавено %{count}"
+        },
+        "order_edit_banner_items_removed": {
+          "in_full": "Премахнато",
+          "with_quantities": "Премахнати {{delta}} от {{quantity}}"
+        },
+        "order_edit_banner_items_returned": {
+          "in_full": "Върнато {{quantity}}",
+          "with_quantities": "Върнато {{delta}} от {{quantity}}"
+        },
+        "order_edit_banner_items_return_line_item_removed": {
+          "in_full": "Отстранен от връщане",
+          "with_quantities": "Премахнато {{delta}} от връщане"
+        },
+        "order_edit_banner_single_item_added": "Добавено",
+        "order_edit_banner_multiple_items_added": "Добавени {{amount}}",
+        "order_edit_banner_single_item_removed": "Премахнато",
+        "order_edit_banner_multiple_items_removed": "Премахнато {{amount}}",
+        "order_edit_banner_single_item_returned": "Се завърна",
+        "order_edit_banner_multiple_items_returned": "Върнати {{amount}}",
+        "order_edit_banner_single_item_return_line_item_removed": "Премахнато от връщане",
+        "order_edit_banner_multiple_items_return_line_item_removed": "Премахнато е {{amount}} от връщане",
+        "order_edit_banner_updated_order_label": "Актуализиран ред",
+        "gift_card_wrapper": {
+          "heading": "Карта за подарък",
+          "apply_gift_card_label": "Приложете карта за подарък",
+          "apply_another_gift_card_label": "Приложете друга подаръчна карта",
+          "gift_card_label": "Карта за подарък %{identifier}",
+          "payment_tag": "Карта за подарък",
+          "add_label": "Добавете карта за подарък",
+          "manage_label": "Управлявайте подаръчни карти"
+        },
+        "gift_card_store_credit": {
+          "add_label": "Добавете карта за подарък или кредит в магазина",
+          "manage_label": "Управлявайте подаръчни карти или съхранявайте кредит"
+        },
+        "custom_onsite_payment_method_modal": {
+          "title": "Персонализирано потвърждение за плащане на място"
+        },
+        "markets_pro_disclaimer_label": "Щраквайки по-долу и завършвайки поръчката си, вие се съгласявате да закупите вашия артикул(и) от Global-e като регистриран търговец за тази транзакция, на %{markets_pro_terms} и %{privacy_policy} на Global-e. Global-e е международен доставчик на услуги за изпълнение на %{shop_name}",
+        "markets_pro_disclaimer_terms_and_conditions": "Правила и условия",
+        "markets_pro_disclaimer_privacy_policy": "Политика за поверителност",
+        "markets_pro_disclaimer_terms_and_conditions_title": "Правила и условия на регистриран търговец",
+        "markets_pro_disclaimer_privacy_policy_title": "Политика за поверителност на регистриран търговец",
+        "purchase_order_number": {
+          "title": "Номер на пощенска кутия",
+          "label": "Номер на поръчката (по избор)"
+        },
+        "alternative_payment_currency_total_notice": "Забележка: ще бъдете таксувани %{amount_due}.",
+        "waiting_on_taxes_message": "Ако данъците ви не се изчислят в следващите няколко секунди, опреснете страницата.",
+        "waiting_on_taxes_notice": "Изчисляване на данъци",
+        "payment_method": "Начин на плащане",
+        "expired_payment_method": "Избраният метод на плащане е изтекъл",
+        "proposed_gateway_unavailable": "Предложеният шлюз за плащане не е наличен",
+        "pay_in_installments_split_pay_short": "4 плащания на %{amount}",
+        "klarna_label": "Кларна",
+        "multibanco_label": "Мултибанко",
+        "ideal_label": "ИДЕАЛЕН",
+        "afterpay_label": "Доплащане"
+      },
+      "billing": {
+        "billing_address_title": "Сметка на",
+        "same_as_shipping": "същия като адреса за доставка",
+        "add_address": "Използвайте различен адрес",
+        "edit": "редактиране",
+        "delete": "Изтрий",
+        "address_more": "Още действия за този адрес",
+        "address_edit": "Редактиране на адреса",
+        "address_delete": "Изтриване на адреса",
+        "address_confirm": "Сигурни ли сте, че искате да изтриете този адрес от акаунта си?",
+        "address_form": {
+          "add_address": "Добавете адрес",
+          "save": "Запазване",
+          "cancel": "Отказ"
+        }
+      },
+      "company_location": {
+        "location_title": "Местоположение"
+      },
+      "payment_summary": {
+        "gift_card_current_balance_notice": "Текущо салдо %{сума}",
+        "credit_card_expires_on_notice": "Изтича на %{month}/%{year}",
+        "express_payment_gateway_label": "Експрес",
+        "manual_payment_gateway_label": "Наръчник",
+        "billing_address_title": "Адрес на плащане",
+        "free_label": "Безплатно"
+      },
+      "field_errors": {
+        "handle_phone_invalid": "Въведете валиден телефонен номер",
+        "handle_email_invalid": "Въведете валиден имейл",
+        "email_invalid": "Въведете валиден имейл",
+        "email_or_phone_blank": "Въведете имейл или телефонен номер",
+        "email_or_phone_invalid": "Въведете валиден имейл или номер на мобилен телефон",
+        "address_first_name_blank": "Въведете собствено име",
+        "address_first_name_too_long": "Името е твърде дълго (максимумът е 255 знака)",
+        "address_first_name_contains_emojis": "Името не може да съдържа емотикони",
+        "address_first_name_contains_html_tags": "Името не може да съдържа HTML тагове.",
+        "address_first_name_contains_url": "Името не може да съдържа URL",
+        "address_first_name_contains_mathematical_symbols": "Името не може да съдържа математически символи",
+        "address_last_name_blank": "Въведете фамилно име",
+        "address_last_name_too_long": "Фамилното име е твърде дълго (максимумът е 255 знака)",
+        "address_last_name_contains_emojis": "Фамилното име не може да съдържа емотикони",
+        "address_last_name_contains_html_tags": "Фамилията не може да съдържа HTML тагове.",
+        "address_last_name_contains_url": "Фамилията не може да съдържа URL",
+        "address_last_name_contains_mathematical_symbols": "Фамилията не може да съдържа математически знаци",
+        "address_address1_blank": "Въведете адрес",
+        "address_address1_too_long": "Първият адресен ред е твърде дълъг (максимумът е 255 знака)",
+        "address_address1_contains_emojis": "Адрес1 не може да съдържа емотикони",
+        "address_address1_contains_html_tags": "Адрес1 не може да съдържа HTML тагове.",
+        "address_address1_contains_mathematical_symbols": "Първият адресен ред не може да съдържа математически символи",
+        "address_address2_blank": "Въведете апартамент, апартамент и др.",
+        "address_address2_too_long": "Вторият адресен ред е твърде дълъг (максимумът е 255 знака)",
+        "address_address2_contains_emojis": "Address2 не може да съдържа емотикони",
+        "address_address2_contains_html_tags": "Адрес2 не може да съдържа HTML тагове.",
+        "address_address2_contains_mathematical_symbols": "Вторият адресен ред не може да съдържа математически символи",
+        "address_city_blank": "Въведете град",
+        "address_city_too_long": "Градът е твърде дълъг (максимумът е 255 знака)",
+        "address_city_contains_emojis": "Градът не може да съдържа емотикони",
+        "address_city_contains_html_tags": "Градът не може да съдържа HTML тагове.",
+        "address_city_contains_mathematical_symbols": "Градът не може да съдържа математически символи",
+        "address_country_blank": "Изберете държава/регион",
+        "address_country_not_supported": "Ние не изпращаме до тази страна или регион. Въведете нов адрес за доставка и опитайте отново.",
+        "address_province_blank": "Изберете щат/провинция",
+        "address_province_invalid": "Изберете валиден щат/провинция",
+        "address_company_blank": "Въведете име на фирма",
+        "address_company_too_long": "Името на фирмата е твърде дълго (максимумът е 255 знака)",
+        "address_company_contains_emojis": "Компанията не може да съдържа емотикони",
+        "address_company_contains_html_tags": "Компанията не може да съдържа HTML тагове.",
+        "address_company_contains_mathematical_symbols": "Компанията не може да съдържа математически символи",
+        "address_phone_blank": "Въведете валиден телефонен номер",
+        "address_phone_contains_emojis": "Телефонният номер не може да съдържа емотикони",
+        "address_phone_invalid": "Въведете валиден телефонен номер",
+        "address_zip_blank": "Въведете пощенски код",
+        "address_zip_too_long": "Пощенският код е твърде дълъг (максимумът е 255 знака)",
+        "address_zip_not_supported": "Това местоположение не се поддържа.",
+        "address_zip_invalid_for_country": "Въведете валиден пощенски код за %{country}",
+        "address_zip_invalid_for_province": "Въведете валиден пощенски код за %{province}",
+        "address_zip_invalid_for_country_and_province": "Въведете валиден пощенски код за %{province}, %{country}",
+        "address_zip_contains_emojis": "Пощенският код не може да съдържа емотикони",
+        "address_zip_contains_mathematical_symbols": "Пощенският код не може да съдържа математически символи",
+        "address_generic_blank": "задължително поле",
+        "address_generic_invalid": "Невалиден запис",
+        "address_generic_error": "Грешка в полето",
+        "credit_card_name_blank": "Въведете името си точно както е написано на вашата карта",
+        "credit_card_name_invalid": "Въведете името си точно както е написано на вашата карта",
+        "credit_card_number_invalid": "Въведете валиден номер на карта",
+        "credit_card_expiry_invalid": "Въведете валидна дата на изтичане",
+        "credit_card_month_invalid": "Въведете валиден месец на изтичане",
+        "credit_card_year_invalid": "Въведете валидна година на изтичане",
+        "credit_card_start_invalid": "Въведете валидна начална дата на картата",
+        "credit_card_start_month_invalid": "Въведете начален месец на валидна карта",
+        "credit_card_start_year_invalid": "Въведете валидна начална година на картата",
+        "credit_card_number_blank": "Въведете номер на карта",
+        "credit_card_verification_value_blank": "Въведете CVV или кода за сигурност на вашата карта",
+        "delivery_line_detail_changed": "Някои подробности за доставката може да са променени. Проверете начина си на доставка и опитайте отново.",
+        "delivery_zone_not_found": "Посочената зона не е намерена в посочената държава.",
+        "reduction_code_code_not_found": "Въведете валиден код за отстъпка или карта за подарък",
+        "reduction_code_discount_not_found": "Въведете валиден код за отстъпка",
+        "reduction_code_gift_card_code_invalid": "Въведете валидна карта за подарък",
+        "reduction_code_gift_card_unusable": "Не можете да използвате карта за подарък, за да купите друга карта за подарък",
+        "reduction_code_gift_cards_not_supported_with_deferred_purchase_options": "Картите за подарък не се поддържат с опции за отложена покупка.",
+        "shipping_line_phone_blank": "Въведете телефонен номер, за да използвате този метод на доставка",
+        "shipping_line_phone_invalid": "Въведете валиден телефонен номер",
+        "tips_invalid_tip_amount": "Въведете бакшиш, по-малък от %{amount}",
+        "gift_card_already_applied": "Тази подаръчна карта вече е приложена към вашата поръчка",
+        "gift_card_disabled": "Тази подаръчна карта вече не е налична",
+        "gift_card_expired": "Тази карта за подарък е изтекла",
+        "gift_card_depleted": "В тази подаръчна карта няма останали средства",
+        "gift_card_currency_mismatch": "С тази поръчка могат да се използват само карти за подарък в %{checkout_currency}",
+        "gift_cards_not_supported_with_deferred_purchase_options": "Подаръчните карти не се поддържат с опции за отложена покупка.",
+        "gift_card_buying_gift_card": "Не можете да използвате карта за подарък, за да купите друга карта за подарък",
+        "payment_gateway_missing": "Изберете начин на плащане.",
+        "payment_gateway_needs_paid_plan_error": "Този метод на плащане не е наличен в магазина в момента",
+        "payment_gateway_not_in_test_mode": "не е настроен да тества поръчки. Този магазин не може да приема реални поръчки или реални плащания.",
+        "payment_gateway_incompatible_with_multi_currency": "За да завършите това плащане във вашата местна валута, трябва да платите с кредитна карта.",
+        "payment_gateway_unsupported_for_subscriptions": "Този метод на плащане не е наличен за поръчки за абонамент.",
+        "payment_gateway_unsupported_for_deferred_purchase_options": "Този метод на плащане не е наличен за опции за отложена покупка.",
+        "payment_gateway_unsupported_for_country": "Този метод на плащане не е наличен за вашата държава за доставка.",
+        "payment_gateway_unsupported_for_development_store_html": "За да направите тестова поръчка, ще трябва да използвате шлюз за тестови плащания. Научете повече за <a href=\"%{docs_link}\">поръчките за тестване в магазините за разработка</a> .",
+        "payment_gateway_unsupported_for_order_above_maximum_orders_html": "Достигнахте лимита за поръчки в магазина за разработка с този процесор за плащане. За да направите друга поръчка, ще трябва да използвате тестов шлюз за плащане. Научете повече за <a href=\"%{docs_link}\">поръчките за тестване в магазините за разработка</a> .",
+        "purchase_options_agreement_blank": "За да продължите с покупката си, съгласете се с условията за отложена или повтаряща се покупка.",
+        "physical_gift_card_invalid_quantity": "Обредените артикули с физически подаръчни карти трябва да имат количество, което съответства на броя кодове на подаръчни карти.",
+        "physical_gift_card_duplicate_code": "Договорената позиция за физическа карта за подарък съдържа дублиран код.",
+        "physical_gift_card_invalid_code": "Кодът на физическата карта за подарък е невалиден.",
+        "email_blank": "Въведете имейл",
+        "phone_blank": "Въведете телефонен номер",
+        "address_country_invalid": "Изберете държава/регион от списъка",
+        "address_zip_invalid": "Въведете валиден пощенски код",
+        "gift_card_invalid": "Картата за подарък „••••%{last_four_characters}“ вече не е валидна",
+        "vaulting_agreement_blank": "За да продължите, трябва да запазите новата си кредитна карта, защото плащането за тази поръчка ще се извърши на по-късна дата.",
+        "sms_marketing_phone_invalid": "Въведете валиден телефонен номер",
+        "address_suggestion_did_you_mean_html": "Имахте предвид %{html}?"
+      },
+      "processing": {
+        "action_required": "Необходимо е действие"
+      },
+      "failed_payment": {
+        "page_title": "Плащането не можа да бъде обработено",
+        "title": "Плащането не можа да бъде обработено",
+        "payment_not_processed_title": "Вашето плащане не можа да бъде обработено",
+        "payment_not_processed_text": "Не сте таксувани. Върнете се в количката си, за да завършите покупката си.",
+        "return_to_cart_button_label": "Върнете се в количката"
+      },
+      "payment_gateway": {
+        "credit_card_label": "Кредитна карта",
+        "bank_deposit_label": "Банкова сметка",
+        "cash_on_delivery_label": "Наложен платеж (наложен платеж)",
+        "money_order_label": "Паричен превод",
+        "debit_card_label": "Дебитна карта",
+        "deferred_payment_label": "Изберете метод на плащане по-късно",
+        "fixed_payment_label": "Вашето плащане ще бъде дължимо на {{dueDate}} .",
+        "generic_payment_terms": "Вие отговаряте на условията на {{translatedName}} . Вашето плащане ще бъде дължимо на {{dueDate}} .",
+        "login_prompt": {
+          "no_access": {
+            "message": "{{logIn}} към акаунт с достъп до това местоположение, за да добавите или използвате запазени методи на плащане.",
+            "link": "Влизам"
+          }
+        },
+        "direct_payment_terms": "Вие отговаряте на условията на {{translatedName}} . Вашата карта ще бъде таксувана на {{dueDate}} .",
+        "fixed_direct_payment_terms": "Вашата карта ще бъде таксувана на {{dueDate}} .",
+        "order_due_on_fulfillment_choose_later": "Вашето плащане ще бъде дължимо, след като поръчката ви бъде изпълнена.",
+        "order_due_on_fulfillment_payment": "Картата ви ще бъде таксувана, след като поръчката ви бъде изпълнена.",
+        "draft_order_payment_due_later_no_terms": "Вашето плащане ще бъде дължимо, след като поръчката ви бъде потвърдена.",
+        "draft_order_payment_due_later_no_terms_payment_selected": "Вашата карта ще бъде таксувана, след като поръчката ви бъде потвърдена.",
+        "draft_order_payment_due_later_terms": "Ще бъдете при условията на {{translatedName}} след като поръчката ви бъде потвърдена.",
+        "draft_order_payment_due_on_fulfillment": "Вашето плащане ще бъде дължимо, след като поръчката ви бъде потвърдена и изпълнена."
+      },
+      "thank_you": {
+        "title": "Благодарим Ви за покупката!",
+        "confirmation_email_sent_text": "Изпратен е имейл за потвърждение до %{email}",
+        "return_to_store_link_label": "Продължи пазаруването",
+        "print_link_label": "Разпечатайте разписка",
+        "payment_information_title": "Информация за плащане",
+        "shipping_information_title": "Информация за доставка",
+        "page_title": "Благодаря ви, %{display_name}!",
+        "page_title_no_name": "Благодаря ти!",
+        "purchase_order_number_title": "Номер на поръчка #%{purchase_order_number}",
+        "cancelled_page_title": "Поръчката е отменена",
+        "failed_pending_payment_page_title": "Има проблем с плащането ви",
+        "customer_information_title": "Подробности за поръчката",
+        "contact_information_title": "Информация за връзка",
+        "billing_address_title": "Адрес на плащане",
+        "company_location_title": "Местоположение",
+        "shipping_address_title": "Адрес за доставка",
+        "shipping_address_map_title": "Карта на Google, показваща точната точка на адреса за доставка: %{address}",
+        "payment_method_title": "Начин на плащане",
+        "shipping_method_title": "Начин на доставка",
+        "tracking_number": "Номер за проследяване:",
+        "company_tracking_number": "%{company} номер за проследяване:",
+        "estimated_arrival": "Очаквана дата за доставка: ",
+        "estimated_delivery": "Текуща оценка за доставка: ",
+        "re-order": "Поръчайте отново същите артикули",
+        "confirmed": "Потвърдено",
+        "gift_card_confirmation_by_text": "Ако не сте го получили, изпратете го отново или се свържете с нас.",
+        "gift_card_confirmation_by_email": "Ако не сте го получили, изпратете имейла отново или се свържете с нас.",
+        "gift_card_title": "Подаръчни карти",
+        "resend_gift_cards": "Повторно изпращане на карти за подарък",
+        "thank_you_title": "Вашата поръчка е потвърдена",
+        "thank_you_title_payment": "Вашето плащане е потвърдено",
+        "thank_you_title_review": "Вашата поръчка е изпратена за преглед",
+        "thank_you_title_payments_app_pending_default": "Вашето плащане се обработва",
+        "thank_you_title_payments_app_pending_buyer_action_required": "Вашата поръчка е получена",
+        "thank_you_title_payments_app_failed_pending_payment": "Вашето плащане не можа да бъде обработено",
+        "thank_you_confirmed_order_with_email": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_confirmed_order_with_phone": "Скоро ще получите текст за потвърждение с номера на вашата поръчка.",
+        "thank_you_confirmed_order_with_email_and_phone": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_confirmed_order_with_email_payment": "Направихте плащане по поръчката си %{date}.",
+        "thank_you_confirmed_order_with_phone_payment": "Направихте плащане по поръчката си %{date}.",
+        "thank_you_confirmed_order_with_email_and_phone_payment": "Направихте плащане по поръчката си %{date}.",
+        "thank_you_confirmed_order_with_email_pick_up": "Ще получите имейл, когато поръчката ви е готова за получаване.",
+        "thank_you_confirmed_order_with_phone_pick_up": "Ще получите текстово съобщение, когато поръчката ви е готова за получаване.",
+        "thank_you_confirmed_order_with_email_and_phone_pick_up": "Ще получите имейл, когато поръчката ви е готова за получаване.",
+        "thank_you_confirmed_order_with_missing": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_confirmed_order_with_missing_payment": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_confirmed_order_with_missing_pick_up": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_confirmed_order_with_draft": "Ще ви уведомим, ако имаме нужда от повече информация или когато поръчката ви бъде потвърдена.",
+        "thank_you_confirmed_order_with_draft_payment": "Ще ви уведомим, ако имаме нужда от повече информация или когато поръчката ви бъде потвърдена.",
+        "thank_you_confirmed_order_with_draft_pick_up": "Ще ви уведомим, ако имаме нужда от повече информация или когато поръчката ви бъде потвърдена.",
+        "thank_you_payments_app_failed_pending_payment": "Не сте таксувани за вашата поръчка. Върнете се в количката си, за да прегледате поръчката си и да платите отново.",
+        "thank_you_payments_app_failed_pending_payment_payment": "Не сте таксувани за вашата поръчка. Върнете се в количката си, за да прегледате поръчката си и да платите отново.",
+        "thank_you_payments_app_failed_pending_payment_pick_up": "Не сте таксувани за вашата поръчка. Върнете се в количката си, за да прегледате поръчката си и да платите отново.",
+        "thank_you_payments_app_pending_payment_description_default_with_missing": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_default_with_missing_payment": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_default_with_missing_pick_up": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_default_with_email_and_phone": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_email_and_phone_payment": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_email_and_phone_pick_up": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_email": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_email_payment": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_email_pick_up": "Скоро ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_phone": "Скоро ще получите текст за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_phone_payment": "Скоро ще получите текст за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_default_with_phone_pick_up": "Скоро ще получите текст за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_missing": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_missing_payment": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_missing_pick_up": "Свържете се с нас по имейл или телефон, за да получите потвърждение на поръчката.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email_and_phone": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email_and_phone_payment": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email_and_phone_pick_up": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email_payment": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_email_pick_up": "След като завършите плащането си, ще получите имейл за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_phone": "След като завършите плащането си, ще получите текст за потвърждение с номера на вашата поръчка.",
+        "thank_you_payments_app_pending_payment_description_buyer_action_required_with_phone_payment": "След като завършите плащането си, ще получите текст за потвърждение с номера на вашата поръчка.",
+        "cancelled_title": "Вашата поръчка е анулирана",
+        "cancelled_description": "Вашата поръчка беше анулирана на %{date}. Свържете се с нас, ако имате въпроси.",
+        "order_number_label": "Номер на поръчка",
+        "customer_validation_error": "Въведете валиден имейл или номер на поръчка.",
+        "customer_validation_error_phone": "Въведете валиден телефон или номер на поръчка.",
+        "login": "Влизам",
+        "unfulfilled_items_title": "Подготовка за изпращане",
+        "unfulfilled_items_description": "В момента подготвяме тези артикули за изпращане.",
+        "marker": {
+          "current": "Текущо местоположение на пратката",
+          "shipping": "Адрес за доставка"
+        },
+        "pick_up_in_store_marker": {
+          "current": "Текущо местоположение на пратката",
+          "shipping": "Място на вземане"
+        },
+        "fulfillment": {
+          "fulfilled_table_title": "Артикули в тази пратка",
+          "unfulfilled_table_title": "Артикулите се подготвят за изпращане",
+          "product_image_label": "Изображение на продукта",
+          "description_label": "Описание",
+          "quantity_label": "Количество"
+        },
+        "order_updates_description_missing": "Не получавате актуализации за доставка.",
+        "order_updates_subscribe_to_email_notifications": "Получавайте актуализации за доставка по имейл",
+        "order_updates_subscribe_to_email_or_phone_notifications": "Получавайте актуализации за доставка по имейл или текстово съобщение",
+        "order_updates_subscribe_to_phone_notifications": "Получавайте актуализации за доставка чрез текстово съобщение",
+        "order_updates_submit_subscription": "Изпращане",
+        "track_shipment": "Проследяване на пратката",
+        "other_options": "Други възможности",
+        "delivery_information_label": "Информация за доставка:",
+        "gift_card_sent_confirmation": "Изпратени подаръчни карти",
+        "qr_code": {
+          "send_link_to_phone": "Или изпратете линк на телефона си",
+          "title": "Проследяване на вашия телефон"
+        },
+        "shop_qr_with_sms_upsell": {
+          "qr_code": {
+            "title": "Сканирайте с телефона си"
+          },
+          "sms": {
+            "title": "Или изпратете линк на телефона си"
+          }
+        },
+        "view_business_customer_account": "Преглед на акаунта",
+        "breadcrumbs_submitted": "Изпратено",
+        "breadcrumbs_in_review": "В Преглед",
+        "breadcrumbs_confirmed": "Потвърдено",
+        "missing_shipping_address_banner": {
+          "title": "Поръчката няма адрес за доставка",
+          "text_html": "%{contact_us}, за да добавите вашия адрес",
+          "contact_us": "Свържете се с нас"
+        },
+        "first_payment_complete": "Първото плащане е завършено",
+        "in_store_purchase": "Покупка в магазина",
+        "location_title": "Местоположение",
+        "thank_you_ready_for_picked_up": "Вашата поръчка беше взета от %{address}.",
+        "ready_for_delivery": "Готов за доставка",
+        "order_updates_subscribe_to_email_notifications_failed": "Не можем да съхраняваме този имейл за актуализации. Моля, опитайте отново или използвайте друг имейл.",
+        "order_updates_subscribe_to_email_notifications_email_already_exists": "Въведеният от вас имейл вече съществува.",
+        "subscriptions_management": {
+          "title": "Абонамент",
+          "description": "Продължете към вашия акаунт, за да видите и управлявате вашите абонаменти.",
+          "button_label": "Управлявайте абонамента си"
+        },
+        "manage_order_label": "Управлявайте поръчката си",
+        "gift_card_confirmation_by_text_typ": {
+          "one": "След няколко минути ще получите SMS с подаръчната си карта.",
+          "other": "След няколко минути ще получите SMS с вашите карти за подарък."
+        },
+        "gift_card_confirmation_by_email_typ": {
+          "one": "След няколко минути ще получите имейл с вашата карта за подарък.",
+          "other": "След няколко минути ще получите имейл с вашите карти за подарък."
+        },
+        "gift_card_email_title": {
+          "one": "Подаръчната карта беше изпратена по имейл",
+          "other": "Подаръчните карти бяха изпратени по имейл"
+        },
+        "gift_card_text_title": {
+          "one": "Подаръчната карта беше изпратена чрез текстово съобщение",
+          "other": "Подаръчните карти бяха изпратени с текстово съобщение"
+        },
+        "resend_gift_cards_by_email": "Изпратете отново имейла",
+        "resend_gift_cards_by_text": "Повторно изпращане на текстово съобщение",
+        "gift_card_resent_confirmation": {
+          "one": "Картата за подарък бе изпратена повторно.",
+          "other": "Подаръчните карти бяха изпратени повторно."
+        },
+        "gift_card_resend_failure": {
+          "one": "Възникна проблем при повторното изпращане на вашата карта за подарък. Опитайте отново или се свържете с нас.",
+          "other": "Възникна проблем при повторното изпращане на вашите карти за подарък. Опитайте отново или се свържете с нас."
+        }
+      },
+      "vaulted": {
+        "change_button": "промяна"
+      },
+      "review": {
+        "title": "Преглед",
+        "review_title": "Преглед и плащане",
+        "checkout_as_guest": "Плащане като гост",
+        "checkout_a_different_way": "Плащане по различен начин",
+        "blocks": {
+          "contact_method_title": "Контакт",
+          "billing_address_title": "Таксуване",
+          "shipping_address_title": "Изпратете до",
+          "shipping_method_title": "Начин на доставка",
+          "payment_method_title": "Начин на плащане",
+          "change_link_label": "промяна",
+          "change_contact_method_link_label": "Променете информацията за контакт",
+          "change_billing_address_link_label": "Променете адреса за фактуриране",
+          "change_shipping_address_link_label": "Промяна на адреса за доставка",
+          "change_shipping_method_link_label": "Промяна на метода на доставка",
+          "change_payment_method_link_label": "Променете метода на плащане",
+          "pick_up_in_store_shipping_method_html": "Вземете от магазин · %{location_name}",
+          "purchase_order_number_title": "Номер на пощенска кутия",
+          "change_purchase_order_number_label": "Промяна на номер на поръчка",
+          "change_delivery_method_link_label": "Промяна на метода на доставка",
+          "no_address": "(без адрес)",
+          "no_purchase_order_number": "(Без номер на поръчка)",
+          "due_after_order_reviewed_html": "Подлежи след преглед на поръчката",
+          "review_title_free_order": "Прегледайте и завършете поръчката си",
+          "payment_method_saved_company_location": "Запазете картата за това местоположение"
+        },
+        "block_title": "Прегледайте информацията си"
+      },
+      "marketing": {
+        "accept_marketing_checkbox_label": "Пишете ми с новини и оферти",
+        "post_accept_marketing_checkbox_label": "Абонирани сте да получавате имейл новини и оферти",
+        "pending_accept_marketing_checkbox_label": "Проверете имейла си, за да потвърдите абонамента си за новини и оферти",
+        "accept_sms_checkbox_label": "Пишете ми с новини и оферти",
+        "disclaimer": {
+          "privacy_policy": "Политика за поверителност",
+          "terms_of_service": "Условия за ползване"
+        },
+        "sms": {
+          "disclaimer": {
+            "privacy_policy": "Политика за поверителност",
+            "terms_of_service": "Условия за ползване",
+            "description_html": "Като се регистрирате чрез текстово съобщение, вие се съгласявате да получавате повтарящи се автоматизирани маркетингови съобщения, включително напомняния за количката, на предоставения телефонен номер. Съгласието не е условие за покупка. Отговорете СТОП, за да се отпишете. Отговорете HELP за помощ. Честотата на съобщенията варира. Може да се прилагат такси за съобщения и данни. Вижте нашите %{privacy_policy_link} и %{terms_of_service_link}.",
+            "description_transactional_html": "Може да получавате текстови съобщения, свързани с потвърждение на поръчката и актуализации за доставка. Отговорете СТОП, за да се отпишете. Отговорете HELP за помощ. Честотата на съобщенията варира. Може да се прилагат такси за съобщения и данни. Вижте нашите %{privacy_policy_modal_link} и %{terms_of_service_modal_link}."
+          },
+          "mobile_phone_number": "Номер на мобилен телефон",
+          "get_offers_by_text": "Получавайте оферти чрез текст"
+        }
+      },
+      "shipping": {
+        "title": "Доставка",
+        "delivery_title": "Доставка",
+        "shipping_method_title": "Начин на доставка",
+        "shipping_method_one_time_purchase_group_title": "Еднократна покупка",
+        "shipping_method_first_shipment_group_title": {
+          "one": "Първа пратка",
+          "other": "Първи пратки"
+        },
+        "shipping_method_subscription_group_title": "Абонамент",
+        "shipping_method_recurring_shipments_group_title": {
+          "one": "Повтаряща се пратка",
+          "other": "Повтарящи се пратки"
+        },
+        "subscription_shipping": "Абонаментна доставка",
+        "subscription_local_delivery": "Абонаментна доставка на място",
+        "subscription_pickup": "Вземане на абонамент",
+        "waiting_on_rate_notice": "Получаване на налични цени за доставка...",
+        "waiting_on_pickup_location_notice": "Получават се налични места за вземане...",
+        "no_rates_for_cart_or_destination_notice": "Няма налични методи за доставка за вашата количка или адрес",
+        "no_pickup_location_notice": "Поне един от вашите продукти не е наличен за вземане",
+        "no_rates_for_country_notice": "Няма намерени тарифи за доставка за този адрес.",
+        "no_rates_contact_notice": "Свържете се с нас за повече информация",
+        "free_rate_label": "Безплатно",
+        "cheapest_rate_label": "Най-евтино",
+        "please_enter_your_shipping_information_notice": "Моля, въведете вашата информация за доставка.",
+        "estimated_delivery_date": {
+          "one": "%{count} работен ден",
+          "other": "%{count} работни дни"
+        },
+        "estimated_delivery_date_range": "%{minimum} до %{maximum} работни дни",
+        "estimated_delivery_time": "Очаквано време за доставка}",
+        "estimated_delivery_time_range": "Очаквана доставка %{min_time}–%{max_time}",
+        "delivery_today": "Доставка в същия ден %{time}",
+        "delivery_tomorrow": "Доставка на следващия ден %{time}",
+        "two_day_delivery": "2-дневна доставка %{time}",
+        "delivery": "Време за доставка}",
+        "arrives_time": "Пристига %{time}",
+        "arrives_time_range": "Пристига %{min_time}–%{max_time}",
+        "estimated_time": "Очаквано време}",
+        "estimated_time_range": "Очаквано %{min_time}–%{max_time}",
+        "shipping_line_phone_label": "Номер на мобилен телефон (задължително)",
+        "shipping_line_phone": "Вашият куриер може да използва този номер, за да се свърже с вас.",
+        "shipping_line_delivery_phone_label": "Номер на мобилен телефон",
+        "shipping_line_delivery_phone": "Може да се свържем с вас за актуализации относно вашата доставка.",
+        "optional_shipping_line_delivery_instructions_label": "Инструкции за доставка (по избор)",
+        "shipping_line_delivery_instructions": "Въведете необходимата информация като кодове на вратите или инструкции за връщане.",
+        "other_method": {
+          "zero": "Няма други налични методи",
+          "one": "%{count} друг метод, наличен на",
+          "other": "%{count} други налични методи, започвайки от"
+        },
+        "shipping_rate_discounted_amount": "Беше: %{original_amount}. Сега: %{amount}",
+        "local_delivery": "Локална доставка",
+        "subscription_delivery_description": {
+          "prepaid_delivery_frequency": {
+            "one": "за %{count} доставка",
+            "other": "за %{count} доставки"
+          },
+          "subscription_delivery_frequency": {
+            "day": {
+              "one": "всеки ден",
+              "other": "на всеки %{count} дни"
+            },
+            "week": {
+              "one": "всяка седмица",
+              "other": "на всеки %{count} седмици"
+            },
+            "month": {
+              "one": "всеки месец",
+              "other": "на всеки %{count} месеца"
+            },
+            "year": {
+              "one": "всяка година",
+              "other": "на всеки %{count} години"
+            }
+          },
+          "multiple_subscriptions_shipping_price_label": "%{shipping_price} на доставка",
+          "prepaid_shipping_price_label": "%{shipping_price} за доставка x %{delivery_interval_count}",
+          "initial_order_discounted": "Първо цена за доставка %{discounted_shipping_cost}, след това %{frequency_description}",
+          "prepaid_initial_order_discounted": "Първа цена за доставка %{discounted_shipping_price} %{prepaid_delivery_frequency}",
+          "prepaid_initial_order_discounted_with_per_delivery_price": "Първа цена за доставка %{discounted_shipping_price} %{prepaid_delivery_frequency} (%{discounted_cost_per_delivery})",
+          "prepaid_initial_order_discounted_with_renewal": "Първо цена за доставка %{discounted_shipping_price} %{prepaid_delivery_frequency}, след това %{shipping_price} %{billing_cycle}",
+          "prepaid_initial_order_discounted_with_per_delivery_price_and_renewal": "Първо цена за доставка %{discounted_shipping_price} %{prepaid_delivery_frequency} (%{discounted_cost_per_delivery}), след това %{shipping_price} %{billing_cycle}",
+          "shipping_price_included": "Включени",
+          "recurring_order_shipping_price": "последвано от %{recurring_order_shipping_price}",
+          "first_order_shipping_price_included": "Първата поръчка е включена, последвана от %{recurring_order_shipping_price}",
+          "first_order_different_shipping_price": "%{first_order_shipping_price} (%{per_delivery_price} за доставка), последвано от %{recurring_order_shipping_price}",
+          "first_n_order_free": {
+            "one": "Първа поръчка безплатно",
+            "other": "Първите %{count} поръчки са безплатни"
+          },
+          "free_for_first_n_order": {
+            "one": "За първа поръчка",
+            "other": "За първите %{count} поръчки"
+          }
+        },
+        "one_time_purchase_shipping": "Еднократна доставка"
+      },
+      "contact": {
+        "civic_number_warning": "Добавете номер на къща, ако имате такъв",
+        "optional_last_name_label": "Фамилия (по избор)",
+        "different_shipping_address_label": "Изпратете до различен адрес",
+        "different_shipping_address_text": "Използвайте еднократен адрес за тази поръчка",
+        "change_company_location_link_label": "Променете местоположението на компанията",
+        "change_location_link_label": "Променете местоположението",
+        "ship_to_company": "Изпращане до {{companyName}}",
+        "email_label": "електронна поща",
+        "email_placeholder": "електронна поща"
+      },
+      "delivery_options": {
+        "free_total_label": "Безплатно",
+        "ship": "Кораб",
+        "ship_to_address": "Изпращане до адрес",
+        "shipping_address": "Адрес за доставка",
+        "pick_up": "Вдигни",
+        "pick_up_from_store": "Вземете от магазина",
+        "pick_up_locations": "Места за получаване",
+        "pick_up_in_one_hour": "Обикновено е готов за 1 час",
+        "pick_up_in_two_hours": "Обикновено е готов за 2 часа",
+        "pick_up_in_four_hours": "Обикновено е готов за 4 часа",
+        "pick_up_in_twenty_four_hours": "Обикновено е готов за 24 часа",
+        "pick_up_in_two_to_four_days": "Обикновено е готов за 2-4 дни",
+        "pick_up_in_five_or_more_days": "Обикновено готов за 5+ дни",
+        "pick_up_in_zero_to_two_hours": "Готов за вземане след 2 часа",
+        "pick_up_in_two_to_four_hours": "Готов за вземане след 4 часа",
+        "pick_up_immediately": "Готов за вземане сега",
+        "pick_up_next_day": "Готов за вземане на следващия ден",
+        "pickup_point_method_definition": "Изпратете до точката на получаване",
+        "retail_method_definition": "Доставка на дребно",
+        "none_method_definition": "Без доставка",
+        "subscription_pickup_information": "Този метод на доставка ще се прилага за всички артикули в тази поръчка и за всички бъдещи поръчки за този абонамент."
+      },
+      "customer_account": {
+        "not_user_label": "Не сте %{first_name}?",
+        "have_an_account_label": "Има акаунт?",
+        "sign_in_link_label": "Влизам",
+        "sign_out_link_label": "Излез от профила си",
+        "save_my_information_label": "Запазете тази информация за следващия път",
+        "invalid_address": "Избраният адрес е невалиден. %{update_address_link} или изберете друг адрес.",
+        "incomplete_address": "Избраният адрес е непълен. %{update_address_link} или изберете друг адрес.",
+        "rollup_label": "Сметка",
+        "invalid_shipping_method_summary": "Изберете валиден адрес за доставка, за да видите наличните методи за доставка",
+        "saved_address_option_description": {
+          "one": "Имате {{count}} запазен адрес.",
+          "other": "Имате {{count}} запазени адреса."
+        },
+        "saved_address_option_link": "Използвайте записан адрес",
+        "saved_address_modal_title": "Използвайте моя запазен адрес"
+      },
+      "stock": {
+        "page_title": "Проблеми с инвентара",
+        "title": "Изчерпано количество",
+        "items_unavailable_notice": "Някои артикули вече не са налични.",
+        "product_column_header": "Продукти",
+        "quantity_column_header": "Количество",
+        "price_column_header": "Цена",
+        "status_column_header": "Статус",
+        "removed_from_cart_notice": "Премахнато от количката",
+        "sold_out_label": "Продадено",
+        "reduced_label": "Намалена",
+        "reduced_with_quantity_label": "Остават само %{quantity_available}",
+        "remove_from_cart_button_label": "Премахване от количката",
+        "continue_shopping_button_label": "продължи",
+        "go_back_to_cart_button_label": "Върни се в количката ми",
+        "remove": "Премахване",
+        "return_to_store_label": "Връщане в магазина",
+        "continue_cta_label": "Продължете с плащането",
+        "item_label": {
+          "one": "{{count}} елемент",
+          "other": "{{count}} елемента"
+        },
+        "empty_cart_label": "Вашата количка е празна",
+        "quantity_update": {
+          "page_title": "Актуализация на количеството",
+          "title": "Актуализация на количеството",
+          "description": "Наличните количества за тези артикули са променени и се актуализират във вашата количка."
+        },
+        "unpurchasable_product": {
+          "title": "Неподлежащ на закупуване продукт",
+          "header": "Някои артикули бяха премахнати от вашата количка",
+          "message": "Тези артикули не са налични за B2B поръчки.",
+          "status_column_header": "Не е наличен"
+        },
+        "unpurchasable_product_generic": {
+          "title": "Неподлежащ на закупуване продукт",
+          "header": "Някои артикули бяха премахнати от вашата количка",
+          "message": "Тези артикули не са налични.",
+          "status_column_header": "Не е наличен"
+        },
+        "unshippable_product": {
+          "title": "Няма възможност за доставка",
+          "header": {
+            "one": "Няма налична доставка за %{count} артикул",
+            "other": "Няма налична доставка за %{count} артикула"
+          },
+          "message": {
+            "one": "Този артикул ще бъде премахнат от вашата количка, тъй като няма налични методи за доставка за вашия адрес.",
+            "other": "Тези артикули ще бъдат премахнати от вашата количка, тъй като няма налични методи за доставка за вашия адрес."
+          },
+          "status_column_header": "Без доставка"
+        },
+        "price_update": {
+          "title": "Актуализация на цената",
+          "description": "Цените за тези артикули са променени и се актуализират във вашата количка."
+        },
+        "out_of_stock": {
+          "description": "Тези артикули вече не са налични и са премахнати от вашата количка.",
+          "items_unavailable": "Някои артикули вече не са налични и са премахнати от вашата количка."
+        }
+      },
+      "contextual_availability": {
+        "title": {
+          "one": "Неналичен продукт",
+          "other": "Неналични продукти"
+        },
+        "products_not_available": {
+          "one": "Този продукт ще бъде премахнат от вашата количка, защото не е наличен във вашата държава/регион.",
+          "other": "Тези продукти ще бъдат премахнати от вашата количка, защото не са налични във вашата държава/регион."
+        },
+        "all_products_in_cart_unavailable": {
+          "one": "Този продукт не се предлага във вашата страна/регион.",
+          "other": "Тези продукти не се предлагат във вашата страна/регион."
+        },
+        "unavailable_label": "Недостъпен"
+      },
+      "deliverability": {
+        "not_deliverable": {
+          "title": {
+            "one": "Няма налична доставка за %{count} артикул",
+            "other": "Няма налична доставка за %{count} артикула"
+          },
+          "message": {
+            "one": "Този артикул ще бъде премахнат от вашата количка, защото няма налични методи за доставка за вашия адрес.",
+            "other": "Тези артикули ще бъдат премахнати от вашата количка, тъй като няма налични методи за доставка за вашия адрес."
+          },
+          "label": "Без доставка"
+        }
+      }
+    },
+    "errors": {
+      "shop_404": {
+        "heros": {
+          "store_unavailable": "За съжаление този магазин в момента не е наличен.",
+          "store_not_exist": "Този магазин не съществува.",
+          "no_storefront": "Този магазин все още няма уебсайт."
+        },
+        "links": {
+          "explore_other_stores": "Разгледайте други магазини",
+          "start_free_trial": "Започнете безплатен пробен период"
+        },
+        "owner_ctas": {
+          "header": "Вие ли сте собственикът на магазина?",
+          "fix_domain": "Завършете настройването на новия си уеб адрес, отидете на %{domain_settings_link}. Кликнете върху „Свързване на домейн“ и въведете: %{domain}.<br> Ако имате проблеми с влизането в магазина си, опитайте страницата %{forgot_your_store_link}.",
+          "fix_domain_link_text": "настройките на вашия домейн",
+          "forgot_your_store_link_text": "забравих магазина си",
+          "add_storefront": "Можете да настроите уебсайта си, като добавите канала на онлайн магазина във вашия %{admin_link}. Ако имате проблеми с влизането в магазина си, опитайте страницата %{forgot_your_store_link}.",
+          "admin_link_text": "администратор"
+        },
+        "ctas": {
+          "sell_in_person": {
+            "header": "Продавам лично",
+            "caption": "Получете функциите, от които се нуждаете, за да управлявате своя магазин за продажба на дребно, независимо дали започвате, или го увеличавате.",
+            "link_text": "Започнете безплатен пробен период"
+          },
+          "open_a_store": {
+            "header": "Отворете нов магазин Shopify",
+            "caption": "Започнете 3-дневен безплатен пробен период, след което продължете за $1/месец за следващите 3 месеца.",
+            "link_text": "Включи се сега"
+          },
+          "editions": {
+            "header": "Вижте Shopify Editions",
+            "caption": "Със 100+ продуктови актуализации можете да бъдете по-продуктивни, креативни и мощни в търговията, отколкото някога сте си представяли.",
+            "link_text": "Разгледайте най-новите издания"
+          },
+          "store_owner": {
+            "header": "Вие ли сте собственикът на магазина?",
+            "caption": "Имате ли проблеми с влизането в магазина си? Опитайте функцията %{forgot_your_store_link}. Ако искате да активирате отново своя магазин, свържете се с %{shopify_support_link}.",
+            "shopify_support_link_text": "Поддръжка на Shopify"
+          }
+        }
+      }
+    },
+    "notices": {
+      "customer": {
+        "password_reset_error": "Грешка при повторно задаване на парола",
+        "no_account_found": "Няма намерен акаунт с този имейл.",
+        "invalid_credentials": "Неправилен имейл или парола.",
+        "denylisted_reset_password": "Вашият акаунт не може да бъде достъпен, тъй като текущата парола не е защитена. Ще получите имейл, за да актуализирате паролата си.",
+        "signup_disabled": "Създаването на клиентски акаунт е деактивирано."
+      },
+      "address": {
+        "updated": "Адресът е актуализиран успешно.",
+        "error_updating": "Грешка при актуализиране на адреса",
+        "created": "Успешно създаден адрес",
+        "error_creating": "Грешка при създаване на адрес.",
+        "deleted": "Успешно изтрит адрес",
+        "error_deleting": "Грешка при изтриването на адреса."
+      },
+      "line_item": {
+        "item_status": {
+          "add_variant": "Добавено %{delta}",
+          "increment_item": "Добавено %{delta}",
+          "decrement_item": "Премахнато %{delta} от %{total}",
+          "decrement_fulfilled_line_item": "Върнато %{delta} от %{total}",
+          "decrement_return_line_item": "Премахнато %{delta} от връщане"
+        }
+      },
+      "order": {
+        "not_available": "Тази поръчка не е налична",
+        "financial_status": {
+          "authorized": "Упълномощен",
+          "pending": "В очакване",
+          "paid": "Платено",
+          "unpaid": "Неплатени",
+          "voided": "Анулиран",
+          "partially_paid": "Частично платени",
+          "partially_refunded": "Частично възстановени суми",
+          "refunded": "Възстановена сума",
+          "expired": "Просрочен"
+        },
+        "fulfillment_status": {
+          "fulfilled": "Изпълнено",
+          "complete": "Завършено",
+          "partial": "Частичен",
+          "unfulfilled": "Неизпълнени",
+          "restocked": "Презаредени"
+        },
+        "transaction_status": {
+          "success": "Успех",
+          "pending": "В очакване",
+          "failure": "Провал",
+          "error": "Грешка"
+        },
+        "cancel_reason": {
+          "declined": "Плащането е отхвърлено",
+          "inventory": "Артикулите не са налични",
+          "fraud": "Измамна поръчка",
+          "customer": "Клиент промени/анулира поръчка",
+          "staff": "Грешка на персонала",
+          "other": "други"
+        },
+        "cash_on_delivery": "Наложен платеж (наложен платеж)"
+      },
+      "cart": {
+        "only_n_items_available": "Можете да добавите само %{count} %{name} към количката.",
+        "too_many_items_in_cart": "Не можете да добавите повече %{name} към количката.",
+        "less_than_minimum": "Този артикул има минимум %{min}.",
+        "more_than_maximum": "Този елемент има максимум %{max}.",
+        "not_respect_step": "Можете да добавяте този елемент само на стъпки от %{step}.",
+        "all_items_in_cart": "Всички %{count} %{name} са във вашата количка.",
+        "empty_update": "не може да актуализира празна количка",
+        "missing_parameters": "няма валиден идентификатор или параметър на реда",
+        "generic_error": "Грешка в количката",
+        "product_not_available": "Продуктът не е наличен",
+        "too_many_line_items_error": "Вашата количка не може да съдържа повече от %{max} артикула.",
+        "link_expired": "Линкът е изтекъл",
+        "link_no_longer_exists": "Връзката вече не съществува.",
+        "stock_problems_html": "Един или повече артикули вече не са налични. Предоставихме <a href=\"%{link}\">актуализирана количка</a> .",
+        "changed": "Количката сменена",
+        "items_changed": "Един или повече елементи са променени.",
+        "product_sold_out": "Продуктът „%{name}“ вече е разпродаден.",
+        "variant_not_found": "Не може да се намери вариант",
+        "variant_requires_selling_plan": "Вариантът може да бъде закупен само с план за продажба.",
+        "selling_plan_not_available_for_company_locations": "Само еднократна покупка е достъпна за B2B поръчки",
+        "digital_product_not_available_for_company_locations": "Този артикул не може да се добави към B2B поръчка",
+        "selling_plan_not_applicable": "Не може да се приложи план за продажба към вариант",
+        "shipping_address_not_required": "Тази количка не изисква доставка",
+        "shipping_address_invalid": "Възникна проблем при изчисляването на вашите цени за доставка. Продължете към плащането, за да изберете тарифа за доставка, преди да завършите поръчката си.",
+        "bundle_requires_components": "Продуктът от пакета „%{name}“ не може да бъде добавен към количката.",
+        "gift_card_with_components_not_supported": "Пакетният продукт „%{name}“ не може да бъде добавен към количката.",
+        "gift_card_price_must_be_greater_than_zero": "Продуктът от пакета „%{name}“ не може да бъде добавен към количката.",
+        "bundle_products_not_supported_for_b2b_draft": "Пакетните артикули не могат да се добавят към B2B поръчки за това местоположение.",
+        "view_lines_limit_reached": "Редовете трябва да са по-малко от %{limit}",
+        "merchandise_line_transformers": {
+          "run_error": "Възникна грешка във вашата количка."
+        }
+      },
+      "storefront": {
+        "invalid_password": "Паролата е неправилна, моля опитайте отново."
+      },
+      "tags": {
+        "add_articles": "Стеснете търсенето до статии, които също имат етикет %{tag}",
+        "add_products": "Стеснете избора до продукти, съответстващи на маркер %{tag}",
+        "remove_articles": "Разширете търсенето до статии, които не са маркирани %{tag}",
+        "remove_products": "Премахване на маркер %{tag}"
+      }
+    }
+  },
+  "customer_accounts": {
+    "payment_methods": {
+      "payment_delete": {
+        "warning_message_without_replacement": {
+          "with_pending_orders": "Изтриването на този метод на плащане ще го премахне от вашия акаунт и повече няма да бъде наличен за бъдещи покупки. Той все още ще бъде таксуван за всички неуредени салда по съществуващи поръчки.",
+          "with_subscriptions": "Изтриването на този метод на плащане ще засегне предварително оторизираните плащания. Добавете алтернативен метод на плащане, за да продължите да получавате предстоящи поръчки.",
+          "with_pending_orders_and_subscriptions": "Изтриването на този метод на плащане ще засегне предварително оторизираните плащания. Този метод на плащане все още ще бъде таксуван за всички неплатени салда по съществуващи поръчки, но няма да получавате предстоящи поръчки за абонамент. Добавете алтернативен метод на плащане, за да продължите да получавате поръчки за абонамент."
+        },
+        "payment_method_selector_placeholder": "Изберете заместващ метод на плащане (по избор)",
+        "payment_method_selector_no_alternative_payment": "Без метод за подмяна",
+        "replace_method_with_new_method_description": "Вашият {{currentPaymentMethodName}} ще бъде изтрит и заменен с вашия {{newPaymentMethodName}} .",
+        "error_when_deleting": "Извиняваме се, но нещо се обърка и не можахме да изтрием този метод на плащане. Моля, опитайте отново по-късно или опреснете страницата.",
+        "delete_and_replace_button": "Изтриване и замяна",
+        "delete_and_replace_button_accessibility_label": "Изтрийте {{currentPaymentMethodName}} и заменете с {{newPaymentMethodName}} .",
+        "deleted_successfully": "Методът на плащане е изтрит успешно.",
+        "loading_available_payment_methods_accessibility_label": "Зареждат се наличните методи за плащане",
+        "title": "Изтриване на метод на плащане",
+        "description_without_replacement": "Този метод на плащане вече няма да е наличен за бъдещи покупки.",
+        "description_with_replacement": "Изтриването на този метод на плащане ще засегне предварително оторизираните плащания. По желание можете да го замените с друг метод на плащане, за да продължите да получавате предстоящи поръчки.",
+        "warning_message_with_replacement": {
+          "with_pending_orders_and_subscriptions": "Изтриването на този метод на плащане ще засегне предварително оторизираните плащания. Освен ако не изберете алтернативен метод на плащане, този метод на плащане пак ще бъде таксуван за всички неизплатени салда по съществуващи поръчки. Избирането на алтернативен метод на плащане ще ви позволи да получавате предстоящи поръчки за абонамент без прекъсване.",
+          "with_pending_orders": "Изтриването на този метод на плащане ще го премахне от вашия акаунт и повече няма да бъде наличен за бъдещи покупки. Освен ако не изберете алтернативен метод на плащане, той ще бъде таксуван за всички неизплатени салда по съществуващи поръчки.",
+          "with_subscriptions": "Изтриването на този метод на плащане ще засегне предварително оторизираните плащания. Заменете го с алтернативен метод на плащане, за да продължите да получавате предстоящи поръчки."
+        }
+      },
+      "add_payment_method": {
+        "title": "Добавете начин на плащане",
+        "payment_method_added_confirmation": "Добавен е начин на плащане",
+        "billing_address": {
+          "title": "Адрес на плащане",
+          "add_billing_address_button": "Добави нов",
+          "add_billing_address_button_accessibility_label": "Добавете нов адрес за фактуриране",
+          "choose_billing_address_from_list_button": "Изберете от списъка",
+          "choose_billing_address_from_list_button_accessibility_label": "Изберете адрес за фактуриране от списъка",
+          "missing_billing_address_error_message": "Моля, посочете адрес за фактуриране",
+          "default_checkbox": "Задайте като метод на плащане по подразбиране"
+        }
+      },
+      "title": "Начини за плащане",
+      "add_payment_method_button": "Добавете начин на плащане",
+      "add_payment_method_banner": "Добавете метод на плащане за по-бързо плащане или предварително оторизирани услуги",
+      "no_payment_methods_banner": "Няма добавени методи на плащане",
+      "edit_payment_method_button_accessibility_label": "Редактирайте {{paymentMethodName}} завършващ на {{lastDigits}}",
+      "edit_payment_method_brand_button_accessibility_label": "Редактиране на {{paymentMethodName}}",
+      "delete_payment_method_button": "Изтрий",
+      "delete_payment_method_button_accessibility_label": "Изтриване на {{paymentMethodName}}",
+      "back_button": "обратно",
+      "back_button_accessibility_label": "Назад към {{paymentMethodStepTitle}}",
+      "default": "По подразбиране",
+      "generic_card": "карта",
+      "expiration_warning_button_accessibility_label": "Показване на предупреждение за изтичане на {{paymentMethodName}} завършващо на {{lastDigits}}",
+      "expires_soon": "Тази карта изтича скоро",
+      "expired": "Тази карта е изтекла",
+      "card_update_consent": "Този метод на плащане ще бъде запазен за бъдещи покупки.",
+      "digital_wallet_title": "Дигитален портфейл",
+      "credit_or_debit_card_title": "Кредитна или дебитна карта",
+      "google_pay": {
+        "loading": "Google Pay се зарежда",
+        "errors": {
+          "generic": "Имаше проблем с Google Pay. Опитайте отново или използвайте друг метод на плащане.",
+          "missing_billing_address": "Google Pay изисква адрес за фактуриране. Моля, добавете такъв към акаунта си."
+        }
+      },
+      "apple_pay": {
+        "loading": "Зарежда се Apple Pay",
+        "errors": {
+          "generic": "Имаше проблем с Apple Pay. Опитайте отново или използвайте друг метод на плащане.",
+          "not_available": "Apple Pay не се предлага на това устройство.",
+          "missing_billing_address": "Apple Pay изисква адрес за фактуриране. Моля, добавете такъв към акаунта си."
+        }
+      },
+      "payment_details": {
+        "title": "Подробности за начина на плащане",
+        "credit_card_details_accessibility_label": "завършващи на {{lastDigits}}",
+        "billing_title": "Адрес на плащане",
+        "card_info_title": "Информация за картата",
+        "payment_method_expiring_on": "Изтича на {{expiryDate}}",
+        "payment_method_expired_on": "Изтекъл на {{expiryDate}}",
+        "preauthorized_payments": "Предварително оторизирани плащания",
+        "close_payment_modal": "Близо",
+        "close_payment_modal_accessibility_label": "Затворете модала с подробности за начина на плащане",
+        "payment_method_not_found_error": "Не може да се намери начин на плащане",
+        "payment_details_loading": "Зареждат се подробности за начина на плащане",
+        "pre_authorized_payments": "Предварително оторизирани плащания",
+        "total_amount_of_subscription_line_items_left": "и още {{total}}",
+        "total_amount_of_subscription_line_items_left_accessibility_label": "Общо {{totalItems}} елемента, показващи {{totalItemsToDisplay}} елемента.",
+        "next_payment_due": "Следващото дължимо плащане {{dueDateInMonthDayYear}}",
+        "edit_payment_method_button": "редактиране",
+        "edit_payment_method_button_accessibility_label": "Редактирайте метода на плащане, завършващ на {{lastDigits}}",
+        "loading_shop_pay": "Зареждане на Shop Pay",
+        "invalid_payment_method": "Невалиден начин на плащане",
+        "invalid_payment_method_message": "Използвайте нова кредитна карта, за да продължите да получавате предстоящи поръчки.",
+        "replace_payment_method": "Заменете метода на плащане",
+        "checkout_card_banner": "Този метод на плащане може да се използва само за предварително оторизирани плащания. Няма да се появи при плащане, ако сте влезли в този магазин.",
+        "default_checkbox": "Е активирана по подразбиране",
+        "default_checkbox_accessibility_label": "Задайте този метод на плащане като стандартен"
+      },
+      "edit_payment_method": {
+        "title": "Редактиране на начина на плащане",
+        "save_payment_method_button": "Запазване",
+        "cancel_edit_payment_method_button": "Отказ",
+        "payment_method_updated_toast": "Методът на плащане е актуализиран",
+        "billing_address": "Адрес на плащане",
+        "billing_address_add_new": "Добави нов",
+        "billing_address_choose_from_list": "Изберете от списъка",
+        "future_purchases_notice": "Този метод на плащане ще бъде запазен за бъдещи покупки.",
+        "generic_error": "Имаше проблем с актуализирането. Моля, опитайте отново."
+      },
+      "card_fields": {
+        "card_number_label": "Номер на карта",
+        "card_number_placeholder": "Номер на карта",
+        "name_on_card_label": "Име на карта",
+        "name_on_card_placeholder": "Име на карта",
+        "card_expiry_label": "Срок на годност (MM / YY)",
+        "card_expiry_placeholder": "Срок на годност (MM / YY)",
+        "card_verification_value_label": "Код за сигурност",
+        "card_verification_value_placeholder": "Код за сигурност",
+        "card_start_label": "Дата на издаване (ММ / ГГ)",
+        "card_start_placeholder": "Дата на издаване (ММ / ГГ)",
+        "tooltip": {
+          "tooltip_accessibility_label": "Повече информация",
+          "card_verification_value_explanation_amex": "4-цифрен код за сигурност отпред на вашата карта",
+          "card_verification_value_explanation_other": "3-цифрен код за сигурност на гърба на вашата карта",
+          "card_verification_value_explanation": "3-цифрен код за сигурност, който обикновено се намира на гърба на вашата карта. Картите American Express имат 4-цифрен код, разположен отпред.",
+          "card_security_notice": "Всички транзакции са защитени и криптирани."
+        },
+        "field_errors": {
+          "credit_card_name_invalid": "Въведете името си точно както е написано на вашата карта",
+          "credit_card_number_invalid": "Въведете валиден номер на карта",
+          "credit_card_expiry_invalid": "Въведете валидна дата на изтичане на картата",
+          "credit_card_verification_value_blank": "Въведете CVV или кода за сигурност на вашата карта"
+        }
+      }
+    },
+    "payment_method_brands": {
+      "visa": "Виза",
+      "discover": "Открийте",
+      "dinersclub": "Дайнърс клуб",
+      "elo": "Ело",
+      "maestro": "Маестро",
+      "dankort": "Данкорт",
+      "hipercard": "Хиперкарта",
+      "laser": "Лазер",
+      "shoppay": "Пазарувайте, плащайте"
+    },
+    "shop_policies": {
+      "legal_notice": "Правна информация",
+      "privacy_policy": "Политика за поверителност",
+      "refund_policy": "Политика за възстановяване на средства",
+      "shipping_policy": "Политика за доставка",
+      "subscription_policy": "Абонаментна политика",
+      "terms_of_sale": "Условия за продажба",
+      "terms_of_service": "Условия за ползване"
+    },
+    "ui_components": {
+      "closeNotification": "Близо",
+      "expandNotification": "Виж повече",
+      "closeModal": "Близо",
+      "submit": "Изпращане",
+      "processing": "Обработва се...",
+      "increase": "Увеличете {{type}}",
+      "decrease": "Намаляване на {{type}}",
+      "minimumReached": "Достигнат е минимум от {{value}}",
+      "maximumReached": "Достигнат е максимум от {{value}}",
+      "january": "януари",
+      "february": "февруари",
+      "march": "Март",
+      "april": "април",
+      "may": "Може",
+      "june": "юни",
+      "july": "Юли",
+      "august": "Август",
+      "september": "Септември",
+      "october": "октомври",
+      "november": "ноември",
+      "december": "декември",
+      "monday": "понеделник",
+      "tuesday": "вторник",
+      "wednesday": "сряда",
+      "thursday": "четвъртък",
+      "friday": "петък",
+      "saturday": "Събота",
+      "sunday": "неделя",
+      "mondayAbbreviation": "мо",
+      "tuesdayAbbreviation": "вт",
+      "wednesdayAbbreviation": "Ние",
+      "fridayAbbreviation": "о",
+      "sundayAbbreviation": "Су",
+      "showNextMonth": "Показване на следващия месец, {{month}} {{year}}",
+      "showPreviousMonth": "Показване на предишния месец, {{month}} {{year}}",
+      "rangeStart": "Начало на диапазона",
+      "inRange": "В обхват",
+      "rangeEnd": "Край на диапазона",
+      "autocompleteOptionsAvailable": {
+        "one": "Наличен {{count}} артикул",
+        "other": "Налични {{count}} артикула"
+      },
+      "removeItem": "Премахване на {{label}}",
+      "removeTag": "Премахване на етикет",
+      "month": {
+        "one": "месец",
+        "other": "месеца"
+      }
+    },
+    "profile_preview_bar": {
+      "customize_button": "Персонализиране",
+      "hide_bar": "Скриване на лентата",
+      "navigate_to_admin": "Отидете до администратор",
+      "close_preview": "Затваряне на преглед",
+      "previewing": "Вие преглеждате:",
+      "saved_at": "Запазено {{date}} в {{time}}",
+      "viewing": "Вие разглеждате:",
+      "not_available": "Данните за профила не са налични",
+      "actions_button": "Действия"
+    },
+    "settings": {
+      "title": "Настройки"
+    },
+    "order_details": {
+      "fees": {
+        "return_shipping_fee": "Доставка за връщане"
+      },
+      "shipment_timeline": {
+        "expand_events_label": "Покажи детайли",
+        "expand_events_accessibility_label": "Показване на подробности за пратката на поръчката",
+        "hide_events_label": "Скриване на подробности",
+        "hide_events_accessibility_label": "Скриване на подробностите за пратката на поръчката"
+      },
+      "addresses_section_title": "Таксуване и доставка",
+      "order_details": "Подробности за поръчката",
+      "order_details_skeleton_accessibility_label": "Влезте, за да видите всички подробности за поръчката.",
+      "billing_address": "Адрес на плащане",
+      "card_ending_with": "завършващ на {{lastDigits}}",
+      "contact": "Контакт",
+      "contact_information": "Информация за връзка",
+      "company": "Компания",
+      "fully_refunded_label": "ВЪЗСТАНОВЕНО"
+    },
+    "addresses": {
+      "add_button": "Добавете адрес",
+      "add_button_text": "Добавете",
+      "add_button_accessibility_label": "Добавете адрес",
+      "back_button": "обратно",
+      "back_button_accessibility_label": "Назад към редактиране на адрес {{address}}",
+      "add_address_banner": "Добавете адреси, които да използвате при плащане",
+      "no_addresses_banner": "Няма добавени адреси",
+      "address_deleted_notification": "Адресът е изтрит",
+      "cancel_adding_address_accessibility_label": "Отказ от добавянето на адрес",
+      "cancel_deletion_button": "Отказ",
+      "cancel_deletion_button_accessibility_label": "Отказ от изтриването на {{address}}",
+      "default_address": {
+        "title": "Адрес по подразбиране",
+        "title_accessibility_label": "Адрес по подразбиране: {{address}}"
+      },
+      "delete_button": "Изтрий",
+      "delete_button_accessibility_label": "Изтриване на {{address}}",
+      "delete_confirmation_button": "Изтриване на адреса",
+      "delete_confirmation_button_accessibility_label": "Изтриване на {{address}}",
+      "delete_confirmation_message": "Изтриване на адреса? Съществуващите поръчки не са засегнати.",
+      "delete_confirmation_title": "Изтриване на адреса?",
+      "delete_confirmation_description": "Съществуващите поръчки не са засегнати.",
+      "edit_button": "редактиране",
+      "edit_button_accessibility_label": "Редактиране на {{address}}",
+      "edit_section_accessibility_label": "Редактиране на {{address}}",
+      "edit_modal_title": {
+        "default": "Редактиране на адреса",
+        "billing": "Редактиране на адреса за фактуриране",
+        "shipping": "Редактиране на адреса за доставка"
+      },
+      "loading_accessibility_message": "Адресът се зарежда",
+      "loading_addresses_accessibility_message": "Зареждане на адреси",
+      "loading_billing_accessibility_message": "Адресът за фактуриране се зарежда",
+      "loading_finished_accessibility_message": "Зареди се нова страница с адреси",
+      "loading_shipping_accessibility_message": "Адресът за доставка се зарежда",
+      "pagination": {
+        "load_more": "Зареди още",
+        "load_more_accessibility_label": "Зареди още адреси"
+      },
+      "save_new_address_accessibility_label": "Запазете адреса",
+      "title": "Адреси",
+      "billing_address_dropdown_placeholder": "Адрес на плащане"
+    },
+    "address_form": {
+      "attention": "внимание",
+      "attention_company": "Компания/внимание",
+      "attention_help_text": "Името на човек или отдел",
+      "auto_complete_close_accessibility_label": "Затворете предложенията",
+      "auto_complete_title": "Предложения",
+      "billing_address": "Използвайте като адрес за фактуриране",
+      "cancel": "Отказ",
+      "cancel_accessibility_label": "Отказ от редактиране на адрес {{address}}",
+      "creation_success_notification": "Адресът е добавен",
+      "default_address": "Това е адресът ми по подразбиране",
+      "default_address_creation_success_notification": "Добавен е адрес по подразбиране",
+      "default_address_update_success_notification": "Адресът по подразбиране е актуализиран",
+      "loading_add_form_accessibility_message": "Зарежда се нов формуляр за адрес",
+      "loading_edit_form_accessibility_message": "Зарежда се формуляр за редактиране на адрес",
+      "loading_form_accessibility_message": "Формата за адрес се зарежда",
+      "loading_finished_accessibility_message": "Формулярът за адрес се зареди",
+      "save": "Запазване",
+      "save_accessibility_label": "Запази адрес {{address}}",
+      "section_title_accessibility_label": "Добавете адрес",
+      "update_success_notification": "Адресът е актуализиран"
+    },
+    "B2B": {
+      "account_information": {
+        "company_card_name_label": "Име на компанията",
+        "company_card_section_accessibility_label": "Компания"
+      },
+      "locations": {
+        "contact_email": "електронна поща",
+        "contact_list_title": "хора",
+        "contact_name": "Име",
+        "contact_permissions": "Разрешения",
+        "contact_phone_number": "Телефонен номер",
+        "location_picker_label": "Име на местоположението",
+        "location_picker_accessibility_label": "Име на местоположение: {{locationName}}",
+        "net_payment_terms_description": "{{name}} : дължими плащания в рамките на {{numberOfDays}} дни",
+        "own_role_contact_name": "Вие",
+        "pagination": {
+          "load_more": "Зареди още",
+          "load_more_accessibility_label": "Заредете още местоположения"
+        },
+        "payment_details_title": "Подробности на плащане",
+        "payment_terms": "Условия за плащане",
+        "permissions_label": "Вашите разрешения",
+        "permissions_title": "Разрешения",
+        "section_title": "Местоположение",
+        "shipping_address_required": "Добавете адрес за доставка към това местоположение, за да започнете да правите поръчки.",
+        "staff_and_permissions_title": "Персонал и разрешения",
+        "tax_details_title": "Данъчни данни",
+        "tax_id": "Данъчен номер",
+        "tax_exemptions": "Освобождаване от данъци",
+        "multiple_tax_exemptions": "Още {{taxExemptionsCount}}",
+        "multiple_tax_exemptions_and": "и",
+        "tax_exemptions_modal_close": "Близо",
+        "taxes_none": "Нито един",
+        "tax_exemptions_modal_button_accessibility_label": "Вижте всички освобождавания от данъци"
+      },
+      "location_selection": {
+        "continue_to_store": "Продължете да съхранявате",
+        "description": "Ако вече имате артикули в количката си, промяната на местоположенията може да повлияе на цените и количествата на количката.",
+        "list_accessibility_label": "Списък с местоположения",
+        "list_item_without_address_accessibility_label": "{{name}} : Няма адрес",
+        "list_loading_accessibility_message": "Зарежда се списък с местоположения",
+        "list_loading_address_accessibility_message": "Зарежда се адрес за {{locationName}}",
+        "list_loading_finished_accessibility_message": "Списъкът с местоположения е зареден",
+        "loading_store_accessibility_message": "Отивам в магазина",
+        "no_location_title": "Само лични поръчки",
+        "no_location_description": "Вече нямате разрешение да правите поръчки за {{company}} . Все още можете да правите лични поръчки.",
+        "no_locations_found": "Няма намерени местоположения",
+        "search": "Търсете местоположение",
+        "search_location_title": "Изберете местоположение",
+        "selection_cancel_button": "Отказ"
+      }
+    },
+    "errors": {
+      "load_orders_error": {
+        "retry_button": "Опитайте отново"
+      },
+      "load_paypal_error": {
+        "description": "Има проблем при зареждането на PayPal. Моля, опитайте отново."
+      },
+      "logout_everywhere": {
+        "description": "Нещо се обърка по време на излизане. Моля, опитайте отново."
+      },
+      "no_access": {
+        "back_to_authentication_link": "Влезте в друг акаунт",
+        "description": "Не сте регистриран като B2B клиент на {{shopName}}",
+        "title": "Няма достъп"
+      },
+      "no_access_to_locations": {
+        "description": "Нямате достъп до никакви местоположения"
+      },
+      "not_found": {
+        "description": "Проверете URL адреса или опитайте отново след няколко минути.",
+        "title": "Има проблем при зареждането на тази страница"
+      },
+      "order_not_found": {
+        "description": "Тази поръчка не съществува или нямате разрешение да я видите.",
+        "title": "Поръчката не е намерена"
+      },
+      "profile_update_error": {
+        "description": "Възникна проблем при актуализирането на вашия профил. Опитайте да обновите тази страница или проверете връзката си с интернет."
+      },
+      "retry_action_label": "Опитайте отново",
+      "load_extension_error": {
+        "title": "Грешка",
+        "description": "Опреснете тази страница или опитайте отново след няколко минути.",
+        "refresh_button": "Опресняване на страницата"
+      }
+    },
+    "orders": {
+      "order_status": {
+        "attempted_delivery_description": "Опитът за доставка беше неуспешен.",
+        "attempted_to_deliver_label": "Опит за доставка",
+        "confirmed_description": "Получихме вашата поръчка.",
+        "on_its_way_description": "Тази пратка е на път.",
+        "out_for_delivery_description": "Тази пратка е готова за доставка.",
+        "preparing_for_shipping_label": "Подготовка за изпращане",
+        "preparing_for_shipping_description": "Тези артикули се подготвят за изпращане.",
+        "ready_for_pickup_label": "Готов за прибиране",
+        "ready_for_pickup_description": "Тези артикули са готови за получаване. Моля, донесете потвърждение на поръчката си, когато я вземете.",
+        "ready_for_pickup_location": "Вашата поръчка е готова за получаване на място",
+        "picked_up_label": "Вдигнати",
+        "picked_up_description": "Тези артикули са взети.",
+        "canceled_description": "Вашата поръчка беше анулирана на {{date}} .",
+        "canceled_label": "Отменен",
+        "canceled_title": "Вашата поръчка е анулирана",
+        "come_back": "Върнете се на тази страница за актуализации относно състоянието на вашата пратка.",
+        "company_tracking_number": "Номер за проследяване на {{company}} :",
+        "confirmed_label": "Потвърдено",
+        "confirmed_title": "Вашата поръчка е потвърдена",
+        "confirmed_description_pickup": "Ще получите имейл, когато поръчката ви е готова за получаване.",
+        "confirmed_description_digital": "Ще получите имейл, когато поръчката ви е готова.",
+        "confirmed_description_gift_card_text": "Ще получите SMS, когато поръчката ви е готова.",
+        "delivered_description": "Тази пратка е доставена.",
+        "complete_label": "Завършено",
+        "delivered_label": "Доставено",
+        "delivered_title": "Вашата пратка е доставена",
+        "delivered_description_digital": "Вашата поръчка е завършена.",
+        "delivered_description_gift_card": {
+          "one": "Подаръчната карта беше изпратена по имейл.",
+          "other": "Подаръчните карти бяха изпратени по имейл."
+        },
+        "delivered_description_gift_card_text": {
+          "one": "Подаръчната карта беше изпратена чрез SMS.",
+          "other": "Подаръчните карти бяха изпратени чрез SMS."
+        },
+        "gift_card_label": {
+          "one": "Карта за подарък",
+          "other": "Подаръчни карти"
+        },
+        "gift_card_resend": {
+          "one": "Изпратете отново имейла",
+          "other": "Повторно изпращане на имейли"
+        },
+        "gift_card_resend_text": {
+          "one": "Повторно изпращане на текст",
+          "other": "Повторно изпращане на текстови съобщения"
+        },
+        "gift_resend_success": {
+          "one": "Картата за подарък е изпратена повторно",
+          "other": "Подаръчните карти са повторно изпратени"
+        },
+        "gift_resend_failure": {
+          "one": "Възникна проблем при повторното изпращане на вашата карта за подарък. Опитайте отново или се свържете с нас.",
+          "other": "Възникна проблем при повторното изпращане на вашите карти за подарък. Опитайте отново или се свържете с нас."
+        },
+        "gift_card_resend_description": {
+          "one": "Ако не е получено, изпратете отново имейла или",
+          "other": "Ако не са получени, изпратете имейлите отново или"
+        },
+        "gift_card_resend_description_text": {
+          "one": "Ако не е получено, изпратете отново текста или",
+          "other": "Ако не са получени, изпратете отново текстовете или"
+        },
+        "confirmed_gift_card_additional_description": {
+          "one": "Подаръчната карта ще бъде изпратена в отделен имейл.",
+          "other": "Всяка подаръчна карта ще бъде изпратена в отделен имейл."
+        },
+        "confirmed_gift_card_additional_description_text": {
+          "one": "Подаръчната карта ще бъде изпратена в отделен текст.",
+          "other": "Всяка подаръчна карта ще бъде изпратена в отделен текст."
+        },
+        "status_timestamp": "Актуализирано {{date}}",
+        "estimated_delivery": "Очаквана {{date}}",
+        "delivered": "Пристигна {{date}}",
+        "buy_with_prime_logo_accessibility_label": "Купете Amazon с логото на Prime",
+        "in_review_description": "Ще ви уведомим, ако имаме нужда от повече информация или когато поръчката ви бъде потвърдена.",
+        "in_review_label": "В Преглед",
+        "in_review_title": "Вашата поръчка се преглежда",
+        "last_updated": "Последна актуализация {{date}}",
+        "multiple_shipments_label": "Множество пратки",
+        "multiple_statuses_label": "Множество състояния на поръчка",
+        "no_tracking_number": "Няма номер за проследяване на тази пратка.",
+        "on_its_way_label": "На път",
+        "on_its_way_title": "Вашата пратка е на път",
+        "out_for_delivery_label": "За доставка",
+        "out_for_delivery_title": "Вашата пратка е готова за доставка",
+        "resume_tracking": "Възобновете проследяването",
+        "submitted_label": "Изпратено",
+        "submitted_description": "Прегледайте данните за поръчката и плащането.",
+        "there_was_a_problem_label": "Имаше проблем",
+        "track_shipment": "Проследяване на пратката",
+        "request_return": "Поискайте връщане",
+        "view_order_for_details": "Вижте поръчката за подробности",
+        "amazon_buy_with_prime": {
+          "order_tracking_link": {
+            "text": "Управлявайте с Amazon",
+            "new_window_disclaimer": "(отваря нов прозорец)"
+          }
+        }
+      },
+      "status_mark_as_delivered": "Маркирайте като доставено",
+      "status_title": "Статус на поръчката",
+      "buy_again": "Купете отново",
+      "buy_again_accessibility_label": "Купете отново за поръчка {{orderId}}",
+      "manage": "Управлявайте",
+      "manage_accessiblity_label": "Управление на поръчка {{orderId}}",
+      "group_title_label": "Част от: {{groupTitle}}",
+      "havent_received_your_delivery": "Не сте получили доставката си?",
+      "didnt_pick_up_order": "Не сте взели поръчката си?",
+      "if_you_didnt_receive_this": "Ако не сте получили това,",
+      "if_not_received": {
+        "one": "Ако не е получено,",
+        "other": "Ако не са получени,"
+      },
+      "let_us_know": "Информирай ни",
+      "contact_us": "свържете се с нас.",
+      "order_list": {
+        "plus_more": "+ {{numberOfAdditionalProducts}}"
+      }
+    }
+  },
+  "collections": {
+    "toolbar": {
+      "show_filter": "Филтър",
+      "view_layout": "Преглед",
+      "view_list": "списък",
+      "grid_2cloumns": "2 колони",
+      "grid_3cloumns": "3 колони",
+      "grid_4cloumns": "4 колони",
+      "grid_5cloumns": "5 колони"
+    },
+    "sorting": {
+      "title": "Сортирай по",
+      "featured": "Представено",
+      "best_selling": "Най-продаван",
+      "az": "Име Възходящо",
+      "za": "Име Низходящо",
+      "price_ascending": "Възходяща цена",
+      "price_descending": "Низходяща цена",
+      "date_ascending": "Дата възходящ",
+      "date_descending": "Низходяща дата"
+    },
+    "paginate": {
+      "load_more": "Зареди още"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Име",
+      "email": "електронна поща",
+      "phone": "Телефонен номер",
+      "message": "Съобщение",
+      "send": "Изпратете сега",
+      "post_success": "Благодаря, че се свързахте с нас. Ще се свържем с вас възможно най-скоро.",
+      "save_infor_message": "Запазете моето име, имейл и уебсайт в този браузър за следващия път, когато коментирам."
+    },
+    "ask-form": {
+      "heading": "Задай въпрос",
+      "name": "Твоето име",
+      "email": "Твоят имейл",
+      "phone": "Вашият телефонен номер",
+      "message": "Твоето съобщение",
+      "required-fields": "Задължителни полета",
+      "send": "Изпратете сега",
+      "post_success": "Благодаря че попита. Ще се свържем с вас възможно най-скоро."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Моята сметка",
+      "page_title": "Сметка",
+      "dashboard": "Табло",
+      "addresses": "Адреси",
+      "wishlist": "Списък с желания",
+      "log_out": "Излез от профила си",
+      "details": "детайли за акаунта",
+      "name": "Име",
+      "email": "електронна поща",
+      "view_addresses": "Преглед на адреси",
+      "return": "Върнете се към подробности за акаунта"
+    },
+    "activate_account": {
+      "title": "Активирайте акаунта",
+      "subtext": "Създайте парола, за да активирате акаунта си.",
+      "password": "Парола",
+      "password_confirm": "потвърди парола",
+      "submit": "Активирайте акаунта",
+      "cancel": "Отказ на покана"
+    },
+    "addresses": {
+      "title": "Вашите адреси",
+      "your_addresses": "Вашите адреси",
+      "default": "Адрес по подразбиране",
+      "add_new": "Добавете нов адрес",
+      "edit_address": "Редактиране на адреса",
+      "name": "Име",
+      "first_name": "Първо име",
+      "last_name": "Фамилия",
+      "company": "Компания",
+      "address1": "Адрес",
+      "address2": "Апартамент, апартамент и др.",
+      "city": "град",
+      "country": "Държава",
+      "province": "Провинция",
+      "zip": "Пощенски код",
+      "phone": "Телефон",
+      "set_default": "Задайте като адрес по подразбиране",
+      "add": "Добавяне на адрес",
+      "update": "Актуализиране на адреса",
+      "cancel": "Отказ",
+      "edit": "редактиране",
+      "delete": "Изтрий",
+      "delete_confirm": "Сигурни ли сте, че искате да изтриете този адрес?"
+    },
+    "login": {
+      "title": "Влизам",
+      "email": "електронна поща",
+      "password": "Парола",
+      "forgot_password": "Забравена парола?",
+      "sign_in": "Впиши се",
+      "sign_out": "Отписване",
+      "new_customer": "Нов клиент",
+      "register": "Регистрирам",
+      "cancel": "Връщане към магазина",
+      "guest_title": "Продължете като гост",
+      "guest_continue": "продължи"
+    },
+    "orders": {
+      "title": "История на поръчките",
+      "order_number": "Поръчка",
+      "date": "Дата",
+      "payment_status": "Статус на плащането",
+      "fulfillment_status": "Статус на изпълнение",
+      "total": "Обща сума",
+      "make_your_first_order": "Направете първата си поръчка.",
+      "none": "Все още не сте направили никакви поръчки."
+    },
+    "order": {
+      "title": "Поръчай {{ name }}",
+      "date": "Поставено на {{ date }}",
+      "cancelled": "Поръчката е анулирана на {{ date }}",
+      "cancelled_reason": "Причина: {{ reason }}",
+      "billing_address": "адрес на плащане",
+      "fulfilled_at_html": "Изпълнено {{ date }}",
+      "payment_status": "Статус на плащането",
+      "shipping_address": "Адрес за доставка",
+      "fulfillment_status": "Статус на изпълнение",
+      "quantity": "Количество"
+    },
+    "recover_password": {
+      "email": "електронна поща"
+    },
+    "reset_password": {
+      "password": "Парола"
+    },
+    "register": {
+      "email": "електронна поща",
+      "password": "Парола"
+    }
+  },
+  "homepage": {
+    "onboarding": {
+      "blog_readmore": "Прочетете още"
+    }
+  },
+  "products": {
+    "product": {
+      "regular_price": "Редовна цена",
+      "unavailable": "Недостъпен",
+      "quantity": "Количество",
+      "add_to_cart": "Добави в кошницата",
+      "view_details": "Виж детайлите"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "Редовна цена",
+        "sold_out": "Продадено",
+        "unavailable": "Недостъпен",
+        "on_sale": "Разпродажба",
+        "quantity": "Количество",
+        "add_to_cart": "Добави в кошницата",
+        "back_to_collection": "Назад към {{ title }}",
+        "view_details": "Виж детайлите"
+      }
+    },
+    "article": {
+      "tags": "Тагове:",
+      "all_topics": "Всички теми",
+      "by_author": "от {{ author }}",
+      "posted_in": "Публикувано в",
+      "read_more": "Прочетете още",
+      "back_to_blog": "Назад към {{ title }}"
+    },
+    "comments": {
+      "title": "Оставете коментар",
+      "name": "Име",
+      "email": "електронна поща",
+      "message": "Съобщение",
+      "post": "Публикувай коментар",
+      "moderated": "Моля, имайте предвид, че коментарите трябва да бъдат одобрени, преди да бъдат публикувани",
+      "success_moderated": "Вашият коментар беше публикуван успешно. След малко ще го публикуваме, тъй като блогът ни е модериран.",
+      "success": "Вашият коментар беше публикуван успешно! Благодаря ти!",
+      "comments_with_count": {
+        "one": "{{ count }} коментар",
+        "other": "{{ count }} коментара"
+      }
+    },
+    "password_page": {
+      "login_form_message": "Влезте в магазина с парола:",
+      "login_form_password_label": "Парола",
+      "login_form_password_placeholder": "Твоята парола",
+      "login_form_submit": "Въведете",
+      "signup_form_email_label": "електронна поща",
+      "signup_form_success": "Ще ви изпратим имейл точно преди да отворим!",
+      "password_link": "Въведете с парола"
+    }
+  },
+  "blogs": {
+    "article": {
+      "tags": "Тагове:",
+      "read_more": "Прочетете още",
+      "back_to_blog": "Назад към {{ title }}"
+    },
+    "comments": {
+      "moderated": "Моля, имайте предвид, че коментарите трябва да бъдат одобрени, преди да бъдат публикувани",
+      "success_moderated": "Вашият коментар беше публикуван успешно. След малко ще го публикуваме, тъй като блогът ни е модериран.",
+      "success": "Вашият коментар беше публикуван успешно! Благодаря ти!",
+      "comments_with_count": {
+        "one": "{{ count }} коментар",
+        "other": "{{ count }} коментара"
+      }
+    }
+  },
+  "cart": {
+    "form": {
+      "name": "Име",
+      "email": "електронна поща",
+      "message": "Съобщение"
+    },
+    "label": {
+      "quantity": "Количество"
+    }
+  },
+  "smind": {
+    "general": {
+      "view_all": "View all",
+      "load_more": "Load more",
+      "verified_buyer": "Verified buyer",
+      "show_more": "Show more",
+      "search": "Search",
+      "recent_searches": "Recent searches",
+      "popular_searches": "Popular searches",
+      "popular_items": "Popular items",
+      "suggestions": "Suggestions",
+      "products": "Products",
+      "pages": "Pages",
+      "search_for": "Search for “{{ terms }}”",
+      "cart_is_empty": "Your cart is empty",
+      "continue_shopping": "Continue shopping",
+      "cart": "Cart",
+      "estimated_total": "Estimated total",
+      "checkout": "Check out",
+      "view_cart": "View cart",
+      "view_product": "View product",
+      "on": "On",
+      "by": "By",
+      "view_more": "View more"
+    },
+    "collection": {
+      "clear_all": "Clear all",
+      "to": "To",
+      "sort_by": "Sort by:",
+      "product_count": {
+        "one": "{{ product_count }} product found",
+        "other": "{{ product_count }} products found"
+      },
+      "load_more": "Load more"
+    },
+    "search": {
+      "results_count": {
+        "one": "Found {{ count }} result for \"{{ terms }}\"",
+        "other": "Found {{ count }} results for \"{{ terms }}\""
+      },
+      "sort_by": "Sort by:",
+      "no_results": "No results could be found. Please try again with a different query.",
+      "blog": "Blog",
+      "page": "Page"
+    },
+    "article": {
+      "next_post": "Next",
+      "previous_post": "Previous",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_form_title": "Leave a comment",
+      "comment_form_description": "Your email address will not be published",
+      "moderated": "Please note, comments need to be approved before they are published.",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "error": "Error: An issue has occurred!",
+      "success": "Your comment was posted successfully! Thank you!",
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated."
+    },
+    "form": {
+      "text_button_subscribe": "Subscribe",
+      "text_button_copy": "Copy",
+      "text_copy_discount": "Copy Discount",
+      "text_copied_discount": "Copied Discount",
+      "text_button_send_message": "Send message",
+      "label_name": "Name",
+      "label_message": "Message",
+      "placeholder_email": "Enter your email",
+      "placeholder_email_password": "Your email",
+      "field_required": "{{ field }} is required",
+      "field_invalid": "{{ field }} is invalid",
+      "form_error": "An error occurred, please check the information and resubmit.",
+      "form_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "form_email_success": "Thanks for subscribing",
+      "label_email": "Email",
+      "label_password": "Password",
+      "log_in": "Login",
+      "forgot_password": "Forgot your password?",
+      "sign_in": "Sign in",
+      "dont_have_account": "Don't have account?",
+      "sign_up": "Sign up",
+      "reset_your_password": "Reset your password",
+      "reset_your_password_msg": "We will send you an email to reset your password",
+      "submit": "Submit",
+      "recover_password_success": "We've sent you an email with a link to update your password.",
+      "recover_password_err": "No account found with that email.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "create_account": "Create account"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "buy_now": "Buy it now",
+      "quantity": "Quantity",
+      "product_type": "Product type",
+      "vendor": "Vendor",
+      "collections": "Collections",
+      "tags": "Tags",
+      "send_as_gift": "I want to send this as a gift",
+      "max_textarea": "200 characters max",
+      "send_on": "Send on(optional)",
+      "in_cart": "in cart",
+      "item_in_cart": "{{ cart_qty }} in cart",
+      "all": "All",
+      "one_item_al_added_cart": "item is already added to cart!",
+      "many_items_al_added_cart": "items are already added to cart!",
+      "one_item_in_cart": "item is in cart!",
+      "many_items_in_cart": "items are in cart!",
+      "cant_add_more": "You can't add more",
+      "to_the_cart": "to the cart",
+      "cart_added": "Cart added",
+      "cart_failed": "Add cart failed",
+      "sold_out": "Sold out",
+      "sale": "Sale {{ sale_percent }}",
+      "saleText": "Sale",
+      "no_products": "No products",
+      "from_price_html": "From {{ price }}",
+      "unit_price": "Unit price",
+      "unit_price_separator": "per",
+      "select_options": "Select options",
+      "total_price_product_bundle": "Total price",
+      "add_item_to_cart_product_bundle_html": "Add (<span class='item-bunble-selected'></span>) items to cart",
+      "add_all_item_to_cart_product_bundle_html": "Add all items to cart",
+      "this_item": "This item"
+    },
+    "cart": {
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout",
+      "taxes_included_but_shipping_at_checkout": "Tax included and shipping and discounts calculated at checkout",
+      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">shipping</a> and discounts calculated at checkout.",
+      "taxes_and_shipping_at_checkout": "Taxes, discounts and shipping calculated at checkout",
+      "save": "Save",
+      "cancel": "Cancel",
+      "note_empty": "Note field is required",
+      "note_error": "An error occurred, please check the information and resubmit",
+      "product_lable": "Product",
+      "quantity_label": "Quantity",
+      "total_label": "Total",
+      "title_cart_is_empty": "Your cart is empty",
+      "subtitle_cart_is_empty": "Your cart is currently empty. Discover exciting products on our Shop page",
+      "back_to_shopping": "Back to shopping",
+      "empty": "Your cart is empty",
+      "title_page": "Your cart",
+      "continue_shopping": "Continue shopping",
+      "empty_text": "Your cart is currently empty. Discover exciting products on our Shop page",
+      "login": {
+        "title": "Have an account?",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
+      },
+      "quantity": {
+        "decrease": "Decrease quantity for",
+        "increase": "Increase quantity for",
+        "input": "Quantity for"
+      },
+      "product": {
+        "price": {
+          "regular_price": "Regular price",
+          "sale_price": "Sale price",
+          "unit_price": "Sale price"
+        }
+      },
+      "add_order_note": "Add order note",
+      "estimated_total": "Estimated total",
+      "estimated_shipping": "Estimate shipping",
+      "tax_discount_shipping": "Taxes, discounts and shipping calculated at checkout",
+      "remove_title": "Remove {{ title }}",
+      "shipping_estimator": {
+        "title": "Estimate Shipping",
+        "country": "Country",
+        "choose_country": "Choose Country",
+        "province": "Province",
+        "choose_province": "Choose Province",
+        "zip_code": "Enter a ZIP code",
+        "estimate": "Estimate",
+        "multiple_rates": "We found several shipping rates available for your address:",
+        "one_rate": "There are several shipping rates for your address:",
+        "no_rates": "There are no shipping rates for your address.",
+        "errors": "There are some errors:",
+        "free": "FREE"
+      }
+    },
+    "account": {
+      "dashboard": "Dashboard",
+      "address": "Address",
+      "wishlist": "Wishlist",
+      "compare": "Compare",
+      "log_out": "Log out",
+      "order_history": "Order history",
+      "order_title": "Order",
+      "order_date": "Date",
+      "order_payment_status": "Payment status",
+      "order_fulfil": "Fulfillment status",
+      "order_total": "Total",
+      "account_address": "Account details",
+      "default_address": "default address",
+      "order_page": {
+        "title": "Order {{ name }}",
+        "date_html": "Placed on {{ date }}",
+        "cancelled_html": "Order Cancelled on {{ date }}",
+        "cancelled_reason": "Reason: {{ reason }}",
+        "billing_address": "Billing Address",
+        "payment_status": "Payment Status",
+        "shipping_address": "Shipping Address",
+        "fulfillment_status": "Fulfillment Status",
+        "discount": "Discount",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "product": "Product",
+        "sku": "SKU",
+        "price": "Price",
+        "quantity": "Quantity",
+        "total": "Total",
+        "total_refunded": "Refunded",
+        "fulfilled_at_html": "Fulfilled {{ date }}",
+        "track_shipment": "Track shipment",
+        "tracking_url": "Tracking link",
+        "tracking_company": "Carrier",
+        "tracking_number": "Tracking number",
+        "subtotal": "Subtotal",
+        "total_duties": "Duties"
+      },
+      "addresses": {
+        "title1": "Your address",
+        "title2": "Your addresses",
+        "default": "default adderss",
+        "add_new": "Add a new address",
+        "edit_address": "Edit address",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "company": "Company",
+        "address1": "Address 1",
+        "address2": "Address 2",
+        "city": "City",
+        "country": "Country/region",
+        "province": "Province",
+        "zip": "Postal/ZIP code",
+        "phone": "Phone",
+        "set_default": "Set as default address",
+        "add": "Add address",
+        "update": "Update address",
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "delete": "Delete",
+        "delete_confirm": "Are you sure you wish to delete this address?"
+      },
+      "password": {
+        "error": "Error",
+        "login_form_error": "Wrong password!",
+        "login_password_button": "Enter using password",
+        "close": "Close",
+        "login_form_heading": "Enter store using password:",
+        "login_form_password_placeholder": "Your password",
+        "login_form_submit": "Enter",
+        "admin_link_html": "<span>Are you the store owner?</span> <a href=\"/admin\" class=\"link underlined-link\">Log in here</a>",
+        "text_button_subscribe": "Notify me"
+      }
+    }
+  },
+  "shinepages": {
+    "general": {
+      "view_all": "View all",
+      "load_more": "Load more",
+      "read_more": "READ MORE"
+    },
+    "form": {
+      "field_required": "{{ field }} is required",
+      "field_invalid": "{{ field }} is invalid",
+      "error_required": "is required",
+      "error_invalid": "is invalid",
+      "form_error": "An error occurred, please check the information and resubmit.",
+      "form_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+      "input_error": "Subscribe failed",
+      "input_success": "Subscribe successes",
+      "name_label": "Your name",
+      "email_label": "Your email",
+      "phone_label": "Your phone",
+      "message_label": "Your message"
+    },
+    "product": {
+      "product_title_default": "Example product title",
+      "add_to_cart": "Add to cart",
+      "cart_added": "Cart added!",
+      "cart_failed": "Add cart failed",
+      "sold_out": "Sold out",
+      "sale_html": "Save {{ price }}",
+      "no_products": "No products",
+      "from_price_html": "From {{ price }}",
+      "unit_price": "Unit price",
+      "unit_price_separator": "per",
+      "unavailable": "Unavailable",
+      "value_unavailable": "{{ option_value }} - Unavailable",
+      "quantity": {
+        "label": "Quantity",
+        "input_label": "Quantity Input"
+      }
+    },
+    "contact": {
+      "form": {
+        "error_heading": "Please adjust the following:"
+      }
+    },
+    "recipient": {
+      "form": {
+        "checkbox": "I want to send this as a gift",
+        "expanded": "Gift card recipient form expanded",
+        "collapsed": "Gift card recipient form collapsed",
+        "email_label": "Recipient email",
+        "email_label_optional_for_no_js_behavior": "Recipient email (optional)",
+        "email": "Email",
+        "name_label": "Recipient name (optional)",
+        "name": "Name",
+        "message_label": "Message (optional)",
+        "message": "Message",
+        "max_characters": "{{ max_chars }} characters max",
+        "send_on": "YYYY-MM-DD",
+        "send_on_label": "Send on (optional)"
+      }
+    }
+  }
+}

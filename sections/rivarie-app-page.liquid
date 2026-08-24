@@ -1,0 +1,10 @@
+<section class="rv-app-page">
+  <div class="rv-app-page-shell">
+    <header><span class="rv-editorial-kicker">{{ section.settings.kicker | escape }}</span><h1>{{ section.settings.heading | default: page.title | escape }}</h1>{% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape }}</p>{% endif %}</header>
+    {% if page.content != blank %}<div class="rte rv-app-page-copy">{{ page.content }}</div>{% endif %}
+    <div class="rv-app-page-blocks">{% for block in section.blocks %}{% render block %}{% endfor %}</div>
+  </div>
+</section>
+{% schema %}
+{"name":"RIVARIE app page","settings":[{"type":"text","id":"kicker","label":"Kicker","default":"RIVARIE / MEMBERS"},{"type":"text","id":"heading","label":"Heading"},{"type":"textarea","id":"intro","label":"Intro","default":"Member services and connected experiences, in one place."}],"blocks":[{"type":"@app"}],"presets":[{"name":"RIVARIE app page"}]}
+{% endschema %}

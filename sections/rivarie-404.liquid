@@ -1,0 +1,4 @@
+<section class="rv-404"><div class="rv-404-inner"><span>{{ section.settings.kicker | escape }}</span><h1>404</h1><p>{{ section.settings.text | escape }}</p><a href="{{ routes.root_url }}">{{ section.settings.button_label | escape }}</a></div></section>
+{% schema %}
+{"name":"RIVARIE 404","settings":[{"type":"text","id":"kicker","label":"Kicker","default":"OFF ROUTE"},{"type":"textarea","id":"text","label":"Text","default":"This page moved on. Return to Rivarie and keep moving."},{"type":"text","id":"button_label","label":"Button label","default":"Back to Rivarie"}]}
+{% endschema %}

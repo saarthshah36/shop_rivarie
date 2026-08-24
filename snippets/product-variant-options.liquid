@@ -1,0 +1,5 @@
+{% if option != blank %}
+  {% for value in option.values %}
+    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value | escape }}</option>
+  {% endfor %}
+{% endif %}

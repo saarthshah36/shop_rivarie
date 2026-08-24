@@ -1,0 +1,100 @@
+<section
+  class="lux-notes"
+  id="{{ section.settings.anchor_id | default: 'journal' }}"
+  style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;background:{{ section.settings.background }};"
+>
+  <div class="shell">
+    <div class="lux-notes-card" style="background:{{ section.settings.card_background }};">
+      <div class="lux-notes-content">
+        {% if section.settings.kicker != blank %}<span class="lux-kicker">{{ section.settings.kicker | escape }}</span>{% endif %}
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}
+
+        {% form 'customer', class: 'lux-notes-form rv-newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="sr-only" for="RivarieEmail-{{ section.id }}">Email address</label>
+          <input id="RivarieEmail-{{ section.id }}" name="contact[email]" placeholder="{{ section.settings.placeholder | escape }}" type="email" autocomplete="email" required>
+          <button aria-label="{{ section.settings.button_aria | escape }}" type="submit">↗</button>
+          {% if form.posted_successfully? %}
+            <p class="rv-form-success">{{ section.settings.success_text | escape }}</p>
+          {% endif %}
+          {% if form.errors %}
+            <div class="rv-form-error">{{ form.errors | default_errors }}</div>
+          {% endif %}
+        {% endform %}
+        {% if section.blocks.size > 0 %}
+          <div class="rv-newsletter-apps">{% for block in section.blocks %}{% render block %}{% endfor %}</div>
+        {% endif %}
+
+        <div class="lux-notes-benefits">
+          {% if section.settings.benefit_1 != blank %}<span>{{ section.settings.benefit_1 | escape }}</span>{% endif %}
+          {% if section.settings.benefit_2 != blank %}<span>{{ section.settings.benefit_2 | escape }}</span>{% endif %}
+          {% if section.settings.benefit_3 != blank %}<span>{{ section.settings.benefit_3 | escape }}</span>{% endif %}
+        </div>
+        {% if section.settings.note != blank %}<small>{{ section.settings.note | escape }}</small>{% endif %}
+      </div>
+
+      <div class="lux-notes-visual">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '480,640,800,1000,1200,1500,1800', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.image_alt }}
+        {% else %}
+          <div class="rv-notes-abstract" aria-hidden="true">
+            <span class="rv-notes-abstract__ring"></span>
+            <span class="rv-notes-abstract__line"></span>
+            <span class="rv-notes-abstract__mark">{% render 'rivarie-logo' %}</span>
+          </div>
+        {% endif %}
+        {% if section.settings.show_wordmark %}
+          <div aria-label="RIVARIE" class="lux-notes-brandmark">{% render 'rivarie-logo' %}</div>
+        {% endif %}
+        <div class="lux-notes-caption">
+          <span>{{ section.settings.caption_left | escape }}</span>
+          <span>{{ section.settings.caption_right | escape }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} .rv-notes-abstract{position:absolute;inset:0;background:#F2F1EC;color:#141414;overflow:hidden}
+  #shopify-section-{{ section.id }} .rv-notes-abstract__ring{position:absolute;width:min(44vw,540px);aspect-ratio:1;border:1px solid rgba(60,34,24,.28);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+  #shopify-section-{{ section.id }} .rv-notes-abstract__line{position:absolute;left:12%;right:12%;top:50%;height:1px;background:rgba(20,20,20,.18)}
+  #shopify-section-{{ section.id }} .rv-notes-abstract__mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(260px,46%);background:#F2F1EC;padding:22px;color:#141414}
+  #shopify-section-{{ section.id }} .rv-notes-abstract__mark svg{display:block;width:100%;height:auto}
+  @media(max-width:640px){
+    #shopify-section-{{ section.id }} .lux-notes{padding-top:{{ section.settings.padding_top_mobile }}px !important;padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "RIVARIE newsletter",
+  "settings": [
+    {"type":"text","id":"anchor_id","label":"Section anchor","default":"journal"},
+    {"type":"text","id":"kicker","label":"Kicker","default":"RIVARIE / PRIVATE NOTES"},
+    {"type":"text","id":"heading","label":"Heading","default":"The quiet list."},
+    {"type":"textarea","id":"text","label":"Text","default":"First access to new colour stories, limited drops, studio notes and the pieces we keep reaching for."},
+    {"type":"text","id":"placeholder","label":"Email placeholder","default":"Email address"},
+    {"type":"text","id":"button_aria","label":"Button accessibility label","default":"Join RIVARIE notes"},
+    {"type":"text","id":"success_text","label":"Success message","default":"You're on the list."},
+    {"type":"text","id":"benefit_1","label":"Benefit 1","default":"EARLY ACCESS"},
+    {"type":"text","id":"benefit_2","label":"Benefit 2","default":"COLOUR DROPS"},
+    {"type":"text","id":"benefit_3","label":"Benefit 3","default":"STUDIO NOTES"},
+    {"type":"text","id":"note","label":"Small note","default":"Considered updates only. Unsubscribe any time."},
+    {"type":"image_picker","id":"image","label":"Image"},
+    {"type":"text","id":"image_alt","label":"Image alt text","default":"RIVARIE women in tonal activewear"},
+    {"type":"checkbox","id":"show_wordmark","label":"Show wordmark over image","default":true},
+    {"type":"text","id":"caption_left","label":"Image caption left","default":"Strength in softness."},
+    {"type":"text","id":"caption_right","label":"Image caption right","default":"SS26"},
+    {"type":"color","id":"background","label":"Section background","default":"#F2F1EC"},
+    {"type":"color","id":"card_background","label":"Card background","default":"#141414"},
+    {"type":"range","id":"padding_top","min":0,"max":100,"step":2,"unit":"px","label":"Desktop top","default":22},
+    {"type":"range","id":"padding_bottom","min":30,"max":140,"step":2,"unit":"px","label":"Desktop bottom","default":92},
+    {"type":"range","id":"padding_top_mobile","min":0,"max":80,"step":2,"unit":"px","label":"Mobile top","default":12},
+    {"type":"range","id":"padding_bottom_mobile","min":20,"max":100,"step":2,"unit":"px","label":"Mobile bottom","default":58}
+  ],
+  "blocks":[{"type":"@app"}],
+  "presets":[{"name":"RIVARIE newsletter"}]
+}
+{% endschema %}

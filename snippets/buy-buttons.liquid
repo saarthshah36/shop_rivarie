@@ -1,0 +1,8 @@
+{% if product != blank %}
+  {% form 'product', product, id: product_form_id %}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button type="submit" name="add"{% unless product.selected_or_first_available_variant.available %} disabled{% endunless %}>
+      {% if product.selected_or_first_available_variant.available %}Add to cart{% else %}Sold out{% endif %}
+    </button>
+  {% endform %}
+{% endif %}

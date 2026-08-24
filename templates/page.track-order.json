@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-order-support",
+      "blocks": {
+        "parcel_track_order_tracking_order_lookup_cPFw8b": {
+          "type": "shopify://apps/parcel-track-order-tracking/blocks/order-lookup/01a00fa6-2cf5-72aa-930e-87d8bd1276a0",
+          "settings": {
+            "heading": "",
+            "subheading": "",
+            "width": "inherit",
+            "custom_css": "",
+            "proxy_path": ""
+          }
+        }
+      },
+      "block_order": [
+        "parcel_track_order_tracking_order_lookup_cPFw8b"
+      ],
+      "settings": {
+        "kicker": "RIVARIE / SUPPORT",
+        "heading": "Track orders & returns.",
+        "intro": "<p>Enter your order number and email, or your tracking number.</p>",
+        "widget_kicker": "",
+        "widget_heading": "",
+        "widget_text": "",
+        "tracking_widget_liquid": "",
+        "widget_min_height": 600,
+        "widget_padding": 0,
+        "widget_padding_mobile": 0,
+        "widget_radius": 18,
+        "info_kicker": "GOOD TO KNOW",
+        "info_heading": "From dispatch to delivery.",
+        "faq_kicker": "QUESTIONS",
+        "faq_heading": "Order tracking FAQ",
+        "show_contact_below_faq": true,
+        "contact_prefix": "Have more questions?",
+        "contact_link": "",
+        "contact_link_label": "Contact us here",
+        "show_policies": true,
+        "policies_kicker": "POLICIES",
+        "policies_heading": "Helpful information.",
+        "show_shipping_policy": true,
+        "shipping_policy_link": "",
+        "shipping_policy_kicker": "DELIVERY",
+        "shipping_policy_title": "Shipping policy",
+        "shipping_policy_text": "Processing, delivery times and shipping information.",
+        "show_return_policy": true,
+        "return_policy_link": "",
+        "return_policy_kicker": "RETURNS",
+        "return_policy_title": "Returns & exchanges",
+        "return_policy_text": "Eligibility, return conditions and refund information.",
+        "show_privacy_policy": true,
+        "privacy_policy_link": "",
+        "privacy_policy_kicker": "PRIVACY",
+        "privacy_policy_title": "Privacy policy",
+        "privacy_policy_text": "How we handle and protect your information.",
+        "show_terms_policy": true,
+        "terms_policy_link": "",
+        "terms_policy_kicker": "TERMS",
+        "terms_policy_title": "Terms of service",
+        "terms_policy_text": "Terms and conditions for using and purchasing from RIVARIE.",
+        "max_width": 1280,
+        "side_padding": 24,
+        "padding_top": 68,
+        "padding_bottom": 96,
+        "heading_size_desktop": 72,
+        "heading_size_mobile": 42,
+        "mobile_side_padding": 12,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 52,
+        "background": "#ffffff",
+        "soft_background": "#f2f1ec",
+        "text_color": "#141414",
+        "muted_color": "#6d6b65",
+        "line_color": "#dddad4",
+        "button_background": "#141414",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

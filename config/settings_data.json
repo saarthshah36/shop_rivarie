@@ -1,0 +1,323 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "favicon": "shopify://shop_images/Screenshot_2026-08-15_at_3.14.00.png",
+    "show_scroll_top_button": false,
+    "container_width": 1430,
+    "container_fluid_width": 1620,
+    "container_fluid_offset": 35,
+    "color_primary": "#141414",
+    "color_main_bg": "#FFFFFF",
+    "color_field_bg": "#F2F1EC",
+    "color_body_text": "#141414",
+    "color_heading_text": "#141414",
+    "color_sub_text": "#141414",
+    "color_text_link": "#141414",
+    "color_text_link_hover": "#3C2218",
+    "color_btn_bg": "#141414",
+    "color_btn_bg_hover": "#3C2218",
+    "color_btn_text": "#FFFFFF",
+    "color_btn_text_hover": "#FFFFFF",
+    "product_title_color": "#000000",
+    "prod_sale_price_color": "#000000",
+    "prod_regular_price_color": "#000000",
+    "prod_type_color": "#000000",
+    "prod_desc_color": "#000000",
+    "color_annoucement_bg": "#3C2218",
+    "color_annoucement_text": "#FFFFFF",
+    "color_topbar_bg": "#F2F1EC",
+    "color_topbar_text": "#141414",
+    "color_header_bg": "#FFFFFF",
+    "color_header_link": "#141414",
+    "color_header_transparent": "#FFFFFF",
+    "color_cart_wishlist_count": "#ffffff",
+    "bg_cart_wishlist_count": "#000000",
+    "color_menu_bar_bg": "#141414",
+    "color_menu_bar_text": "#FFFFFF",
+    "color_footer_bg": "#3C2218",
+    "color_footer_text": "#FFFFFF",
+    "color_footer_subtext": "#FFFFFF",
+    "color_footer_link": "#FFFFFF",
+    "color_footer_link_hover": "#FFFFFF",
+    "color_footer_bg_mb": "#3C2218",
+    "color_footer_bottom_bg": "#3C2218",
+    "color_footer_bottom_text": "#FFFFFF",
+    "color_footer_bottom_bg_mb": "#3C2218",
+    "color_border": "#F2F1EC",
+    "img_overlay_opacity": 17,
+    "tooltip_background_color": "#141414",
+    "tooltip_text_color": "#FFFFFF",
+    "type_base_font": "montserrat_n4",
+    "use_custom_font_body": false,
+    "custom_body_font": "",
+    "type_base_size": 14,
+    "type_base_line_height": 14,
+    "type_header_font": "montserrat_n4",
+    "use_custom_font_heading": false,
+    "custom_heading_font": "",
+    "custom_heading_weight": "500",
+    "type_header_base_size": 30,
+    "type_header_spacing": 0,
+    "btn_uppercase_text": true,
+    "btn_base_size": 14,
+    "btn_border_radius": 0,
+    "btn_line_height": 17,
+    "pcard_layout": "1",
+    "pcard_alignment": "left",
+    "pcard_image_ratio": "3/4",
+    "show_swatch_option": false,
+    "pcard_option_design": "dropdown",
+    "pcard_limit_values_number": 1,
+    "show_cart_button": true,
+    "show_quickview_button": false,
+    "show_wishlist_button": false,
+    "show_compare_button": false,
+    "show_badge_soldout": false,
+    "show_review_badge": false,
+    "uppercase_prd_name": false,
+    "pcard_show_lowest_prices": true,
+    "variant_option_design_default": "button",
+    "variant_option_title1": "Размер",
+    "variant_option_design1": "button",
+    "variant_option_design2": "default",
+    "variant_option_design3": "dropdown",
+    "variant_option_design5": "dropdown",
+    "product_colors": "red: #FF6961,\nyellow: #FDDA76,\nblack: #000000,\nblack band: #000000,\nblue: #8DB4D2,\ngreen: #C1E1C1,\npurple: #B19CD9,\nsilver: #EEEEEF,\nwhite: #FFFFFF,\nbrown: #836953,\nlight brown: #B5651D,\ndark turquoise: #23cddc,\norange: #FFB347,\ntan: #E9D1BF,\nviolet: #B490B0,\npink: #F0C9CE\ngrey: #E0E0E0,\nsky: #96BDC6,\npale leaf: #CCD4BF,\nlight blue: #b1c5d4,\ndark grey: #aca69f,\nbeige: #EBE6DB,\nbeige band: #EED9C4,\ndark blue: #063e66,\ncream: #FFFFCC,\nlight pink: #FBCFCD,\nmint: #bedce3,\ndark gray: #3A3B3C,\nrosy brown: #c4a287,\nlight grey:#D3D3D3,\ncopper: #B87333,\nrose gold: #ECC5C0,\nnight blue: #151B54,\ncoral: #FF7F50,\nlight purple: #C6AEC7\ndriftwood: #4A3B40\nmidnight tide: #1B2A4A\ncoastal fog: #8CA0B3\nevening mist: #57585B\nalpine lake: #4F5B6B\nburgundy: #6B1F33\nnavy blue: #33415E\ncarbon: #141414\nmagnolia: #F2F1EC",
+    "filter_color1": "gingham",
+    "filter_color2": "flannel",
+    "article_show_date": false,
+    "contact_phone_number": "",
+    "contact_email": "",
+    "social_twitter_link": "",
+    "social_facebook_link": "",
+    "social_pinterest_link": "",
+    "social_instagram_link": "",
+    "social_youtube_link": "",
+    "social_tiktok_link": "",
+    "enable_cart_drawer": false,
+    "cart_notes_enable": false,
+    "discount_code_enable": false,
+    "cart_estimate_shipping": false,
+    "wishlist_page": "",
+    "product_compare_page": "",
+    "gm_api": "",
+    "instagram_token": "",
+    "custom_css": "",
+    "review_app": "judge",
+    "rv_use_preview_font": true,
+    "rv_body_font": "assistant_n4",
+    "rv_heading_font": "assistant_n4",
+    "rv_navy": "#141414",
+    "rv_ink": "#141414",
+    "rv_espresso": "#3C2218",
+    "rv_paper": "#FFFFFF",
+    "rv_mist": "#F2F1EC",
+    "rv_sand": "#F2F1EC",
+    "rv_sage": "#3C2218",
+    "rv_max_width": 1600,
+    "rv_gutter_desktop": 20,
+    "rv_gutter_mobile": 18,
+    "rv_radius": 34,
+    "rv_body_size": 16,
+    "checkout_logo_image": "",
+    "checkout_logo_position": "center",
+    "checkout_logo_size": "medium",
+    "checkout_body_background_color": "#FFFFFF",
+    "checkout_sidebar_background_color": "#F2F1EC",
+    "checkout_accent_color": "#141414",
+    "checkout_button_color": "#141414",
+    "checkout_error_color": "#ba1435",
+    "sale_popup_collection": "sale",
+    "size_chart": "size-guide",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu",
+          "mobile_menu": "",
+          "mega_menu": true,
+          "show_shop_by_color": true,
+          "shop_by_color_heading": "Shop by Color",
+          "shop_by_color_menu": "",
+          "mega_menu_image": "shopify://shop_images/Generated_with_Kive.ai_-_Young_woman_in_Dark_Brown_bra_Halter_Bra_Dark_Brown_shorts_Shorts_confident_stance_with_hand_on_hipScottish_Highland_1_copy.png",
+          "mega_menu_image_parent": "Shop",
+          "mega_menu_image_link": "shopify://collections/shop",
+          "mega_menu_image_label": "Shop the collection",
+          "mega_menu_image_alt": "RIVARIE collection",
+          "mega_menu_image_width": 260,
+          "mega_menu_image_position": 50,
+          "mega_menu_image_ratio_width": 4,
+          "mega_menu_image_ratio_height": 5,
+          "mega_menu_width": 980,
+          "mega_menu_column_gap": 28,
+          "logo": "shopify://shop_images/rivarie-logo-black.png",
+          "logo_width": 202,
+          "header_content_width": 1600,
+          "navigation_font_size": 12,
+          "header_height": 52,
+          "enable_transparent_header": true,
+          "transparent_text": "#ffffff",
+          "transparent_logo_style": "white",
+          "solid_background": "#ffffff",
+          "solid_text": "#141414",
+          "solid_logo_style": "black",
+          "show_search": true,
+          "search_label": "Search",
+          "show_account": true,
+          "account_label": "Account",
+          "show_wishlist": true,
+          "wishlist_page": "wishlist",
+          "wishlist_label": "Wishlist",
+          "show_announcement": true,
+          "announcement_text": "Free US shipping on orders $99+",
+          "announcement_link": "",
+          "announcement_height": 30,
+          "announcement_bg": "#3c2218",
+          "announcement_text_color": "#ffffff",
+          "show_loader": false,
+          "loader_label": "RIVARIE / 2026"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "logo_width": 180,
+          "tagline": "",
+          "info_heading": "INFO",
+          "info_menu": "info-1",
+          "help_heading": "HELP",
+          "help_menu": "footer",
+          "guides_heading": "GUIDES",
+          "guides_menu": "info",
+          "explore_heading": "EXPLORE",
+          "explore_menu": "customer-account-main-menu",
+          "accessibility_page": "",
+          "show_localization": true,
+          "show_payment_icons": true,
+          "background": "#ffffff",
+          "text_color": "#000000"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "11349500561483629931": {
+        "type": "shopify://apps/notify-me/blocks/app-embed/b399b727-6c85-44fc-9e21-63114bd72054",
+        "disabled": false,
+        "settings": {}
+      },
+      "15316669992541710076": {
+        "type": "shopify://apps/reviews-io/blocks/reviewsio-rating-snippet/92a082e5-b297-4e88-b428-ac96cbc505f9",
+        "disabled": false,
+        "settings": {
+          "star": "#000",
+          "text_color": "#333",
+          "snippet_mode": "default",
+          "text": "Reviews",
+          "line_break": false,
+          "listen_for_changes": false,
+          "rating_without_brackets": false,
+          "format_review_count": false,
+          "show_popup": true,
+          "anchor_to_reviews_widget": false,
+          "show_empty_stars": false
+        }
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "11068332061543699368": {
+        "type": "shopify://apps/booster-page-speed-optimizer/blocks/app-embed/d920faf3-7c60-423a-9636-22618b5561b5",
+        "disabled": false,
+        "settings": {}
+      },
+      "10830403595879607806": {
+        "type": "shopify://apps/reviews-io/blocks/reviewsio-core/92a082e5-b297-4e88-b428-ac96cbc505f9",
+        "disabled": false,
+        "settings": {
+          "url_key": "REVIEWS.io",
+          "lang": "auto",
+          "enable_syndication": false
+        }
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": true,
+        "settings": {
+          "greeting_message": "",
+          "show_featured_products": true,
+          "featured_products": [],
+          "background_color": "#ffffff",
+          "font_color": "#000000",
+          "agent_invert_activator_colors": false,
+          "button_color": "#000000",
+          "button_icon": "chat_bubble",
+          "button_text": "chat_with_us",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "agent_inherit_fonts": true,
+          "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 13,
+          "agent_border_radius": 16
+        }
+      },
+      "6174324309569838175": {
+        "type": "shopify://apps/smile-io/blocks/smile-shopify-app/2fae4e25-1841-4ea2-bc02-bd548478c4f6",
+        "disabled": true,
+        "settings": {}
+      },
+      "14101032077157010569": {
+        "type": "shopify://apps/ai-fit-finder/blocks/ai_size_app_embed/46de3d3b-8cf3-4cd3-9b9f-4c219a0c9fa0",
+        "disabled": true,
+        "settings": {}
+      },
+      "6159598353363395418": {
+        "type": "shopify://apps/google-youtube/blocks/store_widget/14ec7bd0-ac77-49a9-9417-90752398bdff",
+        "disabled": false,
+        "settings": {
+          "widget_position": "LEFT_BOTTOM",
+          "side_margin": 36,
+          "bottom_margin": 36,
+          "mobile_side_margin": 16,
+          "mobile_bottom_margin": 46
+        }
+      },
+      "6468128024931565999": {
+        "type": "shopify://apps/seguno-popups/blocks/popup-app-embed/f53bd66f-9a20-4ce2-ae2e-ccbd0148bd4b",
+        "disabled": true,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+      "sections": {
+        "featured-collection": {
+          "type": "featured-collection",
+          "settings": {
+            "collection": "frontpage"
+          }
+        },
+        "featured-product": {
+          "type": "featured-product",
+          "settings": {}
+        }
+      },
+      "content_for_index": [
+        "featured-collection",
+        "featured-product"
+      ]
+    }
+  }
+}

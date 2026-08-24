@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "rivarie-order-support",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Find your order",
+            "text": "<p>Sign in and open the order containing the item you would like to return.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Request a return",
+            "text": "<p>Choose the eligible item and follow the return options shown for that order.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "number": "",
+            "title": "Send it back",
+            "text": "<p>Follow the approved return instructions and keep your tracking details until the return is completed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "disabled": true,
+      "settings": {
+        "kicker": "RIVARIE / RETURNS",
+        "heading": "Start a return.",
+        "intro": "<p>Returns begin from the original order so your item, status and eligibility stay connected in one place.</p>",
+        "portal_note": "<p>You’ll be taken directly to the RIVARIE Return Portal, where you can enter your order number and email address.</p>",
+        "show_faq_link": true,
+        "faq_link": "",
+        "faq_link_kicker": "FAQ",
+        "faq_link_text": "Questions, answered.",
+        "show_shipping_link": true,
+        "shipping_link_kicker": "DELIVERY",
+        "shipping_link_text": "Shipping policy.",
+        "show_return_policy_link": true,
+        "return_policy_kicker": "RETURNS",
+        "return_policy_text": "Return policy.",
+        "show_contact_link": true,
+        "contact_link": "",
+        "contact_link_kicker": "STILL NEED HELP?",
+        "contact_link_text": "Contact us.",
+        "max_width": 1280,
+        "side_padding": 24,
+        "padding_top": 68,
+        "padding_bottom": 96,
+        "heading_size_desktop": 72,
+        "heading_size_mobile": 42,
+        "mobile_side_padding": 12,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 52,
+        "background": "#ffffff",
+        "soft_background": "#f2f1ec",
+        "text_color": "#141414",
+        "muted_color": "#6d6b65",
+        "line_color": "#dddad4"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
